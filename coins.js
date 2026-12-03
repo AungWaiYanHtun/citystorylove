@@ -7,6 +7,9 @@
   const AD_BLOCK = window.VIDEOSPACE_CONFIG?.ADSGRAM_BLOCK_ID || "58330";
   let W = { coins: 0, ads: 0, adsMax: 20, adReward: 1, spinsLeft: 0, history: [] };
   let adCtl = null, busy = false;
+  const C = '<img src="assets/coin.png" class="cc-coin" alt="">';
+  const BOT = window.VIDEOSPACE_CONFIG?.TELEGRAM_BOT_USERNAME || "";
+  const me = tg?.initDataUnsafe?.user || {};
 
   const css = `
   #cc-pill{position:fixed;top:12px;right:14px;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-weight:700;border:0;color:inherit;font-size:16px}
@@ -27,6 +30,21 @@
   .cc-row .cc-t{flex:1}.cc-row .cc-t b{display:block}.cc-row .cc-t small{opacity:.7}
   .cc-row .cc-r{font-weight:700;color:#4fc3ff}.cc-plus{color:#4cd07d!important}
   .cc-row.cc-btn{cursor:pointer}.cc-row.cc-off{opacity:.5}
+  .cc-coin{width:1.15em;height:1.15em;vertical-align:-.2em;object-fit:contain}
+  .cc-card .cc-coin{width:60px;height:60px;vertical-align:middle;margin-right:8px}
+  .cc-card b{display:inline!important;vertical-align:middle}
+  .cc-acts{gap:22px}
+  .cc-in{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid #fff2;background:rgba(255,255,255,.06);color:inherit;font-size:16px;margin:6px 0 10px}
+  .cc-go{width:100%;padding:14px;border:0;border-radius:14px;background:#1f6fff;color:#fff;font-weight:700;font-size:16px}
+  .cc-go:disabled{opacity:.5}
+  .cc-err{color:#ff7a7a;font-size:14px;min-height:18px}
+  .cc-id{font-size:28px;font-weight:800;text-align:center;letter-spacing:1px;margin:14px 0}
+  .cc-packs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cc-pack{border:0;border-radius:14px;padding:14px;background:rgba(255,255,255,.06);color:inherit;text-align:center}
+  .cc-pack b{display:block;font-size:20px}.cc-pack small{opacity:.7}
+  #cc-banner{display:flex;align-items:center;gap:12px;margin:12px 14px;padding:14px;border-radius:16px;background:rgba(31,111,255,.12);border-left:4px solid #1f6fff}
+  #cc-banner div{flex:1}#cc-banner b{display:block}#cc-banner small{opacity:.75}
+  #cc-banner button{border:0;border-radius:999px;padding:10px 20px;background:#1f6fff;color:#fff;font-weight:700}
   .cc-note{font-size:12px;opacity:.6;text-align:center;margin-top:12px}
   .cc-spin{display:inline-block;width:20px;height:20px;border:3px solid #fff4;border-top-color:#fff;border-radius:50%;animation:ccR 1s linear infinite;vertical-align:middle}
   @keyframes ccR{to{transform:rotate(360deg)}}
@@ -38,8 +56,8 @@
     const el = document.getElementById("toast"); if (!el) return alert(m);
     el.textContent = m; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600);
   }
-  async function call(path, method = "GET") {
-    const r = await fetch(API + path, { method, cache: "no-store", headers: { "X-Telegram-Init-Data": tg.initData } });
+  async function call(path, method = "GET", body) {
+    const r = await fetch(API + path, { method, cache: "no-store", headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": tg.initData }, body: body ? JSON.stringify(body) : undefined });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || "Network error");
     return d;
@@ -60,19 +78,86 @@
   const fmt = (ts) => new Date(ts).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
 
   function openWallet() {
-    const hist = (W.history || []).map((h) => `<div class="cc-row"><div class="cc-ic">${h.label.startsWith("Lucky") ? "🎡" : "📺"}</div><div class="cc-t"><b>${esc(h.label)}</b><small>${fmt(h.ts)}</small></div><div class="cc-r cc-plus">${h.amount > 0 ? "+" : ""}${h.amount} 🪙</div></div>`).join("") || `<p class="cc-note">No history yet</p>`;
-    const b = sheet(`<div class="cc-head"><h3>🪙 City Coins</h3><button class="cc-x">✕</button></div>
-      <div class="cc-card"><b>${W.coins}</b><span>City Coins</span></div>
-      <div class="cc-acts"><button class="cc-act" id="cc-mis"><i>🎯</i>Missions</button></div>
+    const hist = (W.history || []).map((h) => `<div class="cc-row"><div class="cc-ic">${h.label.startsWith("Lucky") ? "🎡" : h.label.startsWith("Sent") ? "↑" : h.label.startsWith("Received") ? "↓" : h.label.startsWith("Bought") ? "⭐" : "📺"}</div><div class="cc-t"><b>${esc(h.label)}</b><small>${fmt(h.ts)}</small></div><div class="cc-r ${h.amount > 0 ? "cc-plus" : ""}" style="${h.amount < 0 ? "color:#f4efe6" : ""}">${h.amount > 0 ? "+" : ""}${h.amount} ${C}</div></div>`).join("") || `<p class="cc-note">No history yet</p>`;
+    const b = sheet(`<div class="cc-head"><h3>${C} City Coins</h3><button class="cc-x">✕</button></div>
+      <div class="cc-card">${C}<b>${W.coins}</b><br><span>City Coins</span></div>
+      <div class="cc-acts">
+        <button class="cc-act" id="cc-snd"><i>↑</i>Send</button>
+        <button class="cc-act" id="cc-rcv"><i>↓</i>Receive</button>
+        <button class="cc-act" id="cc-buy"><i>＋</i>Buy</button>
+        <button class="cc-act" id="cc-mis"><i>🎯</i>Missions</button></div>
       <div class="cc-sub">History</div>${hist}`);
     b.querySelector("#cc-mis").onclick = openMissions;
+    b.querySelector("#cc-snd").onclick = () => openSend();
+    b.querySelector("#cc-rcv").onclick = openReceive;
+    b.querySelector("#cc-buy").onclick = openBuy;
+  }
+
+  const newKey = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  function openSend(pre) {
+    const b = sheet(`<div class="cc-head"><button class="cc-bk">‹</button><h3>Send City Coins</h3><button class="cc-x">✕</button></div>
+      <small>To: Telegram ID or @username</small><input class="cc-in" id="cs-to" placeholder="123456789 or @username" value="${esc(pre || "")}">
+      <small>Amount (balance: ${W.coins} ${C})</small><input class="cc-in" id="cs-am" type="number" inputmode="numeric" min="1" placeholder="0">
+      <div class="cc-err" id="cs-err"></div><button class="cc-go" id="cs-go">Send</button>
+      <p class="cc-note">They need to open CityStoryLove once to receive.</p>`);
+    b.querySelector(".cc-bk").onclick = openWallet;
+    const key = newKey();
+    b.querySelector("#cs-go").onclick = async (e) => {
+      const to = b.querySelector("#cs-to").value.trim(), am = Math.floor(Number(b.querySelector("#cs-am").value));
+      const err = b.querySelector("#cs-err");
+      if (!to) return (err.textContent = "Enter an ID or @username.");
+      if (!(am > 0)) return (err.textContent = "Enter an amount.");
+      if (am > W.coins) return (err.textContent = "Not enough City Coins.");
+      e.currentTarget.disabled = true; err.textContent = "";
+      try {
+        const d = await call("/api/coins/send", "POST", { to, amount: am, key });
+        setW(d); toast(`✅ Sent ${am} City Coins to ${d.sentTo}`); openWallet();
+      } catch (x) { err.textContent = x.message; e.currentTarget.disabled = false; }
+    };
+  }
+
+  function openReceive() {
+    const link = BOT ? `https://t.me/${BOT}` : "";
+    const b = sheet(`<div class="cc-head"><button class="cc-bk">‹</button><h3>Receive City Coins</h3><button class="cc-x">✕</button></div>
+      <p class="cc-note" style="font-size:14px;opacity:.8">Share your ID${me.username ? " or @" + esc(me.username) : ""} so friends can send you City Coins.</p>
+      <div class="cc-id">${esc(me.id || "-")}</div>
+      <button class="cc-go" id="cr-copy">Copy ID</button>
+      <button class="cc-go" id="cr-share" style="margin-top:10px;background:#2aa5e0">Share</button>`);
+    b.querySelector(".cc-bk").onclick = openWallet;
+    b.querySelector("#cr-copy").onclick = () => { try { navigator.clipboard.writeText(String(me.id)); toast("Copied!"); } catch { toast(String(me.id)); } };
+    b.querySelector("#cr-share").onclick = () => {
+      const txt = `Send me City Coins on CityStoryLove! My ID: ${me.id}${me.username ? " (@" + me.username + ")" : ""}`;
+      const u = "https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(txt);
+      tg?.openTelegramLink ? tg.openTelegramLink(u) : window.open(u);
+    };
+  }
+
+  async function openBuy() {
+    const b = sheet(`<div class="cc-head"><button class="cc-bk">‹</button><h3>Buy City Coins</h3><button class="cc-x">✕</button></div>
+      <div class="cc-packs" id="cb-p"><span class="cc-spin"></span></div><p class="cc-note">Paid with Telegram Stars ⭐</p>`);
+    b.querySelector(".cc-bk").onclick = openWallet;
+    let d = { rate: 10, packs: [10, 50, 100, 250, 500, 1000] };
+    try { d = await call("/api/coins/packs"); } catch {}
+    const box = b.querySelector("#cb-p");
+    box.innerHTML = d.packs.map((s) => `<button class="cc-pack" data-s="${s}"><b>${C} ${s * d.rate}</b><small>⭐ ${s} Stars</small></button>`).join("");
+    box.querySelectorAll(".cc-pack").forEach((btn) => btn.onclick = async () => {
+      if (busy) return; busy = true; btn.disabled = true;
+      try {
+        const r = await call("/api/coins/buy", "POST", { stars: Number(btn.dataset.s) });
+        tg.openInvoice(r.invoiceLink, (st) => {
+          if (st === "paid") { toast("✅ Payment done! Adding City Coins…"); setTimeout(() => load().then(openWallet), 2500); }
+          else if (st === "failed") toast("Payment failed.");
+        });
+      } catch (x) { toast(x.message); }
+      finally { busy = false; btn.disabled = false; }
+    });
   }
 
   function openMissions() {
     const adDone = W.ads >= W.adsMax;
     const b = sheet(`<div class="cc-head"><button class="cc-bk">‹</button><h3>Missions</h3><button class="cc-x">✕</button></div>
-      <div class="cc-row cc-btn ${adDone ? "cc-off" : ""}" id="cc-ad"><div class="cc-ic">📺</div><div class="cc-t"><b>Watch ads</b><small>+${W.adReward} 🪙 for each ad · ${W.adsMax} ads a day</small></div><div class="cc-r">${W.ads} / ${W.adsMax} ›</div></div>
-      <div class="cc-row cc-btn ${W.spinsLeft ? "" : "cc-off"}" id="cc-sp"><div class="cc-ic">🎡</div><div class="cc-t"><b>Lucky Spin</b><small>Free spin daily · win up to 10 🪙</small></div><div class="cc-r">${W.spinsLeft} spins ›</div></div>
+      <div class="cc-row cc-btn ${adDone ? "cc-off" : ""}" id="cc-ad"><div class="cc-ic">📺</div><div class="cc-t"><b>Watch ads</b><small>+${W.adReward} ${C} for each ad · ${W.adsMax} ads a day</small></div><div class="cc-r">${W.ads} / ${W.adsMax} ›</div></div>
+      <div class="cc-row cc-btn ${W.spinsLeft ? "" : "cc-off"}" id="cc-sp"><div class="cc-ic">🎡</div><div class="cc-t"><b>Lucky Spin</b><small>Free spin daily · win up to 10 ${C}</small></div><div class="cc-r">${W.spinsLeft} spins ›</div></div>
       <p class="cc-note">Limits reset every day at 00:00 (Myanmar time).</p>`);
     b.querySelector(".cc-bk").onclick = openWallet;
     b.querySelector("#cc-ad").onclick = watchAd;
@@ -98,7 +183,7 @@
   function openSpin() {
     if (!W.spinsLeft) return toast("No spins left today. Come back tomorrow!");
     const b = sheet(`<div class="cc-head"><button class="cc-bk">‹</button><h3>Lucky Spin</h3><button class="cc-x">✕</button></div>
-      <div class="cc-wheel" id="cc-wh">🎡</div><p class="cc-note" id="cc-msg" style="font-size:16px;opacity:1">Win 1, 2, 3, 5 or 10 🪙</p>
+      <div class="cc-wheel" id="cc-wh">🎡</div><p class="cc-note" id="cc-msg" style="font-size:16px;opacity:1">Win 1, 2, 3, 5 or 10 ${C}</p>
       <div class="cc-acts"><button class="cc-act" id="cc-go"><i>▶</i>Spin</button></div>`);
     b.querySelector(".cc-bk").onclick = openMissions;
     b.querySelector("#cc-go").onclick = async (e) => {
@@ -107,7 +192,7 @@
       try {
         const [d] = await Promise.all([call("/api/coins/spin", "POST"), new Promise((r) => setTimeout(r, 1800))]);
         setW(d); wh.classList.remove("go"); wh.textContent = "🎉";
-        b.querySelector("#cc-msg").textContent = `You won ${d.prize} 🪙!`;
+        b.querySelector("#cc-msg").innerHTML = `You won ${d.prize} ${C}!`;
         tg.HapticFeedback?.notificationOccurred("success");
       } catch (err) { wh.classList.remove("go"); toast(err.message); }
       finally { busy = false; }
@@ -115,9 +200,16 @@
   }
 
   function mount() {
-    const p = document.createElement("button"); p.id = "cc-pill"; p.innerHTML = "🪙 <b>0</b>";
+    const p = document.createElement("button"); p.id = "cc-pill"; p.innerHTML = C + " <b>0</b>";
     p.onclick = () => { openWallet(); load().then(() => document.querySelector(".cc-back") && document.querySelector(".cc-card") && openWallet()); };
     document.body.appendChild(p);
+    const main = document.querySelector("main");
+    if (main && !document.getElementById("cc-banner")) {
+      const bn = document.createElement("div"); bn.id = "cc-banner";
+      bn.innerHTML = `<div><b>🎯 Missions · free City Coins</b><small>Optional · watch ads, free daily Lucky Spin</small></div><button>Open</button>`;
+      bn.querySelector("button").onclick = () => { openMissions(); load().then(() => document.getElementById("cc-ad") && openMissions()); };
+      main.prepend(bn);
+    }
     try { const c = JSON.parse(localStorage.getItem("cc_w") || "null"); if (c) setW(c); } catch {}
     if (API && tg?.initData) load();
   }
