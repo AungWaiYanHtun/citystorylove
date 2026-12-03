@@ -96,7 +96,7 @@
   const fmt = (ts) => new Date(ts).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
 
   function openWallet() {
-    const hist = (W.history || []).map((h) => `<div class="cc-row"><div class="cc-ic">${h.label.startsWith("Lucky") ? "🎡" : h.label.startsWith("Sent") ? "↑" : h.label.startsWith("Received") ? "↓" : h.label.startsWith("Bought") ? "⭐" : h.label.startsWith("Daily") ? "🎁" : h.label.startsWith("Shan") ? "🃏" : "📺"}</div><div class="cc-t"><b>${esc(h.label)}</b><small>${fmt(h.ts)}</small></div><div class="cc-r ${h.amount > 0 ? "cc-plus" : ""}" style="${h.amount < 0 ? "color:#f4efe6" : ""}">${h.amount > 0 ? "+" : ""}${h.amount} ${C}</div></div>`).join("") || `<p class="cc-note">No history yet</p>`;
+    const hist = (W.history || []).map((h) => `<div class="cc-row"><div class="cc-ic">${h.label.startsWith("Lucky") ? "🎡" : h.label.startsWith("Sent") ? "↑" : h.label.startsWith("Received") ? "↓" : h.label.startsWith("Bought") ? "⭐" : h.label.startsWith("Daily") ? "🎁" : h.label.startsWith("Shan") ? "🃏" : "📺"}</div><div class="cc-t"><b>${esc(h.label)}</b><small>${fmt(h.ts)}</small></div><div class="cc-r ${h.amount > 0 ? "cc-plus" : ""}" style="${h.amount < 0 ? "color:#e53935" : h.amount === 0 ? "color:#999" : ""}">${h.amount > 0 ? "+" : ""}${h.amount} ${C}</div></div>`).join("") || `<p class="cc-note">No history yet</p>`;
     const b = sheet(`<div class="cc-head"><h3>${C} City Coins</h3><button class="cc-x">✕</button></div>
       <div class="cc-card">${C}<b>${W.coins}</b><br><span>City Coins</span></div>
       <div class="cc-acts">

@@ -97,7 +97,8 @@
         window.CityCoins?.set({ coins: d.coins });
         const b = el.querySelector(".sk-bal b"); if (b) b.textContent = d.coins;
         if (d.res === "win") setTimeout(() => window.CityCoins?.celebrate(d.win, `Shan Koe Mee win${d.mult > 1 ? " · x" + d.mult : ""}`), 900);
-        else if (d.res === "lose") tg?.HapticFeedback?.notificationOccurred("error");
+        else if (d.res === "lose") { tg?.HapticFeedback?.notificationOccurred("error"); toast(`😢 You lost ${-d.win} City Coins this round`); }
+        else if (d.res === "tie") toast("🤝 Tie · your bet is back");
       }
     };
     ws.onclose = () => { if (wantOpen) setTimeout(() => wantOpen && connect(), 1500); };
