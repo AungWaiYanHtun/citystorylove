@@ -48,6 +48,24 @@
   .cc-note{font-size:12px;opacity:.6;text-align:center;margin-top:12px}
   .cc-spin{display:inline-block;width:20px;height:20px;border:3px solid #fff4;border-top-color:#fff;border-radius:50%;animation:ccR 1s linear infinite;vertical-align:middle}
   @keyframes ccR{to{transform:rotate(360deg)}}
+  .cg-back{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:grid;place-items:center;animation:cgFade .2s ease}
+  .cg-back.out{opacity:0;transition:opacity .25s}
+  @keyframes cgFade{from{opacity:0}}
+  .cg-conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .cg-conf i{position:absolute;top:-20px;opacity:0;animation:cgFall linear forwards}
+  @keyframes cgFall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:.9;transform:translate(var(--x),105vh) rotate(720deg)}}
+  .cg-box{position:relative;width:min(84vw,300px);border-radius:24px;padding:26px 18px 18px;text-align:center;color:#fff;
+    background:linear-gradient(160deg,#2b1d5e,#1f6fff 70%,#22c3f3);box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;animation:cgPop .45s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes cgPop{from{transform:scale(.4);opacity:0}}
+  .cg-rays{position:absolute;left:50%;top:62px;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;
+    background:repeating-conic-gradient(rgba(255,255,255,.16) 0 12deg,transparent 12deg 24deg);animation:ccR 8s linear infinite;pointer-events:none}
+  .cg-coin{position:relative;width:84px;height:84px;object-fit:contain;animation:cgBounce 1.2s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(255,200,60,.6))}
+  @keyframes cgBounce{50%{transform:translateY(-8px) rotate(-6deg) scale(1.05)}}
+  .cg-t{position:relative;font-size:22px;font-weight:800;margin-top:8px;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .cg-amt{position:relative;font-size:34px;font-weight:900;color:#ffe27a;margin:4px 0;display:flex;align-items:center;justify-content:center;gap:6px}
+  .cg-amt img{width:32px;height:32px;object-fit:contain}
+  .cg-sub{position:relative;font-size:13px;opacity:.85}
+  .cg-ok{position:relative;margin-top:16px;width:100%;border:0;border-radius:14px;padding:12px;font-weight:800;font-size:15px;color:#3a2600;background:linear-gradient(90deg,#ffd54a,#ffb300);box-shadow:0 6px 18px rgba(255,180,0,.4)}
   .cc-wheel{font-size:52px;text-align:center;margin:10px 0}.cc-wheel.go{animation:ccR .5s linear infinite}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -145,7 +163,7 @@
       try {
         const r = await call("/api/coins/buy", "POST", { stars: Number(btn.dataset.s) });
         tg.openInvoice(r.invoiceLink, (st) => {
-          if (st === "paid") { toast("✅ Payment done! Adding City Coins…"); setTimeout(() => load().then(openWallet), 2500); }
+          if (st === "paid") { const amt = Number(btn.dataset.s) * (d.rate || 10); celebrate(amt, "Bought with Telegram Stars"); setTimeout(() => load().then(openWallet), 2500); }
           else if (st === "failed") toast("Payment failed.");
         });
       } catch (x) { toast(x.message); }
@@ -164,6 +182,33 @@
     b.querySelector("#cc-sp").onclick = openSpin;
   }
 
+  // ---------- Congratulations popup + confetti ----------
+  function celebrate(amount, sub) {
+    document.querySelector(".cg-back")?.remove();
+    const cols = ["#ffd54a", "#ff5c93", "#4fc3ff", "#4cd07d", "#b06bff", "#ff8a00"];
+    let conf = "";
+    for (let i = 0; i < 70; i++) {
+      const l = Math.random() * 100, d = (Math.random() * 0.6).toFixed(2), t = (1.8 + Math.random() * 1.4).toFixed(2);
+      const w = 6 + Math.random() * 6, r = Math.random() > 0.5 ? "50%" : "2px", x = ((Math.random() - 0.5) * 160).toFixed(0);
+      conf += `<i style="left:${l}%;width:${w}px;height:${w * 1.4}px;border-radius:${r};background:${cols[i % cols.length]};animation-delay:${d}s;animation-duration:${t}s;--x:${x}px"></i>`;
+    }
+    const el = document.createElement("div"); el.className = "cg-back";
+    el.innerHTML = `<div class="cg-conf">${conf}</div>
+      <div class="cg-box">
+        <div class="cg-rays"></div>
+        <img src="assets/coin.png" class="cg-coin" alt="">
+        <div class="cg-t">Congratulations!</div>
+        <div class="cg-amt">+${amount} <img src="assets/coin.png" alt=""></div>
+        <div class="cg-sub">${esc(sub || "")}</div>
+        <button class="cg-ok">Collect</button>
+      </div>`;
+    document.body.appendChild(el);
+    tg?.HapticFeedback?.notificationOccurred("success");
+    const close = () => { el.classList.add("out"); setTimeout(() => el.remove(), 250); };
+    el.querySelector(".cg-ok").onclick = close;
+    el.onclick = (e) => { if (e.target === el) close(); };
+  }
+
   async function watchAd() {
     if (busy) return;
     if (W.ads >= W.adsMax) return toast("Daily ad limit reached. Come back tomorrow!");
@@ -173,7 +218,7 @@
     const r = document.querySelector("#cc-ad .cc-r"); if (r) r.innerHTML = '<span class="cc-spin"></span>';
     try {
       const res = await adCtl.show();
-      if (res && res.done) { const d = await call("/api/coins/ad", "POST"); setW(d); toast(`🎁 +${d.added} City Coin!`); }
+      if (res && res.done) { const d = await call("/api/coins/ad", "POST"); setW(d); celebrate(d.added, "Reward for watching an ad"); }
       else toast("Ad not finished, no reward this time.");
     } catch (e) {
       toast(e?.description || e?.message || "No ad available right now. Try again later.");
@@ -193,7 +238,7 @@
         const [d] = await Promise.all([call("/api/coins/spin", "POST"), new Promise((r) => setTimeout(r, 1800))]);
         setW(d); wh.classList.remove("go"); wh.textContent = "🎉";
         b.querySelector("#cc-msg").innerHTML = `You won ${d.prize} ${C}!`;
-        tg.HapticFeedback?.notificationOccurred("success");
+        celebrate(d.prize, "Lucky Spin prize");
       } catch (err) { wh.classList.remove("go"); toast(err.message); }
       finally { busy = false; }
     };
@@ -213,6 +258,6 @@
     try { const c = JSON.parse(localStorage.getItem("cc_w") || "null"); if (c) setW(c); } catch {}
     if (API && tg?.initData) load();
   }
-  window.CityCoins = { open: openWallet, missions: openMissions, reload: load };
+  window.CityCoins = { open: openWallet, missions: openMissions, reload: load, celebrate };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();

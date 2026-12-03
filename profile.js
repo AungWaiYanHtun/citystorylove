@@ -122,7 +122,7 @@
   #csl-prof,#csl-set{display:none;padding:14px 14px 20px;max-width:560px;margin:0 auto}
   body.tab-profile main,body.tab-settings main{display:none}
   body.tab-profile #csl-prof{display:block}body.tab-settings #csl-set{display:block}
-  body.tab-settings #csl-nav{display:none}
+  body.tab-settings #csl-nav,body.tab-settings .topbar,body.tab-settings #cc-pill{display:none!important}
   .pf-hero{text-align:center;padding:10px 0 6px}
   .pf-av{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--acc),#7a5cff);overflow:hidden}
   .pf-av img{width:100%;height:100%;object-fit:cover}
