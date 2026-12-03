@@ -96,7 +96,7 @@
   const fmt = (ts) => new Date(ts).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
 
   function openWallet() {
-    const hist = (W.history || []).map((h) => `<div class="cc-row"><div class="cc-ic">${h.label.startsWith("Lucky") ? "🎡" : h.label.startsWith("Sent") ? "↑" : h.label.startsWith("Received") ? "↓" : h.label.startsWith("Bought") ? "⭐" : "📺"}</div><div class="cc-t"><b>${esc(h.label)}</b><small>${fmt(h.ts)}</small></div><div class="cc-r ${h.amount > 0 ? "cc-plus" : ""}" style="${h.amount < 0 ? "color:#f4efe6" : ""}">${h.amount > 0 ? "+" : ""}${h.amount} ${C}</div></div>`).join("") || `<p class="cc-note">No history yet</p>`;
+    const hist = (W.history || []).map((h) => `<div class="cc-row"><div class="cc-ic">${h.label.startsWith("Lucky") ? "🎡" : h.label.startsWith("Sent") ? "↑" : h.label.startsWith("Received") ? "↓" : h.label.startsWith("Bought") ? "⭐" : h.label.startsWith("Daily") ? "🎁" : h.label.startsWith("Shan") ? "🃏" : "📺"}</div><div class="cc-t"><b>${esc(h.label)}</b><small>${fmt(h.ts)}</small></div><div class="cc-r ${h.amount > 0 ? "cc-plus" : ""}" style="${h.amount < 0 ? "color:#f4efe6" : ""}">${h.amount > 0 ? "+" : ""}${h.amount} ${C}</div></div>`).join("") || `<p class="cc-note">No history yet</p>`;
     const b = sheet(`<div class="cc-head"><h3>${C} City Coins</h3><button class="cc-x">✕</button></div>
       <div class="cc-card">${C}<b>${W.coins}</b><br><span>City Coins</span></div>
       <div class="cc-acts">
@@ -174,11 +174,13 @@
   function openMissions() {
     const adDone = W.ads >= W.adsMax;
     const b = sheet(`<div class="cc-head"><button class="cc-bk">‹</button><h3>Missions</h3><button class="cc-x">✕</button></div>
+      <div class="cc-row cc-btn ${W.bonusClaimed ? "cc-off" : ""}" id="cc-bo"><div class="cc-ic">🎁</div><div class="cc-t"><b>Daily Bonus · Day ${W.bonusDay || 1}</b><small>${W.bonusClaimed ? "Claimed today · come back tomorrow" : `Claim +${W.bonusAmount || 10} ${C} free`} · 7-day streak</small></div><div class="cc-r">${W.bonusClaimed ? "✓" : "Claim ›"}</div></div>
       <div class="cc-row cc-btn ${adDone ? "cc-off" : ""}" id="cc-ad"><div class="cc-ic">📺</div><div class="cc-t"><b>Watch ads</b><small>+${W.adReward} ${C} for each ad · ${W.adsMax} ads a day</small></div><div class="cc-r">${W.ads} / ${W.adsMax} ›</div></div>
       <div class="cc-row cc-btn ${W.spinsLeft ? "" : "cc-off"}" id="cc-sp"><div class="cc-ic">🎡</div><div class="cc-t"><b>Lucky Spin</b><small>Free spin daily · win up to 10 ${C}</small></div><div class="cc-r">${W.spinsLeft} spins ›</div></div>
       <p class="cc-note">Limits reset every day at 00:00 (Myanmar time).</p>`);
     b.querySelector(".cc-bk").onclick = openWallet;
     b.querySelector("#cc-ad").onclick = watchAd;
+    b.querySelector("#cc-bo").onclick = claimBonus;
     b.querySelector("#cc-sp").onclick = openSpin;
   }
 
@@ -207,6 +209,15 @@
     const close = () => { el.classList.add("out"); setTimeout(() => el.remove(), 250); };
     el.querySelector(".cg-ok").onclick = close;
     el.onclick = (e) => { if (e.target === el) close(); };
+  }
+
+  async function claimBonus() {
+    if (busy) return;
+    if (W.bonusClaimed) return toast("Daily Bonus already claimed. Come back tomorrow!");
+    busy = true;
+    try { const d = await call("/api/coins/bonus", "POST"); setW(d); celebrate(d.added, `Daily Bonus · Day ${d.day}`); }
+    catch (e) { toast(e.message); }
+    finally { busy = false; openMissions(); }
   }
 
   async function watchAd() {
@@ -251,13 +262,13 @@
     const main = document.querySelector("main");
     if (main && !document.getElementById("cc-banner")) {
       const bn = document.createElement("div"); bn.id = "cc-banner";
-      bn.innerHTML = `<div><b>🎯 Missions · free City Coins</b><small>Optional · watch ads, free daily Lucky Spin</small></div><button>Open</button>`;
+      bn.innerHTML = `<div><b>🎯 Missions · free City Coins</b><small>Daily Bonus · watch ads · free Lucky Spin</small></div><button>Open</button>`;
       bn.querySelector("button").onclick = () => { openMissions(); load().then(() => document.getElementById("cc-ad") && openMissions()); };
       main.prepend(bn);
     }
     try { const c = JSON.parse(localStorage.getItem("cc_w") || "null"); if (c) setW(c); } catch {}
     if (API && tg?.initData) load();
   }
-  window.CityCoins = { open: openWallet, missions: openMissions, reload: load, celebrate };
+  window.CityCoins = { open: openWallet, missions: openMissions, reload: load, celebrate, set: setW, get: () => W };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
