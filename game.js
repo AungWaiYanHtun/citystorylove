@@ -8,11 +8,11 @@
   if (!tg?.initData) { root.innerHTML = "<p style='text-align:center;opacity:.7'>Open in Telegram to play.</p>"; return; }
 
   root.innerHTML = `
-    <div style="text-align:center;padding:16px">
-      <p id="g-status">Connecting…</p>
-      <p>Online: <b id="g-online">0</b></p>
-      <button id="g-tap" class="button button-gold" style="font-size:20px;padding:18px 40px">👆 Tap</button>
-      <h3 style="margin-top:20px">🏆 Top 10</h3>
+    <div style="text-align:center;padding:10px;font-size:14px">
+      <p id="g-status" style="margin:6px 0">Connecting…</p>
+      <p style="margin:6px 0 12px">Online: <b id="g-online">0</b></p>
+      <button id="g-tap" class="button button-gold" style="font-size:16px;padding:12px 30px">👆 Tap</button>
+      <h3 style="margin-top:16px;font-size:16px">🏆 Top 10</h3>
       <ol id="g-top" style="text-align:left;max-width:320px;margin:0 auto"></ol>
     </div>`;
   const $ = (id) => document.getElementById(id);

@@ -12,43 +12,43 @@
   const me = tg?.initDataUnsafe?.user || {};
 
   const css = `
-  #cc-pill{position:fixed;top:12px;right:14px;z-index:50;display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-weight:700;border:0;color:inherit;font-size:16px}
+  #cc-pill{position:fixed;top:12px;right:14px;z-index:50;display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-weight:700;border:0;color:inherit;font-size:14px}
   .cc-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:flex;align-items:flex-end}
-  .cc-sheet{width:100%;max-height:88vh;overflow:auto;background:#1b1915;color:#f4efe6;border-radius:22px 22px 0 0;padding:14px 16px 28px;animation:ccUp .25s ease}
+  .cc-sheet{width:100%;max-height:88vh;overflow:auto;background:var(--panel,#1b1915);color:var(--text,#f4efe6);border-radius:18px 18px 0 0;padding:10px 14px 22px;font-size:14px;animation:ccUp .25s ease}
   @keyframes ccUp{from{transform:translateY(40px);opacity:0}}
   .cc-grab{width:44px;height:5px;border-radius:9px;background:#555;margin:0 auto 10px}
-  .cc-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.cc-head h3{flex:1;margin:0;font-size:20px}
-  .cc-x,.cc-bk{border:0;background:rgba(255,255,255,.08);color:inherit;width:34px;height:34px;border-radius:50%;font-size:16px}
-  .cc-card{border-radius:20px;padding:26px 10px;text-align:center;background:linear-gradient(135deg,#1f6fff,#22c3f3);color:#fff;box-shadow:0 10px 30px rgba(30,110,255,.35)}
-  .cc-card b{font-size:48px;display:block}.cc-card span{opacity:.9}
-  .cc-acts{display:flex;justify-content:center;margin:16px 0}
-  .cc-act{border:0;background:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
-  .cc-act i{font-style:normal;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:24px}
+  .cc-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.cc-head h3{flex:1;margin:0;font-size:17px}
+  .cc-x,.cc-bk{border:0;background:rgba(255,255,255,.08);color:inherit;width:30px;height:30px;border-radius:50%;font-size:14px}
+  .cc-card{border-radius:20px;padding:16px 10px;text-align:center;background:linear-gradient(135deg,#1f6fff,#22c3f3);color:#fff;box-shadow:0 10px 30px rgba(30,110,255,.35)}
+  .cc-card b{font-size:34px;display:block}.cc-card span{opacity:.9}
+  .cc-acts{display:flex;justify-content:center;margin:12px 0}
+  .cc-act{border:0;background:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:600;font-size:12px}
+  .cc-act i{font-style:normal;width:46px;height:46px;border-radius:50%;background:rgba(127,127,127,.15);display:grid;place-items:center;font-size:19px}
   .cc-sub{color:#d9b66a;font-weight:700;margin:14px 0 6px}
-  .cc-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:8px}
-  .cc-row .cc-ic{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:22px}
-  .cc-row .cc-t{flex:1}.cc-row .cc-t b{display:block}.cc-row .cc-t small{opacity:.7}
-  .cc-row .cc-r{font-weight:700;color:#4fc3ff}.cc-plus{color:#4cd07d!important}
+  .cc-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(127,127,127,.09);margin-bottom:7px}
+  .cc-row .cc-ic{width:38px;height:38px;border-radius:10px;background:rgba(127,127,127,.15);display:grid;place-items:center;font-size:18px}
+  .cc-row .cc-t{flex:1}.cc-row .cc-t b{display:block}.cc-row .cc-t b{font-size:14px}.cc-row .cc-t small{opacity:.7;font-size:12px}
+  .cc-row .cc-r{font-weight:700;color:#4fc3ff;font-size:13px}.cc-plus{color:#4cd07d!important}
   .cc-row.cc-btn{cursor:pointer}.cc-row.cc-off{opacity:.5}
   .cc-coin{width:1.15em;height:1.15em;vertical-align:-.2em;object-fit:contain}
-  .cc-card .cc-coin{width:60px;height:60px;vertical-align:middle;margin-right:8px}
+  .cc-card .cc-coin{width:42px;height:42px;vertical-align:middle;margin-right:8px}
   .cc-card b{display:inline!important;vertical-align:middle}
-  .cc-acts{gap:22px}
-  .cc-in{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid #fff2;background:rgba(255,255,255,.06);color:inherit;font-size:16px;margin:6px 0 10px}
-  .cc-go{width:100%;padding:14px;border:0;border-radius:14px;background:#1f6fff;color:#fff;font-weight:700;font-size:16px}
+  .cc-acts{gap:16px}
+  .cc-in{width:100%;box-sizing:border-box;padding:11px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:rgba(127,127,127,.08);color:inherit;font-size:15px;margin:6px 0 10px}
+  .cc-go{width:100%;padding:11px;border:0;border-radius:12px;background:#1f6fff;color:#fff;font-weight:700;font-size:15px}
   .cc-go:disabled{opacity:.5}
   .cc-err{color:#ff7a7a;font-size:14px;min-height:18px}
-  .cc-id{font-size:28px;font-weight:800;text-align:center;letter-spacing:1px;margin:14px 0}
+  .cc-id{font-size:22px;font-weight:800;text-align:center;letter-spacing:1px;margin:14px 0}
   .cc-packs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .cc-pack{border:0;border-radius:14px;padding:14px;background:rgba(255,255,255,.06);color:inherit;text-align:center}
-  .cc-pack b{display:block;font-size:20px}.cc-pack small{opacity:.7}
-  #cc-banner{display:flex;align-items:center;gap:12px;margin:12px 14px;padding:14px;border-radius:16px;background:rgba(31,111,255,.12);border-left:4px solid #1f6fff}
+  .cc-pack{border:0;border-radius:12px;padding:11px;background:rgba(127,127,127,.1);color:inherit;text-align:center}
+  .cc-pack b{display:block;font-size:17px}.cc-pack small{opacity:.7}
+  #cc-banner{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(31,111,255,.12);border-left:3px solid #1f6fff;font-size:13px}#cc-banner b{font-size:14px}#cc-banner small{font-size:11.5px}
   #cc-banner div{flex:1}#cc-banner b{display:block}#cc-banner small{opacity:.75}
-  #cc-banner button{border:0;border-radius:999px;padding:10px 20px;background:#1f6fff;color:#fff;font-weight:700}
+  #cc-banner button{border:0;border-radius:999px;padding:7px 15px;font-size:13px;background:#1f6fff;color:#fff;font-weight:700}
   .cc-note{font-size:12px;opacity:.6;text-align:center;margin-top:12px}
   .cc-spin{display:inline-block;width:20px;height:20px;border:3px solid #fff4;border-top-color:#fff;border-radius:50%;animation:ccR 1s linear infinite;vertical-align:middle}
   @keyframes ccR{to{transform:rotate(360deg)}}
-  .cc-wheel{font-size:64px;text-align:center;margin:10px 0}.cc-wheel.go{animation:ccR .5s linear infinite}`;
+  .cc-wheel{font-size:52px;text-align:center;margin:10px 0}.cc-wheel.go{animation:ccR .5s linear infinite}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
