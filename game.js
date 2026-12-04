@@ -120,6 +120,8 @@
   .sk-bank span img,.sk-bank span svg{width:14px;height:14px}
   .sk-pot{position:relative;width:30px;height:36px}
   .st.dealer.t .st-cards{top:122px}
+  .st-tag.auto{background:linear-gradient(180deg,#ffd76a,#b07a10);color:#3a2600;font-size:10px;margin-bottom:2px}
+  .st-co{display:block;font-style:normal;font-size:11px;font-weight:800;color:#f3cf7a;line-height:1.1}
   .st.dealer .st-nm{min-width:96px}.st.dealer .st-nm>div{font-weight:800}
   .dk-bank{display:flex;justify-content:center;align-items:center;gap:3px;color:#ffe08a;font-size:13px}.dk-bank svg,.dk-bank img{width:13px;height:13px}
   .dk-bank em{font-style:normal;font-size:11px}.dk-bank em.up{color:#7dff9a}.dk-bank em.dn{color:#ff8a80}
@@ -380,18 +382,29 @@
       <div id="sk-bp"></div>
       <div id="sk-sq"></div>`;
     el.classList.add("on");
-    el.querySelector("#sk-x").onclick = closeTable;
+    el.querySelector("#sk-x").onclick = exitTable;
     el.querySelector("#sk-h").onclick = () => showRules(el);
     el.querySelector("#sk-w").onclick = () => window.CityCoins?.open();
-    try { tg.BackButton.offClick(lobbyBack); tg.BackButton.show(); tg.BackButton.onClick(closeTable); } catch {}
+    try { tg.BackButton.offClick(lobbyBack); tg.BackButton.show(); tg.BackButton.onClick(exitTable); } catch {}
     render(); connect();
   }
   function closeTable() {
     wantOpen = false; el.classList.remove("on"); el.innerHTML = "";
     try { ws && ws.close(); } catch {}
     ws = null; clearInterval(timerT);
-    try { tg.BackButton.offClick(closeTable); if (lob.classList.contains("on")) { tg.BackButton.onClick(lobbyBack); paintBal(); } else tg.BackButton.hide(); } catch {}
+    leaveAfter = false;
+    try { tg.BackButton.offClick(exitTable); if (lob.classList.contains("on")) { tg.BackButton.onClick(lobbyBack); paintBal(); } else tg.BackButton.hide(); } catch {}
     window.CityCoins?.reload();
+  }
+  // EXIT: free before your round starts; once you have bet (or you are banker) you leave automatically when the round ends
+  let leaveAfter = false;
+  function exitTable() {
+    const me = S?.seats?.find((s) => s.uid === S?.you), iBank = S?.dealer?.uid === S?.you;
+    if (ws?.readyState === 1 && ((me && me.bet) || iBank)) {
+      send({ t: "leave" }); leaveAfter = true; haptic("light");
+      toast("Round in progress · you will leave automatically when it ends"); render(); return;
+    }
+    send({ t: "leave" }); closeTable();
   }
   function newRound() { round++; seen = new Set(); peeked = new Set(); sqKey = ""; sqClosed = ""; floated = new Set(); flowedU = new Set(); }
   function connect() {
@@ -401,15 +414,18 @@
       const d = JSON.parse(e.data);
       if (d.t === "state") {
         if ((d.phase === "wait" || d.phase === "bet") && lastPh === "show") { newRound(); bpHide = false; }
-        lastPh = d.phase; S = d; endAt = Date.now() + d.left; render();
+        lastPh = d.phase; S = d; endAt = Date.now() + d.left;
+        if (leaveAfter && !d.seats.some((s) => s.uid === d.you) && d.dealer?.uid !== d.you) return closeTable();
+        render();
       }
+      if (d.t === "leaving") leaveAfter = true;
       if (d.t === "err") { toast(d.text); if (/Not enough|Bet |Max bet|Bank limit|full/.test(d.text)) { bpHide = false; render(); } }
       if (d.t === "bal") {
         window.CityCoins?.set({ coins: d.coins });
         paintBal(d.coins);
         if (d.res === "win") { haptic("win"); setTimeout(() => window.CityCoins?.celebrate(d.win, `Shan9Mee win${d.mult > 1 ? " · x" + d.mult : ""}`), 2200); }
         else if (d.res === "lose") { haptic("error"); toast(`😢 You lost ${-d.win} City Coins this round`); }
-        else if (d.res === "tie") toast("🤝 Tie · your bet is back");
+        else if (d.res === "tie") toast("🏦 Bank is empty · your bet is back");
         else if (d.res === "bank") { haptic(d.win >= 0 ? "win" : "error"); toast(d.win >= 0 ? `👑 Banker round: +${d.win} City Coins` : `👑 Banker round: ${d.win} City Coins`); }
       }
     };
@@ -426,8 +442,10 @@
       • Points = card total, last digit only (10, J, Q, K = 0). 9 is best. <b>0 points (bu) never wins.</b><br>
       • 8 or 9 with 2 cards = <b>SHAN</b> (e.g. 8 + A = 9). It stands automatically and beats a 3-card hand with the same points.<br>
       • Tap <b>DRAW</b> for a 3rd card or <b>STAND</b> to keep your hand. The banker draws on 0–4.<br>
-      • Win x1 · pair or same suit with 2 cards <b>x2</b> · 3 same suit x3 · three of a kind x5 · same points = tie, bet back.<br>
-      • <b>Banker</b>: the next player clockwise puts the bank on the table (Beginner 100 · Pro 1,000 · VIP 10,000). All bets together can't be more than the bank. Losing bets go into the bank, winners are paid from it.<br>
+      • Win x1 · pair or same suit with 2 cards <b>x2</b> · 3 same suit x3 · three of a kind x5 · same points: Shan beats 3 cards, else the <b>higher card wins</b> (K high … A low; ♠ &gt; ♥ &gt; ♦ &gt; ♣). No ties.<br>
+      • EXIT is free before you bet. After you bet you can't leave; if you go offline or press EXIT, the game plays AUTO and you leave when the round ends.<br>
+      • <b>Banker</b>: the next player clockwise puts the bank on the table (Beginner 100 · Pro 1,000 · VIP 10,000). Bet any amount from min to max. Losing bets go into the bank, winners are paid from it in turn; if the bank runs out, the rest are not paid.<br>
+      • Computer players get 5,000 coins a day; their coins show under their names.<br>
       • When the bank grows to <b>3x</b> (e.g. 300), <b>TEIN</b> starts: Tein 1, 2, 3, then the banker takes the bank and the next player clockwise is banker. If the bank runs out, the banker changes too.<br>
       • Real players first. When the table is short of people, computer players fill the empty seats.<br>
       <small style="opacity:.7">City Coins have no cash value and cannot be withdrawn.</small></div>`;
@@ -505,10 +523,11 @@
       if (ph === "show" && s.res && rv) {
         const shan = s.cards && isShan(s.cards);
         tag = s.res === "win" ? `<div class="st-tag win">${shan ? "SHAN · " : ""}WIN</div>${s.mult > 1 ? `<div class="st-x">x${s.mult}</div>` : ""}`
-          : s.res === "tie" ? `<div class="st-tag tie">TIE</div>` : `<div class="st-tag lose">LOSE</div>`;
+          : s.res === "tie" ? `<div class="st-tag tie">NO PAY</div>` : `<div class="st-tag lose">LOSE</div>`;
+        if (s.auto) tag = `<div class="st-tag auto">AUTO</div>` + tag;
       } else if (s.cards && isShan(s.cards) && showPts) tag = `<div class="st-tag shan">SHAN</div>`;
       const ringOn = (ph === "play" && s.bet && !s.stood) || (ph === "bet" && mine);
-      const nm = `<div class="st-nm">${s.bet ? `<b>${C.replace('cc-coin', 'cc-coin" style="width:12px;height:12px;vertical-align:-1px')} ${fmt(s.bet)}</b>` : ""}<div>${mine ? "You" : esc(s.name)}</div></div>`;
+      const nm = `<div class="st-nm">${s.bet ? `<b>${C.replace('cc-coin', 'cc-coin" style="width:12px;height:12px;vertical-align:-1px')} ${fmt(s.bet)}</b>` : ""}<div>${mine ? "You" : esc(s.name)}</div>${(mine ? bal() : s.coins) != null ? `<i class="st-co">${fmt(mine ? bal() : s.coins)}</i>` : ""}</div>`;
       const av = `<div class="st-av">${avatar(s)}${ring("u" + s.uid, ringOn)}</div>`;
       parts.push(`<div class="st ${side} ${ud} ${mine ? "me" : ""}" data-uid="${s.uid}" style="left:${L}%;top:${Tp}%">
         ${ud === "up" ? nm + av : av + nm}
@@ -528,7 +547,7 @@
     if (!S) msg = "Connecting…";
     else if (ph === "play") msg = me && me.bet ? (me.stood ? "Waiting for other players…" : "") : "No bet this round · bet in the next round";
     else if (ph === "show" && iBank) msg = D.net >= 0 ? `👑 Banker +${D.net}` : `👑 Banker ${D.net}`;
-    else if (ph === "show") msg = me ? (me.res === "win" ? `🎉 You win +${me.win}${me.mult > 1 ? " (x" + me.mult + ")" : ""}` : me.res === "tie" ? "🤝 Tie · bet returned" : `😢 You lose -${me.bet}`) : "Results";
+    else if (ph === "show") msg = me ? (me.res === "win" ? `🎉 You win +${me.win}${me.mult > 1 ? " (x" + me.mult + ")" : ""}` : me.res === "tie" ? "🏦 Bank empty · bet returned" : `😢 You lose -${me.bet}`) : "Results";
     else if (iBank) msg = `👑 You are the banker · bank ${D.pot}${D.tein ? ` · TEIN ${D.tein}/3` : ""}`;
     else if (bpHide) msg = `<button class="sq-btn" id="sk-open">🪙 ${me?.bet ? "Add bet" : "Place bet"}</button>`;
     const inRound = !!(me && me.bet && (me.cards?.length || me.n));
@@ -562,15 +581,15 @@
     const host = el.querySelector("#sk-bp");
     const open = S && (ph === "wait" || ph === "bet") && !bpHide && !(S.dealer && S.dealer.uid === S.you);
     if (!open) { host.innerHTML = ""; return; }
-    const have = me?.bet || 0, room = Math.min(T.max - have, S.bankLeft ?? Infinity), coins = bal();
+    const have = me?.bet || 0, room = T.max - have, coins = bal();
     const hi = Math.max(0, Math.min(room, coins)), lo = T.min;
     const can = hi >= lo;
     betV = Math.max(lo, Math.min(betV, hi || lo));
     const step = T.min;
     const pct = (v) => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 0);
     const keep = host.querySelector(".bp");
-    if (keep && keep.dataset.k === `${have}:${hi}:${S.bankLeft}`) return;           // nothing changed: keep the slider as the user left it
-    host.innerHTML = `<div class="bp" data-k="${have}:${hi}:${S.bankLeft}">
+    if (keep && keep.dataset.k === `${have}:${hi}`) return;           // nothing changed: keep the slider as the user left it
+    host.innerHTML = `<div class="bp" data-k="${have}:${hi}">
       <div class="clk" id="bp-clk">•</div><button class="bp-min" id="bp-min">✕</button>
       <div class="bp-row a"><span>${C}</span><span>${coins}</span></div>
       <div class="bp-row b"><span>BET</span><span id="bp-v">${betV}</span></div>
@@ -578,7 +597,7 @@
         <input type="range" id="bp-r" min="${lo}" max="${Math.max(lo, hi)}" step="${step}" value="${betV}" style="--p:${pct(betV)}%" ${can ? "" : "disabled"}></div>
       <div class="bp-ch">${T.chips.map((c) => `<button data-c="${c}" ${c > hi ? "disabled style='opacity:.35'" : ""}>${c.toLocaleString()}</button>`).join("")}</div>
       <div class="bp-ac"><button class="gb reset" id="bp-rs">Reset</button>
-        <div class="bp-mid"><b>${have ? have.toLocaleString() : "—"}</b>${have ? "Your bet" : S.bankLeft != null ? "Bank left " + fmt(S.bankLeft) : "Max " + T.max.toLocaleString()}</div>
+        <div class="bp-mid"><b>${have ? have.toLocaleString() : "—"}</b>${have ? "Your bet" : "Max " + T.max.toLocaleString()}</div>
         <button class="gb go" id="bp-go" ${can ? "" : "disabled"}>BET</button></div></div>`;
     const r = host.querySelector("#bp-r"), v = host.querySelector("#bp-v");
     const set = (x) => { betV = Math.max(lo, Math.min(hi, Math.round(x / step) * step)); r.value = betV; v.textContent = betV; r.style.setProperty("--p", pct(betV) + "%"); };
