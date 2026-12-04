@@ -1,5 +1,5 @@
 /* Home: Shan9Mee app icon -> lobby (rooms) -> Shan Koe Mee table (Cloudflare Durable Object "ShanTable").
-   Black & gold casino look: tall stadium table, 7 seats + house dealer (top-left), bet panel with MIN/MAX slider,
+   Black & gold casino look: tall stadium table, 8 seats, rotating banker (DEALER badge moves each round), bots fill empty seats, bet panel with MIN/MAX slider,
    big drag-to-peek cards, STAND / DRAW, WIN / LOSE ribbons, coins flying to and from the dealer. */
 (function () {
   const tg = window.Telegram?.WebApp;
@@ -15,11 +15,11 @@
     { id: "t1000", title: "VIP", min: 1000, max: 10000, chips: [1000, 2000, 5000, 10000], bg: "linear-gradient(135deg,#3d0f17,#b0263b)" },
   ];
   const PH_MS = { bet: 12000, play: 15000, show: 8000 };
-  const NSEAT = 7;
+  const NSEAT = 8;
   // seat slots (% of the play area). slot 0 = you, bottom centre; then clockwise.
   // [left%, top%, side, name box up/down]. slot 0 = you (bottom centre), then clockwise. Dealer sits top-left.
-  const SLOT = [[50, 90, "b", "dn"], [10, 74, "l", "dn"], [10, 50, "l", "dn"], [50, 7, "t", "up"], [90, 24, "r", "up"], [90, 50, "r", "dn"], [90, 74, "r", "dn"]];
-  const DSLOT = [10, 24, "l", "up"];
+  const SLOT = [[50, 90, "b", "dn"], [10, 74, "l", "dn"], [10, 50, "l", "dn"], [10, 24, "l", "up"], [50, 7, "t", "up"], [90, 24, "r", "up"], [90, 50, "r", "dn"], [90, 74, "r", "dn"]];
+  const HSLOT = [50, 24, "t", "up"];   // House banker (when no player can bank) when the top seat is taken
 
   const css = `
   .gl-h{font-size:17px;font-weight:800;margin:16px 2px 10px}
@@ -57,7 +57,7 @@
   #s9{z-index:79;display:none;overflow-y:auto}
   #s9.on{display:block}
   .lb-body{padding:60px 12px calc(96px + env(safe-area-inset-bottom))}
-  .lb-hero{position:relative;height:190px;display:flex;align-items:center;justify-content:space-between;padding:0 6px}
+  .lb-hero{position:relative;height:190px;display:flex;align-items:center;justify-content:center;padding:0 6px}
   .lb-fan{position:relative;width:150px;height:150px}
   .lb-fan .bc2{position:absolute;width:70px;height:100px;border-radius:9px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.6);font-family:Georgia,serif;font-weight:900;color:#111}
   .lb-fan .bc2 b{position:absolute;left:7px;top:5px;font-size:22px}.lb-fan .bc2 i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:44px}
@@ -227,11 +227,11 @@
     <rect width="100" height="100" fill="url(#s9bg)"/>
     <circle cx="50" cy="44" r="34" fill="none" stroke="rgba(255,215,130,.25)" stroke-width="1.5"/>
     <g transform="rotate(-14 50 50)"><rect x="22" y="18" width="34" height="48" rx="5" fill="#fff" stroke="#d8c9a0"/>
-      <text x="26" y="31" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#111">A</text>
+      <text x="26" y="31" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#111">8</text>
       <text x="39" y="51" font-size="20" text-anchor="middle" fill="#111">♠</text></g>
     <g transform="rotate(12 50 50)"><rect x="44" y="18" width="34" height="48" rx="5" fill="#fff" stroke="#d8c9a0"/>
-      <text x="48" y="31" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#d81b2a">9</text>
-      <text x="61" y="51" font-size="20" text-anchor="middle" fill="#d81b2a">♥</text></g>
+      <text x="48" y="31" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#111">A</text>
+      <text x="61" y="51" font-size="20" text-anchor="middle" fill="#111">♠</text></g>
     <rect x="14" y="70" width="72" height="20" rx="10" fill="#0a0a0a" stroke="url(#s9gd)" stroke-width="2"/>
     <text x="50" y="85" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="13" fill="url(#s9gd)">SHAN9</text>
   </svg>`;
@@ -256,7 +256,6 @@
       <button class="exitb s9-x" id="s9-x"><i>⎋</i>EXIT</button>
       <div class="lb-body">
         <div class="lb-hero">
-          <div class="lb-fan"><div class="bc2"><b>A</b><i>♠</i></div><div class="bc2 red"><b>9</b><i>♥</i></div></div>
           <div class="lb-me"><div class="lb-av" style="${ph ? `background-image:url('${esc(ph)}')` : `background:linear-gradient(135deg,hsl(${hue(u.id)} 60% 45%),hsl(${(hue(u.id) + 50) % 360} 65% 30%))`}">${ph ? "" : esc(nm.charAt(0).toUpperCase())}</div>
             <div>${esc(nm)}</div><b>${C}<span class="js-bal">${bal()}</span></b></div>
         </div>
@@ -354,6 +353,7 @@
         if (d.res === "win") { haptic("win"); setTimeout(() => window.CityCoins?.celebrate(d.win, `Shan9Mee win${d.mult > 1 ? " · x" + d.mult : ""}`), 2200); }
         else if (d.res === "lose") { haptic("error"); toast(`😢 You lost ${-d.win} City Coins this round`); }
         else if (d.res === "tie") toast("🤝 Tie · your bet is back");
+        else if (d.res === "bank") { haptic(d.win >= 0 ? "win" : "error"); toast(d.win >= 0 ? `👑 Banker round: +${d.win} City Coins` : `👑 Banker round: ${d.win} City Coins`); }
       }
     };
     ws.onclose = () => { if (wantOpen) setTimeout(() => wantOpen && connect(), 1500); };
@@ -366,12 +366,12 @@
   function showRules(host) {
     const r = document.createElement("div"); r.className = "sk-rules";
     r.innerHTML = `<div><h4>🃏 Shan9Mee · How to play</h4>
-      • The House is the dealer. Up to 7 players per table.<br>
-      • Points = card total mod 10 (10, J, Q, K = 0).<br>
-      • 8 or 9 with 2 cards = <b>SHAN</b> (stands automatically).<br>
-      • Tap <b>Draw</b> for a 3rd card, or <b>Stand</b> to keep your hand.<br>
-      • Dealer draws a 3rd card on 0–4.<br>
-      • Win x1 · pair / same suit (2 cards) x2 · 3 same suit x3 · three of a kind x5 · tie = bet back.<br>
+      • Points = card total, last digit only (10, J, Q, K = 0). 9 is best. <b>0 points (bu) never wins.</b><br>
+      • 8 or 9 with 2 cards = <b>SHAN</b> (e.g. 8 + A = 9). It stands automatically and beats a 3-card hand with the same points.<br>
+      • Tap <b>DRAW</b> for a 3rd card or <b>STAND</b> to keep your hand. The banker draws on 0–4.<br>
+      • Win x1 · pair or same suit with 2 cards <b>x2</b> · 3 same suit x3 · three of a kind x5 · same points = tie, bet back.<br>
+      • <b>Banker changes every round</b> to the next seated player (needs a bank of max bet x5). The banker collects losing bets and pays winners from the bank.<br>
+      • Real players first. When the table is short of people, computer players fill the empty seats.<br>
       <small style="opacity:.7">City Coins have no cash value and cannot be withdrawn.</small></div>`;
     r.onclick = () => r.remove(); (host || el).appendChild(r);
   }
@@ -382,31 +382,38 @@
     const ph = S?.phase || "wait";
     const seats = S?.seats || [];
     const me = seats.find((s) => s.uid === S?.you);
-    let myPos = me?.pos;
-    if (myPos == null) { const used = new Set(seats.map((s) => s.pos)); myPos = 0; while (used.has(myPos) && myPos < NSEAT) myPos++; myPos %= NSEAT; }
-    const bySlot = {}; seats.forEach((s) => (bySlot[((s.pos ?? 0) - myPos + NSEAT) % NSEAT] = s));
+    const D = S?.dealer, iBank = D && D.uid === S?.you;
+    let myPos = me?.pos ?? (iBank ? D.pos : null);
+    if (myPos == null) { const used = new Set(seats.map((s) => s.pos)); if (D && !D.house) used.add(D.pos); myPos = 0; while (used.has(myPos) && myPos < NSEAT) myPos++; myPos %= NSEAT; }
+    const slotOf = (p) => ((p ?? 0) - myPos + NSEAT) % NSEAT;
+    const bySlot = {}; seats.forEach((s) => (bySlot[slotOf(s.pos)] = s));
+    const dSlot = D ? (D.house ? (bySlot[4] ? null : 4) : slotOf(D.pos)) : null;
     const revealAll = ph === "show";
 
     // centre
     el.querySelector("#sk-phase").textContent = !S ? "Connecting…"
-      : ph === "wait" ? "Place a bet to start" : ph === "bet" ? "Place your bets" : ph === "play" ? "Draw or Stand" : "Results";
+      : ph === "wait" ? "Place a bet to start · banker changes every round" : ph === "bet" ? "Place your bets" : ph === "play" ? "Draw or Stand" : "Results";
     el.querySelector("#sk-deck").style.visibility = ph === "show" ? "hidden" : "visible";
 
     // seats
     const parts = [];
     // dealer
-    const D = S?.dealer;
-    const dCards = D?.cards ? D.cards.map((c, i) => face(c, `D${i}`)).join("") : Array.from({ length: D?.n || 0 }, (_, i) => back(`D${i}`)).join("");
-    parts.push(`<div class="st dealer ${DSLOT[2]} ${DSLOT[3]}" data-uid="dealer" style="left:${DSLOT[0]}%;top:${DSLOT[1]}%">
-      <div class="st-nm"><b>BANK</b><div>House</div></div>
-      <div class="st-av"><div class="pic">🏦</div><div class="st-badge">DEALER</div></div>
-      <div class="st-cards"><div class="st-hand">${dCards}</div>${D?.cards ? `<span class="st-pts">${isShan(D.cards) ? "SHAN " : ""}${D.pts} pts</span>` : ""}</div></div>`);
+    if (D) {
+      const dCards = D.cards ? D.cards.map((c, i) => face(c, `D${i}`)).join("") : Array.from({ length: D.n || 0 }, (_, i) => back(`D${i}`)).join("");
+      const [L, Tp, side, ud] = dSlot == null ? HSLOT : SLOT[dSlot];
+      const net = D.net != null ? `<div class="st-float ${D.net >= 0 ? "win" : "lose"}">${D.net >= 0 ? "+" : ""}${D.net}</div>` : "";
+      const nmD = `<div class="st-nm"><b>${D.house ? "BANK ∞" : "BANK " + fmt(D.pot)}</b><div>${iBank ? "You" : esc(D.name)}</div></div>`;
+      const avD = `<div class="st-av">${D.house ? `<div class="pic">🏦</div>` : avatar(D)}<div class="st-badge">DEALER</div>${ph === "show" ? net : ""}</div>`;
+      parts.push(`<div class="st dealer ${side} ${ud} ${iBank ? "me" : ""}" data-uid="dealer" style="left:${L}%;top:${Tp}%">${ud === "up" ? nmD + avD : avD + nmD}
+        <div class="st-cards"><div class="st-hand">${dCards}</div>${D.cards ? `<span class="st-pts">${isShan(D.cards) ? "SHAN " : ""}${D.pts} pts</span>` : ""}</div></div>`);
+    }
     for (let slot = 0; slot < NSEAT; slot++) {
       const [L, Tp, side, ud] = SLOT[slot];
       const s = bySlot[slot];
       const mine = s && s.uid === S?.you;
+      if (slot === dSlot) continue;
       if (!s) {
-        const nmE = `<div class="st-nm"><div>${slot === 0 ? "Your seat" : "Empty"}</div></div>`, avE = `<div class="st-av"><div class="pic">+</div></div>`;
+        const nmE = `<div class="st-nm"><div>${slot === 0 && !iBank ? "Your seat" : "Empty"}</div></div>`, avE = `<div class="st-av"><div class="pic">+</div></div>`;
         parts.push(`<div class="st empty ${side} ${ud} ${slot === 0 ? "me" : ""}" style="left:${L}%;top:${Tp}%">${ud === "up" ? nmE + avE : avE + nmE}</div>`);
         continue;
       }
@@ -440,7 +447,9 @@
     let msg = "";
     if (!S) msg = "Connecting…";
     else if (ph === "play") msg = me ? (me.stood ? "Waiting for other players…" : "") : "Round in progress · join next round";
+    else if (ph === "show" && iBank) msg = D.net >= 0 ? `👑 Banker +${D.net}` : `👑 Banker ${D.net}`;
     else if (ph === "show") msg = me ? (me.res === "win" ? `🎉 You win +${me.win}${me.mult > 1 ? " (x" + me.mult + ")" : ""}` : me.res === "tie" ? "🤝 Tie · bet returned" : `😢 You lose -${me.bet}`) : "Results";
+    else if (iBank) msg = `👑 You are the banker this round · bank ${D.pot}`;
     else if (bpHide) msg = `<button class="sq-btn" id="sk-open">🪙 Place bet</button>`;
     if (ph === "play" && me && !me.stood) bottom.innerHTML = `<button class="pill stand" id="sk-s">STAND</button><button class="pill draw" id="sk-d">DRAW</button>`;
     else bottom.innerHTML = `<div class="sk-msg">${msg}</div>`;
@@ -470,17 +479,17 @@
   // bet panel: balance, bet amount, MIN/MAX slider, quick amounts, Reset / BET
   function betPanel(ph, me) {
     const host = el.querySelector("#sk-bp");
-    const open = S && (ph === "wait" || ph === "bet") && !bpHide;
+    const open = S && (ph === "wait" || ph === "bet") && !bpHide && !(S.dealer && S.dealer.uid === S.you);
     if (!open) { host.innerHTML = ""; return; }
-    const have = me?.bet || 0, room = T.max - have, coins = bal();
+    const have = me?.bet || 0, room = Math.min(T.max - have, S.bankLeft ?? Infinity), coins = bal();
     const hi = Math.max(0, Math.min(room, coins)), lo = T.min;
     const can = hi >= lo;
     betV = Math.max(lo, Math.min(betV, hi || lo));
     const step = T.min;
     const pct = (v) => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 0);
     const keep = host.querySelector(".bp");
-    if (keep && keep.dataset.k === `${have}:${hi}`) return;           // nothing changed: keep the slider as the user left it
-    host.innerHTML = `<div class="bp" data-k="${have}:${hi}">
+    if (keep && keep.dataset.k === `${have}:${hi}:${S.bankLeft}`) return;           // nothing changed: keep the slider as the user left it
+    host.innerHTML = `<div class="bp" data-k="${have}:${hi}:${S.bankLeft}">
       <div class="clk" id="bp-clk">•</div><button class="bp-min" id="bp-min">✕</button>
       <div class="bp-row a"><span>${C}</span><span>${coins}</span></div>
       <div class="bp-row b"><span>BET</span><span id="bp-v">${betV}</span></div>
@@ -488,7 +497,7 @@
         <input type="range" id="bp-r" min="${lo}" max="${Math.max(lo, hi)}" step="${step}" value="${betV}" style="--p:${pct(betV)}%" ${can ? "" : "disabled"}></div>
       <div class="bp-ch">${T.chips.map((c) => `<button data-c="${c}" ${c > hi ? "disabled style='opacity:.35'" : ""}>${c.toLocaleString()}</button>`).join("")}</div>
       <div class="bp-ac"><button class="gb reset" id="bp-rs">Reset</button>
-        <div class="bp-mid"><b>${have ? have.toLocaleString() : "—"}</b>${have ? "Your bet" : "Max " + T.max.toLocaleString()}</div>
+        <div class="bp-mid"><b>${have ? have.toLocaleString() : "—"}</b>${have ? "Your bet" : S.bankLeft != null ? "Bank left " + fmt(S.bankLeft) : "Max " + T.max.toLocaleString()}</div>
         <button class="gb go" id="bp-go" ${can ? "" : "disabled"}>BET</button></div></div>`;
     const r = host.querySelector("#bp-r"), v = host.querySelector("#bp-v");
     const set = (x) => { betV = Math.max(lo, Math.min(hi, Math.round(x / step) * step)); r.value = betV; v.textContent = betV; r.style.setProperty("--p", pct(betV) + "%"); };
