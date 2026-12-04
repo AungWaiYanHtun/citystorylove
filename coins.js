@@ -1,11 +1,11 @@
 /* City Coins: pill in the top bar -> wallet sheet (balance, Missions, History).
-   Missions: Watch ads (AdsGram reward block 58330, +1, 20/day) and a free daily Lucky Spin.
+   Missions: Watch ads (AdsGram reward block 58330, +10, 20/day) and a free daily Lucky Spin.
    The Cloudflare Worker (Durable Object "Bank") keeps balances and daily limits. */
 (function () {
   const tg = window.Telegram?.WebApp;
   const API = (window.VIDEOSPACE_CONFIG?.GAME_API_URL || "").replace(/\/$/, "");
   const AD_BLOCK = window.VIDEOSPACE_CONFIG?.ADSGRAM_BLOCK_ID || "58330";
-  let W = { coins: 0, ads: 0, adsMax: 20, adReward: 1, spinsLeft: 0, history: [] };
+  let W = { coins: 0, ads: 0, adsMax: 20, adReward: 10, spinsLeft: 0, history: [] };
   let adCtl = null, busy = false;
   const C = '<img src="assets/coin.png" class="cc-coin" alt="">';
   const BOT = window.VIDEOSPACE_CONFIG?.TELEGRAM_BOT_USERNAME || "";
