@@ -175,7 +175,7 @@
 
   // ---------- views ----------
   const coinImg = '<img src="assets/coin.png" alt="" style="width:18px;height:18px;object-fit:contain">';
-  const walletCoins = () => { try { return JSON.parse(localStorage.getItem("cc_w") || "{}").coins ?? 0; } catch { return 0; } };
+  const walletCoins = () => { try { return (window.CityCoins?.get()?.coins ?? JSON.parse(localStorage.getItem("cc_w_" + (window.Telegram?.WebApp?.initDataUnsafe?.user?.id || "guest")) || "{}").coins ?? 0); } catch { return 0; } };
   function initials() { return esc(((me.first_name || me.username || "?")[0] || "?").toUpperCase()); }
   function renderProfile() {
     const name = [me.first_name, me.last_name].filter(Boolean).join(" ") || "Player";

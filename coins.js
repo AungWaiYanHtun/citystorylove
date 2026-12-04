@@ -10,6 +10,8 @@
   const C = '<img src="assets/coin.png" class="cc-coin" alt="">';
   const BOT = window.VIDEOSPACE_CONFIG?.TELEGRAM_BOT_USERNAME || "";
   const me = tg?.initDataUnsafe?.user || {};
+  // wallet cache is per Telegram account, so two accounts on one phone never see each other's coins
+  const CK = "cc_w_" + (me.id || "guest");
 
   const css = `
   #cc-pill{position:fixed;top:12px;right:14px;z-index:50;display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-weight:700;border:0;color:inherit;font-size:14px}
@@ -80,7 +82,7 @@
     if (!r.ok) throw new Error(d.error || "Network error");
     return d;
   }
-  function setW(d) { W = { ...W, ...d }; const p = document.querySelector("#cc-pill b"); if (p) p.textContent = W.coins; try { localStorage.setItem("cc_w", JSON.stringify(W)); } catch {} }
+  function setW(d) { W = { ...W, ...d }; const p = document.querySelector("#cc-pill b"); if (p) p.textContent = W.coins; try { localStorage.setItem(CK, JSON.stringify(W)); } catch {} }
   async function load() { try { setW(await call("/api/coins")); } catch {} }
 
   function close() { document.querySelector(".cc-back")?.remove(); }
@@ -266,7 +268,7 @@
       bn.querySelector("button").onclick = () => { openMissions(); load().then(() => document.getElementById("cc-ad") && openMissions()); };
       main.prepend(bn);
     }
-    try { const c = JSON.parse(localStorage.getItem("cc_w") || "null"); if (c) setW(c); } catch {}
+    try { localStorage.removeItem("cc_w"); const c = JSON.parse(localStorage.getItem(CK) || "null"); if (c) setW(c); } catch {}   // old shared cache removed
     if (API && tg?.initData) load();
   }
   window.CityCoins = { open: openWallet, missions: openMissions, reload: load, celebrate, set: setW, get: () => W };
