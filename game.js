@@ -112,7 +112,18 @@
   .clk{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:24px;color:#ffe9b0;
     background:radial-gradient(circle at 50% 40%,#7a3a10,#3a1406 70%);box-shadow:0 0 0 3px #e7b54e,0 0 0 6px #a2301c,0 0 18px rgba(255,170,60,.5)}
   .sk-clock.hide{visibility:hidden}
-  .sk-phase{font-size:12px;font-weight:700;color:#b9b2a4;max-width:46vw;line-height:1.3}
+  .sk-phase{font-size:12px;font-weight:700;color:#b9b2a4;max-width:56vw;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .sk-bank{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid rgba(240,200,110,.7);box-shadow:0 0 14px rgba(255,190,80,.25);text-align:left}
+  .sk-bank small{display:block;font-size:9px;letter-spacing:.12em;color:#f3cf7a}
+  .sk-bank b{display:block;font-size:14px;color:#fff;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sk-bank span{display:flex;align-items:center;gap:3px;font-size:13px;color:#ffe08a;font-weight:800}
+  .sk-bank span img,.sk-bank span svg{width:14px;height:14px}
+  .sk-pot{position:relative;width:30px;height:36px}
+  .sk-bank em{font-style:normal;font-size:11px;margin-left:4px}.sk-bank em.up{color:#7dff9a}.sk-bank em.dn{color:#ff8a80}
+  .sk-bank u{display:block;text-decoration:none;font-size:10px;color:#bfb39a;margin-top:2px}
+  .sk-bank u.tein{display:inline-block;padding:1px 7px;border-radius:999px;background:linear-gradient(180deg,#ff5a5a,#a0101a);color:#fff;font-weight:900;letter-spacing:.08em;animation:teinP 1s ease-in-out infinite alternate}
+  @keyframes teinP{to{box-shadow:0 0 10px #ff4a4a}}
+  .sk-pot i{position:absolute;left:0;width:30px;height:10px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff3b8,#e0a53a 55%,#8a5a12);box-shadow:0 2px 0 #6a420c,0 3px 4px rgba(0,0,0,.6)}
 
   .st{position:absolute;width:84px;transform:translate(-50%,-50%);text-align:center;z-index:3}
   .st-av{position:relative;width:58px;height:58px;margin:0 auto}
@@ -206,14 +217,23 @@
   .sq{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.55);animation:sqIn .2s ease}
   @keyframes sqIn{from{opacity:0}}
   .sq-hint{font-size:13px;font-weight:700;color:#e9d7ad;text-align:center;padding:0 20px}
-  .sq-row{position:relative;width:min(78vw,360px);height:min(110vw,500px)}
+  .sq-row{position:relative;width:min(68vw,300px);height:min(95vw,420px)}
   .bc{position:absolute;inset:0;border-radius:16px;background:#fff;color:#111;box-shadow:0 18px 40px rgba(0,0,0,.8);overflow:hidden;touch-action:none}
-  .bc[data-n="0"]{transform:translate(-7%,-4%) rotate(-5deg)}
+  .bc[data-n="0"]{transform:translate(-3%,-2%) rotate(-2deg)}
   .bc.red{color:#e01020}
-  .bc .r1{position:absolute;left:14px;top:10px;font-size:clamp(46px,13vw,64px);font-weight:400;line-height:1;font-family:Georgia,serif}
-  .bc .s1{position:absolute;left:16px;top:calc(clamp(46px,13vw,64px) + 14px);font-size:clamp(30px,9vw,44px);line-height:1}
-  .bc .mid{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(90px,28vw,150px);line-height:1}
-  .bc .r2{position:absolute;right:14px;bottom:10px;font-size:clamp(46px,13vw,64px);line-height:1;transform:rotate(180deg);font-family:Georgia,serif}
+  .bc .ix{position:absolute;left:4%;top:2.5%;display:flex;flex-direction:column;align-items:center;line-height:.95;z-index:1}
+  .bc .ix b{font-family:Georgia,serif;font-weight:700;font-size:clamp(34px,10vw,46px)}
+  .bc .ix i{font-style:normal;font-size:clamp(24px,7vw,32px)}
+  .bc .ix2{left:auto;top:auto;right:4%;bottom:2.5%}
+  .bc .pip{position:absolute;transform:translate(-50%,-50%);font-size:clamp(34px,10.5vw,50px);line-height:1}
+  .bc .pip.flip{transform:translate(-50%,-50%) rotate(180deg)}
+  .bc .pip.ace{font-size:clamp(110px,32vw,160px)}
+  .bc .court{position:absolute;left:18%;right:18%;top:12%;bottom:12%;border:3px solid currentColor;border-radius:8px;padding:4px;background:repeating-linear-gradient(45deg,rgba(240,200,90,.12) 0 6px,transparent 6px 12px)}
+  .bc .ct-in{position:relative;height:100%;border:1px solid currentColor;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(180deg,#fff8e1,#fde7b0)}
+  .bc .ct-fig{font-size:clamp(70px,22vw,110px);line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+  .bc .ct-nm{font-family:Georgia,serif;font-weight:700;letter-spacing:.2em;font-size:clamp(13px,4vw,18px)}
+  .bc .ct-su{position:absolute;left:8px;top:6px;font-size:clamp(22px,7vw,30px)}
+  .bc .ct-su.b{left:auto;top:auto;right:8px;bottom:6px;transform:rotate(180deg)}
   .bc-cover{position:absolute;inset:0;border-radius:16px;z-index:2;will-change:transform;box-shadow:inset 0 0 0 6px #e6e6e6,inset 0 0 0 9px #333,-10px 0 22px rgba(0,0,0,.5)}
   .bc-cover:after{content:"♠";position:absolute;inset:0;display:grid;place-items:center;font-size:60px;color:#cfcfcf}
   .bc-cover.gone{transition:transform .35s ease-in,opacity .35s;opacity:0}
@@ -363,13 +383,14 @@
   function newRound() { round++; seen = new Set(); peeked = new Set(); sqKey = ""; sqClosed = ""; floated = new Set(); }
   function connect() {
     ws = new WebSocket(API.replace(/^http/, "ws") + "/api/shan/" + T.id + "?init=" + encodeURIComponent(tg.initData));
+    ws.onopen = () => { try { ws.send(JSON.stringify({ t: "sit" })); } catch {} };   // take a seat: joins the banker turn
     ws.onmessage = (e) => {
       const d = JSON.parse(e.data);
       if (d.t === "state") {
-        if ((d.phase === "wait" || d.phase === "bet") && lastPh === "show") newRound();
+        if ((d.phase === "wait" || d.phase === "bet") && lastPh === "show") { newRound(); bpHide = false; }
         lastPh = d.phase; S = d; endAt = Date.now() + d.left; render();
       }
-      if (d.t === "err") toast(d.text);
+      if (d.t === "err") { toast(d.text); if (/Not enough|Bet |Max bet|Bank limit|full/.test(d.text)) { bpHide = false; render(); } }
       if (d.t === "bal") {
         window.CityCoins?.set({ coins: d.coins });
         paintBal(d.coins);
@@ -393,7 +414,8 @@
       • 8 or 9 with 2 cards = <b>SHAN</b> (e.g. 8 + A = 9). It stands automatically and beats a 3-card hand with the same points.<br>
       • Tap <b>DRAW</b> for a 3rd card or <b>STAND</b> to keep your hand. The banker draws on 0–4.<br>
       • Win x1 · pair or same suit with 2 cards <b>x2</b> · 3 same suit x3 · three of a kind x5 · same points = tie, bet back.<br>
-      • <b>Banker changes every round</b> to the next seated player (needs a bank of max bet x5). The banker collects losing bets and pays winners from the bank.<br>
+      • <b>Banker</b>: the next player clockwise puts the bank on the table (Beginner 100 · Pro 1,000 · VIP 10,000). All bets together can't be more than the bank. Losing bets go into the bank, winners are paid from it.<br>
+      • When the bank grows to <b>3x</b> (e.g. 300), <b>TEIN</b> starts: Tein 1, 2, 3, then the banker takes the bank and the next player clockwise is banker. If the bank runs out, the banker changes too.<br>
       • Real players first. When the table is short of people, computer players fill the empty seats.<br>
       <small style="opacity:.7">City Coins have no cash value and cannot be withdrawn.</small></div>`;
     r.onclick = () => r.remove(); (host || el).appendChild(r);
@@ -414,8 +436,12 @@
     const revealAll = ph === "show";
 
     // centre
-    el.querySelector("#sk-phase").textContent = !S ? "Connecting…"
-      : ph === "wait" ? "Place a bet to start · banker changes every round" : ph === "bet" ? "Place your bets" : ph === "play" ? "Draw or Stand" : "Results";
+    const phTxt = !S ? "Connecting…"
+      : ph === "wait" ? "Waiting for players…" : ph === "bet" ? "Place your bets" : ph === "play" ? (D?.cards && isShan(D.cards.slice(0, 2)) ? "Banker SHAN!" : "Draw or Stand") : "Results";
+    const bankLine = D ? `<div class="sk-bank"><div class="sk-pot">${[0, 1, 2, 3, 4].map((i) => `<i style="bottom:${i * 4}px"></i>`).join("")}</div>
+        <div><small>👑 BANKER</small><b>${iBank ? "You" : esc(D.name)}</b><span>${C}${D.house ? "House bank" : fmt(D.pot)}${D.net ? ` <em class="${D.net > 0 ? "up" : "dn"}">${D.net > 0 ? "+" : ""}${fmt(D.net)}</em>` : ""}</span>
+        ${D.house ? "" : D.tein ? `<u class="tein">TEIN ${D.tein}/3</u>` : `<u>Tein at ${fmt(D.teinAt)}</u>`}</div></div>` : "";
+    el.querySelector("#sk-phase").innerHTML = bankLine + `<div>${phTxt}</div>`;
     el.querySelector("#sk-deck").style.visibility = ph === "show" ? "hidden" : "visible";
 
     // seats
@@ -472,8 +498,8 @@
     else if (ph === "play") msg = me ? (me.stood ? "Waiting for other players…" : "") : "Round in progress · join next round";
     else if (ph === "show" && iBank) msg = D.net >= 0 ? `👑 Banker +${D.net}` : `👑 Banker ${D.net}`;
     else if (ph === "show") msg = me ? (me.res === "win" ? `🎉 You win +${me.win}${me.mult > 1 ? " (x" + me.mult + ")" : ""}` : me.res === "tie" ? "🤝 Tie · bet returned" : `😢 You lose -${me.bet}`) : "Results";
-    else if (iBank) msg = `👑 You are the banker this round · bank ${D.pot}`;
-    else if (bpHide) msg = `<button class="sq-btn" id="sk-open">🪙 Place bet</button>`;
+    else if (iBank) msg = `👑 You are the banker · bank ${D.pot}${D.tein ? ` · TEIN ${D.tein}/3` : ""}`;
+    else if (bpHide) msg = `<button class="sq-btn" id="sk-open">🪙 ${me?.bet ? "Add bet" : "Place bet"}</button>`;
     if (ph === "play" && me && !me.stood) bottom.innerHTML = `<button class="pill stand" id="sk-s">STAND</button><button class="pill draw" id="sk-d">DRAW</button>`;
     else bottom.innerHTML = `<div class="sk-msg">${msg}</div>`;
     const bd = bottom.querySelector("#sk-d"), bs = bottom.querySelector("#sk-s"), bo = bottom.querySelector("#sk-open");
@@ -533,6 +559,7 @@
     host.querySelector("#bp-go").onclick = (e) => {
       if (betV < lo || betV > hi) return toast(coins < lo ? "Not enough City Coins · open Missions for free coins" : `Bet ${T.min} - ${T.max}`);
       send({ t: "bet", amount: betV }); haptic("medium"); flyChip(e.currentTarget);
+      bpHide = true; setTimeout(render, 50);                     // bet placed: panel closes (tap "Add bet" to bet more)
     };
   }
   // coins fly between the dealer and each player at the end of a round
@@ -597,6 +624,23 @@
   }
 
   // ---------------- card squeeze (drag to peek) ----------------
+  // full card face for the peek: corner index, real pip layout, picture for J / Q / K
+  const PIPS = {
+    1: [[50, 50]], 2: [[50, 20], [50, 80]], 3: [[50, 20], [50, 50], [50, 80]],
+    4: [[30, 20], [70, 20], [30, 80], [70, 80]], 5: [[30, 20], [70, 20], [50, 50], [30, 80], [70, 80]],
+    6: [[30, 20], [70, 20], [30, 50], [70, 50], [30, 80], [70, 80]], 7: [[30, 20], [70, 20], [50, 35], [30, 50], [70, 50], [30, 80], [70, 80]],
+    8: [[30, 20], [70, 20], [50, 35], [30, 50], [70, 50], [50, 65], [30, 80], [70, 80]],
+    9: [[30, 20], [70, 20], [30, 40], [70, 40], [50, 50], [30, 60], [70, 60], [30, 80], [70, 80]],
+    10: [[30, 20], [70, 20], [50, 30], [30, 40], [70, 40], [30, 60], [70, 60], [50, 70], [30, 80], [70, 80]],
+  };
+  const COURT = { 11: ["💂", "JACK"], 12: ["👸", "QUEEN"], 13: ["🤴", "KING"] };
+  function bigFace(c) {
+    const r = RANK[c.r] || c.r, su = SUIT[c.s];
+    const idx = `<span class="ix"><b>${r}</b><i>${su}</i></span><span class="ix ix2"><b>${r}</b><i>${su}</i></span>`;
+    if (COURT[c.r]) return `${idx}<div class="court"><div class="ct-in"><span class="ct-su">${su}</span><span class="ct-fig">${COURT[c.r][0]}</span><span class="ct-nm">${COURT[c.r][1]}</span><span class="ct-su b">${su}</span></div></div>`;
+    if (c.r === 1) return `${idx}<span class="pip ace" style="left:50%;top:50%">${su}</span>`;
+    return idx + PIPS[c.r].map(([x, y]) => `<span class="pip ${y > 50 ? "flip" : ""}" style="left:${x}%;top:${y}%">${su}</span>`).join("");
+  }
   function closeSq() { sqClosed = sqKey; const q = el.querySelector("#sk-sq"); if (q) q.innerHTML = ""; }
   function squeeze(ph, me) {
     const q = el.querySelector("#sk-sq");
@@ -609,9 +653,9 @@
     sqKey = key;
     const show = hidden;
     q.innerHTML = `<div class="sq">
-      <div class="sq-hint">Drag the card to peek · tap to flip</div>
+      <div class="sq-hint">${show.length > 1 ? `${show.length} cards · ` : cards.length === 3 ? "Your 3rd card · " : ""}Drag the card to peek · tap to flip</div>
       <div class="sq-row">${show.map((i, n) => { const c = cards[i]; return `<div class="bc ${red(c) ? "red" : ""}" data-i="${i}" data-n="${show.length > 1 && n < show.length - 1 ? 0 : 1}">
-        <span class="r1">${RANK[c.r] || c.r}</span><span class="s1">${SUIT[c.s]}</span><span class="mid">${SUIT[c.s]}</span><span class="r2">${RANK[c.r] || c.r}</span>
+        ${bigFace(c)}
         <div class="bc-cover"></div></div>`; }).join("")}</div>
       <div class="sq-pts" id="sq-pts"></div>
       <div class="sq-btns"><button class="sq-btn" id="sq-all">Open all</button><button class="sq-btn" id="sq-hide">View table</button></div></div>`;
