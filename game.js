@@ -137,17 +137,85 @@
   .sq-pts.shan{font-size:30px;background:linear-gradient(180deg,#fff3b8,#ff9800);-webkit-background-clip:text;color:transparent;animation:tagIn .4s cubic-bezier(.2,1.6,.4,1) both;transform:none}
   .sq-btns{display:flex;gap:10px}
   .sq-btn{border:1px solid rgba(255,215,130,.6);background:rgba(0,0,0,.45);color:#ffd77a;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px}
-  .sk-rules{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px}
+  .sk-rules{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px}
   .sk-rules div{max-width:360px;background:#1a1610;border:1px solid #c9993a;border-radius:16px;padding:16px;font-size:13px;line-height:1.6;color:#eadfc6}
-  .sk-rules h4{margin:0 0 8px;color:#ffd77a}`;
+  .sk-rules h4{margin:0 0 8px;color:#ffd77a}
+  .gl-apps{display:flex;gap:18px;flex-wrap:wrap;padding:4px 2px 10px}
+  .gl-app{border:0;background:none;padding:0;width:78px;display:flex;flex-direction:column;align-items:center;gap:7px;color:inherit}
+  .gl-app:active .gl-icon{transform:scale(.94)}
+  .gl-icon{width:72px;height:72px;border-radius:18px;display:block;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.28);transition:transform .15s}
+  .gl-icon svg{display:block;width:100%;height:100%}
+  .gl-name{font-size:13px;font-weight:700;letter-spacing:.01em}
+  #s9{position:fixed;inset:0;z-index:79;display:none;flex-direction:column;color:#fff;overflow-y:auto;
+    background:radial-gradient(ellipse at 50% 0%,rgba(201,153,58,.25),transparent 60%),repeating-conic-gradient(from 45deg,#141416 0 25%,#0d0d0f 0 50%) 0 0/38px 38px,#0d0d0f}
+  #s9.on{display:flex}
+  .s9-top{display:flex;align-items:center;gap:10px;padding:12px 12px 8px}
+  .s9-back{border:0;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1}
+  .s9-brand{flex:1;display:flex;align-items:center;gap:9px}
+  .s9-brand .gl-icon{width:38px;height:38px;border-radius:10px}
+  .s9-brand b{font-size:21px;font-weight:900;letter-spacing:.03em;background:linear-gradient(180deg,#fff6d6,#e3ad45 60%,#9b6a17);-webkit-background-clip:text;color:transparent}
+  .s9-sub{padding:4px 16px 12px;font-size:13px;color:#cdbf9f}
+  .s9-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px calc(20px + env(safe-area-inset-bottom))}
+  .s9-box{position:relative;border:1px solid rgba(255,215,130,.35);border-radius:18px;padding:14px 12px;min-height:150px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+  .s9-box:active{transform:scale(.98)}
+  .s9-box .bx-chip{position:absolute;right:-14px;top:-14px;width:84px;height:84px;border-radius:50%;opacity:.9;
+    background:repeating-conic-gradient(var(--c) 0 30deg,#fff 30deg 45deg);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+  .s9-box .bx-chip:after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+  .s9-box h4{margin:0;font-size:19px;font-weight:900}
+  .s9-box .bx-r{display:flex;align-items:center;gap:5px;font-weight:800;font-size:15px;color:#ffe09a}
+  .s9-box .bx-r .cc-coin{width:17px;height:17px}
+  .s9-box small{font-size:11px;opacity:.75}
+  .s9-box.rules{background:linear-gradient(140deg,#1d1d22,#2b2b33)}
+  .s9-box.rules .bx-q{position:absolute;right:14px;top:10px;font-size:46px;font-weight:900;color:rgba(255,215,130,.55)}
+  .s9-note{grid-column:1/-1;text-align:center;font-size:11px;opacity:.55;margin-top:4px}`;
   const stEl = document.createElement("style"); stEl.textContent = css; document.head.appendChild(stEl);
+
+  const ICON = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="s9bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b6b47"/><stop offset="1" stop-color="#062a1b"/></linearGradient>
+    <linearGradient id="s9gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d69a2b"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#s9bg)"/>
+    <circle cx="50" cy="44" r="34" fill="none" stroke="rgba(255,215,130,.25)" stroke-width="1.5"/>
+    <g transform="rotate(-14 50 50)"><rect x="22" y="18" width="34" height="48" rx="5" fill="#fff" stroke="#d8c9a0"/>
+      <text x="26" y="31" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#111">A</text>
+      <text x="39" y="51" font-size="20" text-anchor="middle" fill="#111">♠</text></g>
+    <g transform="rotate(12 50 50)"><rect x="44" y="18" width="34" height="48" rx="5" fill="#fff" stroke="#d8c9a0"/>
+      <text x="48" y="31" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#d81b2a">9</text>
+      <text x="61" y="51" font-size="20" text-anchor="middle" fill="#d81b2a">♥</text></g>
+    <rect x="14" y="70" width="72" height="20" rx="10" fill="#0a0a0a" stroke="url(#s9gd)" stroke-width="2"/>
+    <text x="50" y="85" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="13" fill="url(#s9gd)">SHAN9</text>
+  </svg>`;
+  const CHIPC = { t10: "#2e9b46", t100: "#1e6fd9", t1000: "#d3283a" };
 
   root.innerHTML = `
     <div class="gl-h">🎮 Games</div>
-    <div class="gl-game"><b>🃏 Shan Koe Mee</b><small>City Coins နဲ့ ကစားရန် · ၇ ယောက်အထိ · ငွေသားတန်ဖိုးမရှိ (fun only)</small>
-      <div class="gl-tabs">${TABLES.map((t) => `<button class="gl-t" data-t="${t.id}" style="background:${t.bg}"><b>${t.title}</b><span>${C} ${t.min} - ${t.max}</span> ›</button>`).join("")}</div>
-    </div>`;
-  root.querySelectorAll(".gl-t").forEach((b) => (b.onclick = () => openTable(TABLES.find((t) => t.id === b.dataset.t))));
+    <div class="gl-apps"><button class="gl-app" id="gl-s9"><span class="gl-icon">${ICON}</span><span class="gl-name">Shan9Mee</span></button></div>`;
+
+  const lob = document.createElement("div"); lob.id = "s9"; document.body.appendChild(lob);
+  function lobbyBack() { closeLobby(); }
+  function openLobby() {
+    lob.innerHTML = `
+      <div class="s9-top"><button class="s9-back" id="s9-x">‹</button>
+        <div class="s9-brand"><span class="gl-icon">${ICON}</span><b>Shan9Mee</b></div>
+        <div class="sk-bal">${C}<b>${window.CityCoins?.get()?.coins ?? 0}</b></div></div>
+      <div class="s9-sub">Choose a room · up to 7 players · House is the dealer</div>
+      <div class="s9-grid">
+        ${TABLES.map((t) => `<button class="s9-box" data-t="${t.id}" style="background:${t.bg}">
+          <span class="bx-chip" style="--c:${CHIPC[t.id]}"></span>
+          <h4>${t.title}</h4><span class="bx-r">${C}${t.min} - ${t.max}</span><small>Min bet ${t.min} · Max ${t.max}</small></button>`).join("")}
+        <button class="s9-box rules" id="s9-rules"><span class="bx-q">?</span><h4>How to play</h4><small>Rules & payouts</small></button>
+        <div class="s9-note">Fun only · City Coins have no cash value</div>
+      </div>`;
+    lob.classList.add("on");
+    lob.querySelector("#s9-x").onclick = closeLobby;
+    lob.querySelector("#s9-rules").onclick = () => showRules(lob);
+    lob.querySelectorAll(".s9-box[data-t]").forEach((b) => (b.onclick = () => openTable(TABLES.find((t) => t.id === b.dataset.t))));
+    try { tg.BackButton.show(); tg.BackButton.onClick(lobbyBack); } catch {}
+  }
+  function closeLobby() {
+    lob.classList.remove("on"); lob.innerHTML = "";
+    try { tg.BackButton.offClick(lobbyBack); tg.BackButton.hide(); } catch {}
+  }
+  root.querySelector("#gl-s9").onclick = openLobby;
 
   // ---------------- helpers ----------------
   const SUIT = ["♠", "♥", "♦", "♣"], RANK = { 1: "A", 11: "J", 12: "Q", 13: "K" };
@@ -174,7 +242,7 @@
     if (!tg?.initData) return alert("Open in Telegram to play.");
     T = t; S = null; wantOpen = true; lastPh = ""; newRound();
     el.innerHTML = `
-      <div class="sk-banner"><div class="sk-title">SHAN KOE MEE<small>${T.title} · ${T.min}-${fmt(T.max)}</small></div><div class="sk-bal">${C}<b id="sk-coins">${window.CityCoins?.get()?.coins ?? 0}</b></div></div>
+      <div class="sk-banner"><div class="sk-title">SHAN9MEE<small>${T.title} · ${T.min}-${fmt(T.max)}</small></div><div class="sk-bal">${C}<b id="sk-coins">${window.CityCoins?.get()?.coins ?? 0}</b></div></div>
       <button class="sk-exit" id="sk-x"><i>⎋</i>EXIT</button>
       <button class="sk-help" id="sk-h">?</button>
       <div class="sk-area" id="sk-area">
@@ -186,15 +254,15 @@
       <div id="sk-sq"></div>`;
     el.classList.add("on");
     el.querySelector("#sk-x").onclick = closeTable;
-    el.querySelector("#sk-h").onclick = showRules;
-    try { tg.BackButton.show(); tg.BackButton.onClick(closeTable); } catch {}
+    el.querySelector("#sk-h").onclick = () => showRules(el);
+    try { tg.BackButton.offClick(lobbyBack); tg.BackButton.show(); tg.BackButton.onClick(closeTable); } catch {}
     render(); connect();
   }
   function closeTable() {
     wantOpen = false; el.classList.remove("on"); el.innerHTML = "";
     try { ws && ws.close(); } catch {}
     ws = null; clearInterval(timerT);
-    try { tg.BackButton.offClick(closeTable); tg.BackButton.hide(); } catch {}
+    try { tg.BackButton.offClick(closeTable); if (lob.classList.contains("on")) { tg.BackButton.onClick(lobbyBack); const b = lob.querySelector(".sk-bal b"); if (b) b.textContent = window.CityCoins?.get()?.coins ?? 0; } else tg.BackButton.hide(); } catch {}
     window.CityCoins?.reload();
   }
   function newRound() { round++; seen = new Set(); peeked = new Set(); sqKey = ""; sqClosed = ""; floated = new Set(); }
@@ -210,9 +278,9 @@
       if (d.t === "bal") {
         window.CityCoins?.set({ coins: d.coins });
         const b = el.querySelector("#sk-coins"); if (b) b.textContent = d.coins;
-        if (d.res === "win") { haptic("win"); setTimeout(() => window.CityCoins?.celebrate(d.win, `Shan Koe Mee win${d.mult > 1 ? " · x" + d.mult : ""}`), 1400); }
-        else if (d.res === "lose") { haptic("error"); toast(`😢 ဒီပွဲ ${-d.win} City Coins ရှုံးပါတယ်`); }
-        else if (d.res === "tie") toast("🤝 သရေ · လောင်းကြေးပြန်ရပါတယ်");
+        if (d.res === "win") { haptic("win"); setTimeout(() => window.CityCoins?.celebrate(d.win, `Shan9Mee win${d.mult > 1 ? " · x" + d.mult : ""}`), 1400); }
+        else if (d.res === "lose") { haptic("error"); toast(`😢 You lost ${-d.win} City Coins this round`); }
+        else if (d.res === "tie") toast("🤝 Tie · your bet is back");
       }
     };
     ws.onclose = () => { if (wantOpen) setTimeout(() => wantOpen && connect(), 1500); };
@@ -222,17 +290,17 @@
     const t = document.getElementById("toast"); if (!t) return;
     t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2400);
   }
-  function showRules() {
+  function showRules(host) {
     const r = document.createElement("div"); r.className = "sk-rules";
-    r.innerHTML = `<div><h4>🃏 Shan Koe Mee</h4>
-      • အိမ်ရှင် (House) က Dealer ပါ။ ၇ ယောက်အထိ ထိုင်နိုင်ပါတယ်။<br>
-      • ပွင့် = ကတ်တွေပေါင်း ÷ 10 ရဲ့ အကြွင်း (10, J, Q, K = 0)။<br>
-      • ကတ် ၂ ချပ်နဲ့ 8 / 9 = <b>SHAN</b> (အလိုအလျောက်တော်)။<br>
-      • ကတ် ၃ ချပ်မြောက် လိုချင်ရင် “ဆွဲမယ်”၊ မလိုရင် “တော်ပြီ”။<br>
-      • Dealer က 0–4 ဆို တစ်ချပ်ဆွဲပါတယ်။<br>
-      • နိုင်ရင် x1 · အတွဲ / ပွင့်တူ (၂ချပ်) x2 · ပွင့်တူ ၃ချပ် x3 · သုံးလုံးတူ x5 · သရေ = ပြန်ရ။<br>
-      <small style="opacity:.7">City Coins က ငွေသားတန်ဖိုးမရှိ၊ ထုတ်ယူလို့မရပါ။</small></div>`;
-    r.onclick = () => r.remove(); el.appendChild(r);
+    r.innerHTML = `<div><h4>🃏 Shan9Mee · How to play</h4>
+      • The House is the dealer. Up to 7 players per table.<br>
+      • Points = card total mod 10 (10, J, Q, K = 0).<br>
+      • 8 or 9 with 2 cards = <b>SHAN</b> (stands automatically).<br>
+      • Tap <b>Draw</b> for a 3rd card, or <b>Stand</b> to keep your hand.<br>
+      • Dealer draws a 3rd card on 0–4.<br>
+      • Win x1 · pair / same suit (2 cards) x2 · 3 same suit x3 · three of a kind x5 · tie = bet back.<br>
+      <small style="opacity:.7">City Coins have no cash value and cannot be withdrawn.</small></div>`;
+    r.onclick = () => r.remove(); (host || el).appendChild(r);
   }
 
   // ---------------- render ----------------
@@ -248,7 +316,7 @@
 
     // centre
     el.querySelector("#sk-phase").textContent = !S ? "Connecting…"
-      : ph === "wait" ? "လောင်းကြေးချပြီး စတင်ပါ" : ph === "bet" ? "လောင်းကြေးချချိန်" : ph === "play" ? "ဆွဲမလား · တော်မလား" : "ရလဒ်";
+      : ph === "wait" ? "Place a bet to start" : ph === "bet" ? "Place your bets" : ph === "play" ? "Draw or Stand" : "Results";
     el.querySelector("#sk-deck").style.visibility = ph === "show" ? "hidden" : "visible";
 
     // seats
@@ -258,13 +326,13 @@
     const dCards = D?.cards ? D.cards.map((c, i) => face(c, `D${i}`)).join("") : Array.from({ length: D?.n || 0 }, (_, i) => back(`D${i}`)).join("");
     parts.push(`<div class="st d" style="left:50%;top:8%"><div class="st-av"><div class="pic">🏦</div></div><div class="st-badge">DEALER</div>
       <div class="st-nm"><div>House</div></div>
-      <div class="st-cards"><div class="st-hand">${dCards}</div>${D?.cards ? `<span class="st-pts">${isShan(D.cards) ? "SHAN " : ""}${D.pts} ပွင့်</span>` : ""}</div></div>`);
+      <div class="st-cards"><div class="st-hand">${dCards}</div>${D?.cards ? `<span class="st-pts">${isShan(D.cards) ? "SHAN " : ""}${D.pts} pts</span>` : ""}</div></div>`);
     for (let slot = 0; slot < NSEAT; slot++) {
       const [L, Tp, side] = SLOT[slot];
       const s = bySlot[slot];
       const mine = s && s.uid === S?.you;
       if (!s) {
-        parts.push(`<div class="st empty ${side} ${slot === 0 ? "me" : ""}" style="left:${L}%;top:${Tp}%"><div class="st-av"><div class="pic">+</div></div><div class="st-nm"><div>${slot === 0 ? "သင့်နေရာ" : "Empty"}</div></div></div>`);
+        parts.push(`<div class="st empty ${side} ${slot === 0 ? "me" : ""}" style="left:${L}%;top:${Tp}%"><div class="st-av"><div class="pic">+</div></div><div class="st-nm"><div>${slot === 0 ? "Your seat" : "Empty"}</div></div></div>`);
         continue;
       }
       let cards = "";
@@ -282,7 +350,7 @@
         <div class="st-av">${avatar(s)}${ring("u" + s.uid, ringOn)}</div>
         <div class="st-nm"><div>${esc(s.name)}</div></div>
         <div class="st-cards"><div class="st-hand">${cards}${tag}</div>
-          ${showPts ? `<span class="st-pts">${s.pts ?? ptsOf(s.cards)} ပွင့်</span>` : ""}
+          ${showPts ? `<span class="st-pts">${s.pts ?? ptsOf(s.cards)} pts</span>` : ""}
           ${s.bet ? `<span class="st-bet">${C}${fmt(s.bet)}</span>` : ""}</div></div>`);
     }
     const box = el.querySelector("#sk-seats");
@@ -296,16 +364,16 @@
     const bottom = el.querySelector("#sk-bottom");
     let msg = "";
     if (!S) msg = "Connecting…";
-    else if (ph === "wait") msg = "Chip ကိုနှိပ်ပြီး ထိုင်ကစားပါ";
-    else if (ph === "bet") msg = me ? `လောင်းကြေး ${me.bet} · အခြားသူတွေကို စောင့်နေပါတယ်` : "Chip ကိုနှိပ်ပြီး လောင်းပါ";
-    else if (ph === "play") msg = me ? (me.stood ? "အခြားသူတွေကို စောင့်နေပါတယ်…" : "") : "ပွဲစနေပါပြီ · နောက်ပွဲမှာ ဝင်ပါ";
-    else if (ph === "show") msg = me ? (me.res === "win" ? `🎉 နိုင်ပါတယ် +${me.win}${me.mult > 1 ? " (x" + me.mult + ")" : ""}` : me.res === "tie" ? "🤝 သရေ · ပြန်ရပါတယ်" : `😢 ရှုံးပါတယ် -${me.bet}`) : "ရလဒ်";
+    else if (ph === "wait") msg = "Tap a chip to sit and play";
+    else if (ph === "bet") msg = me ? `Your bet: ${me.bet} · waiting for others` : "Tap a chip to bet";
+    else if (ph === "play") msg = me ? (me.stood ? "Waiting for other players…" : "") : "Round in progress · join next round";
+    else if (ph === "show") msg = me ? (me.res === "win" ? `🎉 You win +${me.win}${me.mult > 1 ? " (x" + me.mult + ")" : ""}` : me.res === "tie" ? "🤝 Tie · bet returned" : `😢 You lose -${me.bet}`) : "Results";
     let html = `<div class="sk-msg">${msg}</div>`;
     if (ph === "wait" || ph === "bet") {
       const cols = ["#1e6fd9", "#2e9b46", "#d3283a", "#222"];
       html += `<div class="sk-chips">${T.chips.map((c, i) => `<button class="chip" data-c="${c}" style="--c:${cols[i]}" ${me && me.bet + c > T.max ? "disabled" : ""}><span>${fmt(c)}</span></button>`).join("")}</div>`;
     } else if (ph === "play" && me && !me.stood) {
-      html += `<div class="sk-acts"><button class="pill stand" id="sk-s">တော်ပြီ</button><button class="pill draw" id="sk-d">ဆွဲမယ်</button></div>`;
+      html += `<div class="sk-acts"><button class="pill stand" id="sk-s">STAND</button><button class="pill draw" id="sk-d">DRAW</button></div>`;
     }
     bottom.innerHTML = html;
     bottom.querySelectorAll(".chip").forEach((b) => (b.onclick = () => { send({ t: "bet", amount: Number(b.dataset.c) }); haptic("medium"); flyChip(b); }));
@@ -382,16 +450,16 @@
     sqKey = key;
     const show = hidden;
     q.innerHTML = `<div class="sq">
-      <div class="sq-hint">ကတ်ကို အပေါ် (သို့) ဘေးကို ဆွဲပြီး ချောင်းကြည့်ပါ · တို့ရင် လှန်ပါမယ်</div>
+      <div class="sq-hint">Drag a card to peek · tap to flip</div>
       <div class="sq-row">${show.map((i) => { const c = cards[i]; return `<div class="bc ${red(c) ? "red" : ""}" data-i="${i}">
         <span class="r1">${RANK[c.r] || c.r}</span><span class="s1">${SUIT[c.s]}</span><span class="mid">${SUIT[c.s]}</span><span class="r2">${RANK[c.r] || c.r}</span>
         <div class="bc-cover"></div></div>`; }).join("")}</div>
       <div class="sq-pts" id="sq-pts"></div>
-      <div class="sq-btns"><button class="sq-btn" id="sq-all">အကုန်လှန်</button><button class="sq-btn" id="sq-hide">ဇယားကြည့်</button></div></div>`;
+      <div class="sq-btns"><button class="sq-btn" id="sq-all">Open all</button><button class="sq-btn" id="sq-hide">View table</button></div></div>`;
     const done = () => {
       if (!cards.every((_, i) => peeked.has(i))) return;
       const p = ptsOf(cards), sh = isShan(cards);
-      const pe = q.querySelector("#sq-pts"); if (pe) { pe.className = "sq-pts" + (sh ? " shan" : ""); pe.textContent = sh ? `SHAN ${p}!` : `${p} ပွင့်`; }
+      const pe = q.querySelector("#sq-pts"); if (pe) { pe.className = "sq-pts" + (sh ? " shan" : ""); pe.textContent = sh ? `SHAN ${p}!` : `${p} pts`; }
       if (sh) haptic("win");
       const all = q.querySelector("#sq-all"); if (all) all.remove();
       const hb = q.querySelector("#sq-hide"); if (hb) hb.textContent = "OK";
