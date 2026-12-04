@@ -6,7 +6,7 @@
   const tg = window.Telegram?.WebApp;
   const API = (window.VIDEOSPACE_CONFIG?.GAME_API_URL || "").replace(/\/$/, "");
   const A = "assets/farm/";
-  const V = "?v=6";
+  const V = "?v=8";
   const COIN = '<img src="assets/coin.png" class="if-coin" alt="">';
   let S = null, zoom = 2, timer = 0, busy = false, modal = "", sellN = 5;
 
@@ -19,17 +19,34 @@
     { id: "s3", name: "Shop", x: 61.6, y: 48.3, locked: true },
     { id: "s4", name: "Shop", x: 88.3, y: 47.6, locked: true },
   ];
-  const PW = 12;                                                       // plot width
-  const PLOTS = [
-    { x: 28.5, y: 61.5 }, { x: 41.5, y: 61.5 }, { x: 54.5, y: 61.5 },
-    { x: 28.5, y: 67 }, { x: 41.5, y: 67 }, { x: 54.5, y: 67 },
-  ];
+  /* Plots: players place them anywhere on the farm island grass (build mode). */
+  const PW = 11.5, PH = 4.53;                                             // plot size, % of map width / height
+  const AREA = { x0: 22, x1: 92, y0: 59, y1: 75.5 };                   // same bounds the server checks
+  const MASK = { x0: 150, y0: 800, cell: 4, nx: 150, ny: 70, bits: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/wEAAAAAAAAAAAAAAAAAAADA/38AAAAAAAAAAAAAAAAAAAAA/P8fAAAAAAAAAAAAAAAAAAAA2P//BwAAAAAAAAAAAAAAAAAAAP///w8AYAAAAAAAAAAAAAAAAPD/////f/gBAAAAAAAAAAAAAAD+/////x//DwAAAAAAAAAAAADw///////H/wcAAAAAAAAAAACA//////////8DAAAAAAAAAAAA+P/////////3AAAAAAAAAAAAAP//////////HwAAAAAAAAAAAOD//////////wcAAAAAAAAAAAD8//////////8fAAAAAAAAAAAA////////////H4ADAHgAAAAAwP///////////x/wAQC8BwAAAOD//////////////wDwfwAAAAD4/////////////z8A/j8AAAAA/P////////////8fAPwfAAAAAP7/////////////H4DvDwAAAMD//////////////x/wcQIAAADw//////////////8/HDwAAAAA/v//////////////5wMEAAAAwP////////////////gDAAAAAPz/////////////////AAAAAOD/////////////////HwYAAAD8/////////////////8cHAADA///////////////////wAQAA+P////////////////8//gAAgP///////////////////38AAPD//////////////////z8+AAD8//////////////////8DDwAA//////////////////9/4AMAwP//////////////////P/8AAPD///////////////////8fAAD8////////////////////BwAAP////////////////////wAAwD/+/////////////////w8AAPCP//////////////////8BAAD4/////////////////+E/AAAA+P///////////////x/4AwAAAPz////////////////HfwAAAAD/9////////////////w8AAAAAf/j///////////////8AAAAAgB////////////////8HAAAAAMA///////////////9/AAAAAADgj//////////n//9/AwAAAAAA+P////////8HAPB/AAAAAAAAAPz///////9/AAAAAAAAAAAAAAD8////////BwAAAAAAAAAAAAAA6P//////PwAAAAAAAAAAAAAAAPD//////wcAAAAAAAAAAAAAAADw/////x8AAAAAAAAAAAAAAAAAgP7///8AAAAAAAAAAAAAAAAAAAD4//8HAAAAAAAAAAAAAAAAAAAAgH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" }; // farm-island grass, 4px cells
+  const maskBits = (() => { const b = atob(MASK.bits), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; })();
+  function isGrass(xp, yp) {
+    const cx = Math.floor((xp * 7.68 - MASK.x0) / MASK.cell), cy = Math.floor((yp * 13.76 - MASK.y0) / MASK.cell);
+    if (cx < 0 || cy < 0 || cx >= MASK.nx || cy >= MASK.ny) return false;
+    const i = cy * MASK.nx + cx; return !!(maskBits[i >> 3] & (1 << (i & 7)));
+  }
+  function spotOk(x, y, self) {
+    if (!(x >= AREA.x0 && x + PW <= AREA.x1 && y >= AREA.y0 && y + PH <= AREA.y1)) return false;
+    let bad = 0, all = 0;
+    for (let gx = x + PW * 0.04; gx <= x + PW * 0.96; gx += 0.5) for (let gy = y + PH * 0.05; gy <= y + PH * 0.97; gy += 0.3) { all++; if (!isGrass(gx, gy)) bad++; }
+    if (bad / all > 0.06) return false;
+    return !S.plots.some((p, k) => p.owned && k !== self && p.x != null && Math.abs(p.x - x) < PW + 0.8 && Math.abs(p.y - y) < PH + 0.4);
+  }
+  function firstFree() {
+    for (let y = AREA.y0; y + PH <= AREA.y1; y += 0.5) for (let x = AREA.x0; x + PW <= AREA.x1; x += 0.5) if (spotOk(x, y, -1)) return { x, y };
+    return null;
+  }
+  let edit = false, sel = -1, ghost = null, drag = null;
   const LOCKED = [
     { name: "Jungle", x: 25, y: 13 }, { name: "Lighthouse", x: 85, y: 12 }, { name: "Coop Isle", x: 53, y: 29 },
     { name: "Windmill", x: 12, y: 33 }, { name: "Ranch", x: 86, y: 33 }, { name: "Mine", x: 11, y: 64 },
-    { name: "Sand Isle", x: 84, y: 71 }, { name: "Fishing Isle", x: 53, y: 81 },
+    { name: "Sand Isle", x: 91, y: 79 }, { name: "Fishing Isle", x: 53, y: 82 },
   ];
-  const HOME_FOCUS = { x: 42, y: 57 };
+  const HOME_FOCUS = { x: 45, y: 60 };
 
   const css = `
   #if-root{position:fixed;inset:0;z-index:200;overflow:hidden;background:#27b7cf;user-select:none;-webkit-user-select:none}
@@ -64,9 +81,18 @@
   .if-badge{position:absolute;left:50%;top:-.4em;transform:translateX(-50%);width:1.8em;height:1.8em;font-size:1em;font-weight:900;animation:ifBob 1s ease-in-out infinite}
   .if-shop{position:absolute;width:9%;height:7%;transform:translate(-50%,-50%);border:0;background:none;padding:0;border-radius:1em}
   .if-shop:active{background:rgba(255,255,255,.25)}
-  .if-plot{position:absolute;width:${PW}%;aspect-ratio:1/0.82;border:0;background:none;padding:0}
-  .if-plot>img{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;filter:drop-shadow(0 .4em .4em rgba(0,0,0,.28))}
-  .if-plot.locked>img{filter:grayscale(.8) brightness(.75);opacity:.6}
+  .if-plot{position:absolute;width:${PW}%;aspect-ratio:119/84;border:0;background:none;padding:0}
+  .if-plot>img.soil{position:absolute;inset:0;width:100%;height:100%}
+  .if-plot>img.crop{position:absolute;left:7%;width:86%;bottom:8%;height:auto;pointer-events:none}
+  .if-plot.movable{outline:.15em dashed rgba(255,255,255,.85);outline-offset:.1em;border-radius:.3em}
+  .if-plot.ghost{z-index:5;touch-action:none;cursor:grab;border-radius:.3em;outline:.25em solid;outline-offset:.1em;animation:ifLift 1s ease-in-out infinite}
+  .if-plot.ghost.ok{outline-color:#43e06b;background:rgba(67,224,107,.25)}
+  .if-plot.ghost.bad{outline-color:#ff4b4b;background:rgba(255,75,75,.3)}
+  @keyframes ifLift{50%{transform:translateY(-.3em)}}
+  .if-gbtns{position:absolute;z-index:6;transform:translateX(-50%);display:flex;gap:.5em}
+  .if-gbtns .if-btn{font-size:1.1em;padding:.5em .9em}
+  .if-build{position:absolute;left:50%;transform:translateX(-50%);top:calc(52px + env(safe-area-inset-top,0px));z-index:6;display:flex;gap:6px;align-items:center;white-space:nowrap;padding:6px 8px 6px 12px;border-radius:14px;background:rgba(10,20,30,.72);color:#fff;font-size:12px;font-weight:700}
+  .if-bar button.on{background:rgba(67,224,107,.3);color:#fff}
   .if-plot .lab{position:absolute;left:50%;bottom:-.6em;transform:translateX(-50%);white-space:nowrap;padding:.2em .6em;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:.85em;font-weight:800;display:flex;align-items:center;gap:.2em;z-index:2}
   .if-plot .lab .if-coin{width:1.2em;height:1.2em;vertical-align:-.2em}
   .if-plot.ready .lab{background:linear-gradient(180deg,#ffd75e,#e99a12);color:#3b2400;animation:ifBob 1s ease-in-out infinite}
@@ -166,22 +192,27 @@
       h += `<button class="if-shop" data-shop="${sh.id}" style="left:${sh.x}%;top:${sh.y}%" aria-label="${sh.name}"></button>`;
       if (sh.locked) h += `<span class="if-lock" style="left:${sh.x}%;top:${sh.y - 4.5}%;pointer-events:none">🔒</span>`;
     });
-    const n = owned();
     S.plots.forEach((p, k) => {
-      const pos = PLOTS[k];
-      if (!p.owned && k > n) return; // only the next plot to buy is shown
-      let cls = "", img = "corn0", lab = "", extra = "";
-      if (!p.owned) { cls = "locked"; lab = `🔒 ${COIN}${p.price}`; }
-      else if (!p.planted) { cls = "empty"; }
-      else if (p.ready <= t) { cls = "ready"; img = "corn3"; lab = "🌽 Harvest"; }
+      if (!p.owned || p.x == null) return;
+      if (edit && sel === k) return; // drawn as the ghost while moving
+      let cls = "", crop = "", lab = "", extra = "";
+      if (!p.planted) cls = "empty";
+      else if (p.ready <= t) { cls = "ready"; crop = "c3"; lab = "🌽 Harvest"; }
       else {
         const prog = (t - p.planted) / Math.max(1, p.ready - p.planted);
-        img = prog < 0.5 ? "corn1" : "corn2";
+        crop = prog < 0.5 ? "c1" : "c2";
         lab = `⏳ <span data-left="${p.ready}">${fmt(p.ready - t)}</span>`;
         extra = p.watered ? `<span class="wet">💧</span>` : `<span class="wat" data-water="${k}">💧</span>`;
       }
-      h += `<button class="if-plot ${cls}" data-plot="${k}" style="left:${pos.x}%;top:${pos.y}%"><img src="${A}${img}.webp${V}" alt="">${extra}${lab ? `<span class="lab">${lab}</span>` : ""}</button>`;
+      if (edit) { lab = ""; extra = ""; cls += " movable"; }
+      h += `<button class="if-plot ${cls}" data-plot="${k}" data-crop="${crop}" style="left:${p.x}%;top:${p.y}%"><img class="soil" src="${A}soil.webp${V}" alt="">${crop ? `<img class="crop" src="${A}${crop}.webp${V}" alt="">` : ""}${extra}${lab ? `<span class="lab">${lab}</span>` : ""}</button>`;
     });
+    if (edit && ghost) {
+      const ok = spotOk(ghost.x, ghost.y, sel === "new" ? -1 : sel), p = sel === "new" ? null : S.plots[sel];
+      const crop = p && p.planted ? (p.ready <= t ? "c3" : (t - p.planted) / Math.max(1, p.ready - p.planted) < 0.5 ? "c1" : "c2") : "";
+      h += `<div class="if-plot ghost ${ok ? "ok" : "bad"}" id="if-ghost" style="left:${ghost.x}%;top:${ghost.y}%"><img class="soil" src="${A}soil.webp${V}" alt="">${crop ? `<img class="crop" src="${A}${crop}.webp${V}" alt="">` : ""}</div>`;
+      h += `<div class="if-gbtns" style="left:${ghost.x + PW / 2}%;top:${ghost.y + PH + 0.8}%"><button class="if-btn g" data-gok="1" ${ok ? "" : "disabled"}>${sel === "new" ? `✓ ${COIN}${S.rules.nextPlotPrice}` : "✓"}</button><button class="if-btn b" data-gno="1">✕</button></div>`;
+    }
     LOCKED.forEach((l) => { h += `<button class="if-lock" data-locked="${l.name}" style="left:${l.x}%;top:${l.y}%">🔒 ${l.name}</button>`; });
     let tip = "";
     if (!S.harvests) {
@@ -190,7 +221,7 @@
       else if (S.seeds > 0) tip = "👆 Tap the plot to plant corn";
       else tip = "🏪 Buy seeds at the Market";
     }
-    if (tip) h += `<div class="if-tip" style="left:${PLOTS[1].x + PW / 2}%;top:73%">${tip}</div>`;
+    if (tip && !edit) h += `<div class="if-tip" style="left:47%;top:75.5%">${tip}</div>`;
     return h;
   }
 
@@ -199,7 +230,8 @@
     root.innerHTML = `<div class="if-scroll" id="if-sc"><div class="if-map" id="if-map" style="width:${zoom * 100}%;--z:${zoom}"><img class="bg" src="${A}world.webp${V}" alt="Island City"><div class="if-water"></div><div id="if-objs"></div></div></div>
       <div class="if-top" id="if-hud"></div>
       <div class="if-zoom"><button data-z="1">+</button><button data-z="-1">−</button></div>
-      <div class="if-bar"><button data-open="market"><i>🏪</i>Market</button><button data-house="1"><i>🏡</i>House</button><button data-home="1"><i>🎯</i>My Island</button><button data-open="top"><i>🏆</i>Top</button></div>
+      <div class="if-bar"><button data-open="market"><i>🏪</i>Market</button><button data-house="1"><i>🏡</i>House</button><button data-edit="1" id="if-editbtn"><i>✏️</i>Build</button><button data-home="1"><i>🎯</i>My Island</button><button data-open="top"><i>🏆</i>Top</button></div>
+      <div id="if-buildbar"></div>
       <div id="if-modal"></div>`;
     draw();
     requestAnimationFrame(() => focusHome());
@@ -207,6 +239,9 @@
   function draw() {
     if (!S || !$("#if-objs")) return;
     $("#if-objs").innerHTML = worldObjects();
+    const eb = $("#if-editbtn"); if (eb) eb.classList.toggle("on", edit);
+    const left = S.rules.nextPlotPrice;
+    $("#if-buildbar").innerHTML = edit ? `<div class="if-build">${sel === -1 ? "Tap a plot to move it" : "Drag or tap where it goes"}${left && sel === -1 ? `<button class="if-btn g" data-newplot="1">＋ Plot ${COIN}${left}</button>` : ""}<button class="if-btn b" data-edit="1">Done</button></div>` : "";
     $("#if-hud").innerHTML = `<span class="if-chip">${COIN} ${S.coins}</span><span class="if-chip">🌽 ${S.corn}</span><span class="if-chip">🌱 ${S.seeds}</span><button class="if-x" data-close="1">✕</button>`;
     $("#if-modal").innerHTML = modal === "market" ? marketModal() : modal === "meat" ? meatModal() : modal === "house" ? houseModal() : modal === "top" ? topModal() : "";
     if (modal === "top") loadTop();
@@ -216,6 +251,32 @@
     sc.scrollLeft = HOME_FOCUS.x / 100 * m.offsetWidth - sc.clientWidth / 2;
     sc.scrollTop = HOME_FOCUS.y / 100 * m.offsetHeight - sc.clientHeight / 2;
   }
+  function mapPct(cx, cy) {
+    const r = $("#if-map").getBoundingClientRect();
+    return { x: (cx - r.left) / r.width * 100, y: (cy - r.top) / r.height * 100 };
+  }
+  function moveGhost(cx, cy, off) {
+    const p = mapPct(cx, cy), o = off || { x: PW / 2, y: PH / 2 };
+    const r2 = (v) => Math.round(v * 2) / 2;
+    ghost = { x: r2(Math.min(AREA.x1 - PW, Math.max(AREA.x0, p.x - o.x))), y: r2(Math.min(AREA.y1 - PH, Math.max(AREA.y0, p.y - o.y))) };
+    const g = $("#if-ghost"), b = $(".if-gbtns");
+    if (!(g && b)) return draw();
+    const ok = spotOk(ghost.x, ghost.y, sel === "new" ? -1 : sel);
+    g.style.left = ghost.x + "%"; g.style.top = ghost.y + "%"; g.classList.toggle("ok", ok); g.classList.toggle("bad", !ok);
+    b.style.left = ghost.x + PW / 2 + "%"; b.style.top = ghost.y + PH + 0.8 + "%";
+    const okb = b.querySelector("[data-gok]"); if (okb) okb.disabled = !ok;
+  }
+  function focusOn(xp, yp) {
+    const sc = $("#if-sc"), m = $("#if-map"); if (!sc || !m) return;
+    sc.scrollLeft = xp / 100 * m.offsetWidth - sc.clientWidth / 2; sc.scrollTop = yp / 100 * m.offsetHeight - sc.clientHeight / 2;
+  }
+  function onDown(e) {
+    if (!edit || !ghost || !e.target.closest("#if-ghost")) return;
+    const p = mapPct(e.clientX, e.clientY); drag = { x: p.x - ghost.x, y: p.y - ghost.y };
+    e.preventDefault();
+  }
+  function onMove(e) { if (drag) { e.preventDefault(); moveGhost(e.clientX, e.clientY, drag); } }
+  function onUp() { if (drag) { drag = null; haptic(); } }
   function zoomTo(z) {
     const sc = $("#if-sc"), m = $("#if-map"); if (!sc || !m) return;
     const cx = (sc.scrollLeft + sc.clientWidth / 2) / m.offsetWidth, cy = (sc.scrollTop + sc.clientHeight / 2) / m.offsetHeight;
@@ -230,12 +291,12 @@
   function marketModal() {
     const r = S.rules, n = sellN, po = owned();
     return panel("🌽 Crops shop", `
-      <div class="if-row"><div class="ic"><img src="${A}corn1.webp${V}" alt=""></div><div class="t"><b>Corn seeds</b><small>${COIN}${r.seedPrice} each · grows in ${Math.round(r.growMs / 60000)} min</small></div>
+      <div class="if-row"><div class="ic"><img src="${A}c1.webp${V}" alt=""></div><div class="t"><b>Corn seeds</b><small>${COIN}${r.seedPrice} each · grows in ${Math.round(r.growMs / 60000)} min</small></div>
         <div class="if-step"><button data-n="-1">−</button><span>${n}</span><button data-n="1">+</button></div>
         <button class="if-btn g" data-buy="seeds">${COIN}${n * r.seedPrice}</button></div>
-      <div class="if-row"><div class="ic"><img src="${A}corn3.webp${V}" alt=""></div><div class="t"><b>Sell corn</b><small>${COIN}${r.cornSell} each · you have ${S.corn}</small></div>
+      <div class="if-row"><div class="ic"><img src="${A}c3.webp${V}" alt=""></div><div class="t"><b>Sell corn</b><small>${COIN}${r.cornSell} each · you have ${S.corn}</small></div>
         <button class="if-btn" data-sell="1" ${S.corn < 1 ? "disabled" : ""}>Sell 1</button><button class="if-btn" data-sell="all" ${S.corn < 1 ? "disabled" : ""}>All</button></div>
-      <div class="if-row"><div class="ic"><img src="${A}corn0.webp${V}" alt=""></div><div class="t"><b>Farm land</b><small>${po}/${S.plots.length} plots${r.nextPlotPrice ? " · buy the next plot" : " · all yours"}</small></div>
+      <div class="if-row"><div class="ic"><img src="${A}soil.webp${V}" alt=""></div><div class="t"><b>Farm land</b><small>${po}/${S.plots.length} plots${r.nextPlotPrice ? " · place it where you like" : " · all yours"}</small></div>
         ${r.nextPlotPrice ? `<button class="if-btn g" data-buy="plot">${COIN}${r.nextPlotPrice}</button>` : ""}</div>
       <div class="if-row" style="flex-wrap:wrap"><div class="ic">🤝</div><div class="t"><b>Trade</b><small>Send corn to a friend</small></div>
         <input class="if-in" id="if-to" placeholder="@username or Telegram ID" autocomplete="off">
@@ -270,7 +331,9 @@
   /* ---------- input ---------- */
   function onClick(e) {
     if (e.target.classList?.contains("if-modal")) { modal = ""; return draw(); }
-    const t = e.target.closest("button,[data-water]"); if (!t || !$("#if-root")?.contains(t)) return;
+    const t = e.target.closest("button,[data-water]");
+    if (!t && edit && sel !== -1 && ghost && e.target.closest("#if-map") && !e.target.closest("#if-ghost")) { moveGhost(e.clientX, e.clientY); return; }
+    if (!t || !$("#if-root")?.contains(t)) return;
     const d = t.dataset;
     if (d.close) return closeGame();
     if (d.mclose) { modal = ""; return draw(); }
@@ -286,6 +349,7 @@
     if (d.locked) return toast(`🔒 ${d.locked} opens in a future update`);
     if (d.z) { zoom = Math.max(1, Math.min(3.5, zoom + Number(d.z) * 0.5)); return zoomTo(zoom); }
     if (d.water !== undefined) { e.stopPropagation(); return act("water", { i: Number(d.water) }, t); }
+    if (d.plot !== undefined && edit) { sel = Number(d.plot); ghost = { x: S.plots[sel].x, y: S.plots[sel].y }; haptic(); return draw(); }
     if (d.plot !== undefined) {
       const k = Number(d.plot), p = S.plots[k];
       if (!p.owned) return confirmBuy(`Buy plot #${k + 1} for ${p.price} City Coins?`, () => act("buyPlot", {}, t));
@@ -295,7 +359,17 @@
     }
     if (d.n) { sellN = Math.max(1, Math.min(100, sellN + Number(d.n) * (sellN >= 10 && Number(d.n) > 0 ? 5 : 1))); return draw(); }
     if (d.buy === "seeds") return act("buySeeds", { n: sellN }, t);
-    if (d.buy === "plot") return confirmBuy(`Buy plot #${owned() + 1} for ${S.rules.nextPlotPrice} City Coins?`, () => act("buyPlot", {}, t));
+    if (d.buy === "plot" || d.newplot) {
+      const f = firstFree(); if (!f) return toast("No free space left on the farm island");
+      modal = ""; edit = true; sel = "new"; ghost = f; draw(); return focusOn(f.x + PW / 2, f.y);
+    }
+    if (d.edit) { edit = !edit; sel = -1; ghost = null; modal = ""; haptic(); draw(); if (edit) focusHome(); return; }
+    if (d.gno) { sel = -1; ghost = null; return draw(); }
+    if (d.gok) {
+      const g = ghost; if (!g || !spotOk(g.x, g.y, sel === "new" ? -1 : sel)) return;
+      if (sel === "new") return confirmBuy(`Buy plot #${owned() + 1} for ${S.rules.nextPlotPrice} City Coins?`, async () => { await act("buyPlot", { x: g.x, y: g.y }, t); sel = -1; ghost = null; draw(); });
+      const i = sel; sel = -1; ghost = null; return act("place", { i, x: g.x, y: g.y }, t);
+    }
     if (d.buy === "house") return confirmBuy(`Upgrade house to Lv${S.house + 1} for ${S.rules.nextHouseCost} City Coins?`, () => act("upgrade", {}, t));
     if (d.sell) return act("sell", { n: d.sell === "all" ? S.corn : 1 }, t);
     if (d.send) {
@@ -329,10 +403,10 @@
     });
     S.plots.forEach((p, k) => {
       if (!p.planted || p.ready <= now()) return;
-      const half = p.planted + (p.ready - p.planted) / 2, img = document.querySelector(`[data-plot="${k}"] img`);
-      if (img && now() >= half && img.src.includes("corn1")) redraw = true;
+      const half = p.planted + (p.ready - p.planted) / 2, el = document.querySelector(`[data-plot="${k}"]`);
+      if (el && now() >= half && el.dataset.crop === "c1") redraw = true;
     });
-    if (redraw) $("#if-objs").innerHTML = worldObjects();
+    if (redraw && !drag) $("#if-objs").innerHTML = worldObjects();
   }
 
   async function load() {
@@ -340,7 +414,7 @@
   }
 
   async function boot(root) {
-    const imgs = ["world", "corn0", "corn1", "corn2", "corn3", "house1", "house2"];
+    const imgs = ["world", "soil", "c1", "c2", "c3", "house1", "house2"];
     const total = imgs.length + 1; let done = 0;
     const step = () => { done++; const pc = Math.round(done / total * 100); const g = $("#if-pg"), t = $("#if-pt"); if (g) g.style.width = pc + "%"; if (t) t.textContent = `Loading… ${pc}%`; };
     const pics = imgs.map((n) => new Promise((ok) => { const i = new Image(); i.onload = i.onerror = () => { step(); ok(); }; i.src = A + n + ".webp" + V; }));
@@ -363,7 +437,10 @@
     root.addEventListener("touchstart", onTouch, { passive: true });
     root.addEventListener("touchmove", onTouch, { passive: false });
     root.addEventListener("touchend", onTouch);
-    modal = ""; S = null; zoom = 2;
+    root.addEventListener("pointerdown", onDown);
+    root.addEventListener("pointermove", onMove, { passive: false });
+    root.addEventListener("pointerup", onUp); root.addEventListener("pointercancel", onUp);
+    modal = ""; S = null; zoom = 2; edit = false; sel = -1; ghost = null; drag = null;
     root.innerHTML = `<div class="if-splash"><img src="${A}icon.webp${V}" alt=""><h1>Island City</h1><div class="if-prog"><i id="if-pg"></i></div><small id="if-pt">Loading… 0%</small><button class="if-x" data-close="1">✕</button></div>`;
     boot(root);
     clearInterval(timer); timer = setInterval(tick, 1000);
