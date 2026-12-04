@@ -176,7 +176,7 @@
   function openMissions() {
     const adDone = W.ads >= W.adsMax;
     const b = sheet(`<div class="cc-head"><button class="cc-bk">‹</button><h3>Missions</h3><button class="cc-x">✕</button></div>
-      <div class="cc-row cc-btn ${W.bonusClaimed ? "cc-off" : ""}" id="cc-bo"><div class="cc-ic">🎁</div><div class="cc-t"><b>Daily Bonus · Day ${W.bonusDay || 1}</b><small>${W.bonusClaimed ? "Claimed today · come back tomorrow" : `Claim +${W.bonusAmount || 10} ${C} free`} · 7-day streak</small></div><div class="cc-r">${W.bonusClaimed ? "✓" : "Claim ›"}</div></div>
+      <div class="cc-row cc-btn ${W.bonusClaimed ? "cc-off" : ""}" id="cc-bo"><div class="cc-ic">🎁</div><div class="cc-t"><b>Daily Bonus · Day ${W.bonusDay || 1}</b><small>${W.bonusClaimed ? "Claimed today · come back tomorrow" : `Claim +${W.bonusAmount || 100} ${C} free`} every day</small></div><div class="cc-r">${W.bonusClaimed ? "✓" : "Claim ›"}</div></div>
       <div class="cc-row cc-btn ${adDone ? "cc-off" : ""}" id="cc-ad"><div class="cc-ic">📺</div><div class="cc-t"><b>Watch ads</b><small>+${W.adReward} ${C} for each ad · ${W.adsMax} ads a day</small></div><div class="cc-r">${W.ads} / ${W.adsMax} ›</div></div>
       <div class="cc-row cc-btn ${W.spinsLeft ? "" : "cc-off"}" id="cc-sp"><div class="cc-ic">🎡</div><div class="cc-t"><b>Lucky Spin</b><small>Free spin daily · win up to 10 ${C}</small></div><div class="cc-r">${W.spinsLeft} spins ›</div></div>
       <p class="cc-note">Limits reset every day at 00:00 (Myanmar time).</p>`);
