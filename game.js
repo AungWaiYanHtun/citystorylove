@@ -451,9 +451,9 @@
       const dCards = D.cards ? D.cards.map((c, i) => face(c, `D${i}`)).join("") : Array.from({ length: D.n || 0 }, (_, i) => back(`D${i}`)).join("");
       const [L, Tp, side, ud] = dSlot == null ? HSLOT : SLOT[dSlot];
       const net = D.net != null ? `<div class="st-float ${D.net >= 0 ? "win" : "lose"}">${D.net >= 0 ? "+" : ""}${D.net}</div>` : "";
-      const nmD = `<div class="st-nm"><b>${D.house ? "BANK ∞" : "BANK " + fmt(D.pot)}</b><div>${iBank ? "You" : esc(D.name)}</div></div>`;
-      const avD = `<div class="st-av">${D.house ? `<div class="pic">🏦</div>` : avatar(D)}<div class="st-badge">DEALER</div>${ph === "show" ? net : ""}</div>`;
-      parts.push(`<div class="st dealer ${side} ${ud} ${iBank ? "me" : ""}" data-uid="dealer" style="left:${L}%;top:${Tp}%">${ud === "up" ? nmD + avD : avD + nmD}
+      const nmD = `<div class="st-nm"><div>${iBank ? "You" : esc(D.name)}</div></div>`;
+      const avD = `<div class="st-av">${D.house ? `<div class="pic">🏦</div>` : avatar(D)}<div class="st-badge">BANKER</div>${ph === "show" ? net : ""}</div>`;
+      parts.push(`<div class="st dealer ${side} ${ud} ${iBank ? "me" : ""}" data-uid="dealer" style="left:${L}%;top:${Tp}%">${avD + nmD}
         <div class="st-cards"><div class="st-hand">${dCards}</div>${D.cards ? `<span class="st-pts">${isShan(D.cards) ? "SHAN " : ""}${D.pts} pts</span>` : ""}</div></div>`);
     }
     for (let slot = 0; slot < NSEAT; slot++) {
@@ -476,7 +476,7 @@
         tag = s.res === "win" ? `<div class="st-tag win">${shan ? "SHAN · " : ""}WIN</div>${s.mult > 1 ? `<div class="st-x">x${s.mult}</div>` : ""}`
           : s.res === "tie" ? `<div class="st-tag tie">TIE</div>` : `<div class="st-tag lose">LOSE</div>`;
       } else if (s.cards && isShan(s.cards) && showPts) tag = `<div class="st-tag shan">SHAN</div>`;
-      const ringOn = (ph === "play" && !s.stood) || (ph === "bet" && mine);
+      const ringOn = (ph === "play" && s.bet && !s.stood) || (ph === "bet" && mine);
       const nm = `<div class="st-nm">${s.bet ? `<b>${C.replace('cc-coin', 'cc-coin" style="width:12px;height:12px;vertical-align:-1px')} ${fmt(s.bet)}</b>` : ""}<div>${mine ? "You" : esc(s.name)}</div></div>`;
       const av = `<div class="st-av">${avatar(s)}${ring("u" + s.uid, ringOn)}</div>`;
       parts.push(`<div class="st ${side} ${ud} ${mine ? "me" : ""}" data-uid="${s.uid}" style="left:${L}%;top:${Tp}%">
@@ -495,12 +495,13 @@
     const bottom = el.querySelector("#sk-bottom");
     let msg = "";
     if (!S) msg = "Connecting…";
-    else if (ph === "play") msg = me ? (me.stood ? "Waiting for other players…" : "") : "Round in progress · join next round";
+    else if (ph === "play") msg = me && me.bet ? (me.stood ? "Waiting for other players…" : "") : "No bet this round · bet in the next round";
     else if (ph === "show" && iBank) msg = D.net >= 0 ? `👑 Banker +${D.net}` : `👑 Banker ${D.net}`;
     else if (ph === "show") msg = me ? (me.res === "win" ? `🎉 You win +${me.win}${me.mult > 1 ? " (x" + me.mult + ")" : ""}` : me.res === "tie" ? "🤝 Tie · bet returned" : `😢 You lose -${me.bet}`) : "Results";
     else if (iBank) msg = `👑 You are the banker · bank ${D.pot}${D.tein ? ` · TEIN ${D.tein}/3` : ""}`;
     else if (bpHide) msg = `<button class="sq-btn" id="sk-open">🪙 ${me?.bet ? "Add bet" : "Place bet"}</button>`;
-    if (ph === "play" && me && !me.stood) bottom.innerHTML = `<button class="pill stand" id="sk-s">STAND</button><button class="pill draw" id="sk-d">DRAW</button>`;
+    const inRound = !!(me && me.bet && (me.cards?.length || me.n));
+    if (ph === "play" && inRound && !me.stood) bottom.innerHTML = `<button class="pill stand" id="sk-s">STAND</button><button class="pill draw" id="sk-d">DRAW</button>`;
     else bottom.innerHTML = `<div class="sk-msg">${msg}</div>`;
     const bd = bottom.querySelector("#sk-d"), bs = bottom.querySelector("#sk-s"), bo = bottom.querySelector("#sk-open");
     if (bd) bd.onclick = () => { send({ t: "draw" }); haptic("medium"); closeSq(); };
