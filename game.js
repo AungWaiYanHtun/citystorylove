@@ -119,6 +119,17 @@
   .sk-bank span{display:flex;align-items:center;gap:3px;font-size:13px;color:#ffe08a;font-weight:800}
   .sk-bank span img,.sk-bank span svg{width:14px;height:14px}
   .sk-pot{position:relative;width:30px;height:36px}
+  .st.dealer.t .st-cards{top:122px}
+  .st.dealer .st-nm{min-width:96px}.st.dealer .st-nm>div{font-weight:800}
+  .dk-bank{display:flex;justify-content:center;align-items:center;gap:3px;color:#ffe08a;font-size:13px}.dk-bank svg,.dk-bank img{width:13px;height:13px}
+  .dk-bank em{font-style:normal;font-size:11px}.dk-bank em.up{color:#7dff9a}.dk-bank em.dn{color:#ff8a80}
+  .dk-at{display:block;text-decoration:none;font-size:9px;color:#bfb39a}
+  .dk-tein{display:inline-block;margin-top:2px;padding:1px 7px;border-radius:999px;text-decoration:none;background:linear-gradient(180deg,#ff5a5a,#a0101a);color:#fff;font-size:10px;font-weight:900;letter-spacing:.08em;animation:teinP 1s ease-in-out infinite alternate}
+  .sk-newb{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:60;padding:14px 26px;border-radius:16px;text-align:center;pointer-events:none;
+    background:linear-gradient(180deg,rgba(40,24,4,.95),rgba(10,6,0,.95));border:2px solid #f0c860;box-shadow:0 0 30px rgba(255,190,80,.55);animation:newb 2.6s ease both}
+  .sk-newb small{display:block;font-size:11px;letter-spacing:.2em;color:#f3cf7a}.sk-newb b{display:block;font-size:20px;color:#fff;margin:2px 0}
+  .sk-newb span{display:flex;justify-content:center;align-items:center;gap:4px;color:#ffe08a;font-weight:800}.sk-newb span svg,.sk-newb span img{width:15px;height:15px}
+  @keyframes newb{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}20%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0}}
   .sk-bank em{font-style:normal;font-size:11px;margin-left:4px}.sk-bank em.up{color:#7dff9a}.sk-bank em.dn{color:#ff8a80}
   .sk-bank u{display:block;text-decoration:none;font-size:10px;color:#bfb39a;margin-top:2px}
   .sk-bank u.tein{display:inline-block;padding:1px 7px;border-radius:999px;background:linear-gradient(180deg,#ff5a5a,#a0101a);color:#fff;font-weight:900;letter-spacing:.08em;animation:teinP 1s ease-in-out infinite alternate}
@@ -348,6 +359,8 @@
   let ws = null, T = null, S = null, timerT = null, endAt = 0, wantOpen = false;
   let betV = 10, bpHide = false, flowed = -1;
   let round = 0, lastPh = "", seen = new Set(), peeked = new Set(), sqKey = "", sqClosed = "", floated = new Set();
+  let showT0 = 0, showRound = -1, revTimer = 0, lastBanker = null, flowedU = new Set();
+  const REV_FIRST = 1100, REV_STEP = 950;     // showdown: banker opens against each player in turn, clockwise
   const el = document.createElement("div"); el.id = "sk"; document.body.appendChild(el);
 
   function openTable(t) {
@@ -380,7 +393,7 @@
     try { tg.BackButton.offClick(closeTable); if (lob.classList.contains("on")) { tg.BackButton.onClick(lobbyBack); paintBal(); } else tg.BackButton.hide(); } catch {}
     window.CityCoins?.reload();
   }
-  function newRound() { round++; seen = new Set(); peeked = new Set(); sqKey = ""; sqClosed = ""; floated = new Set(); }
+  function newRound() { round++; seen = new Set(); peeked = new Set(); sqKey = ""; sqClosed = ""; floated = new Set(); flowedU = new Set(); }
   function connect() {
     ws = new WebSocket(API.replace(/^http/, "ws") + "/api/shan/" + T.id + "?init=" + encodeURIComponent(tg.initData));
     ws.onopen = () => { try { ws.send(JSON.stringify({ t: "sit" })); } catch {} };   // take a seat: joins the banker turn
@@ -431,14 +444,29 @@
     let myPos = me?.pos ?? (iBank ? D.pos : null);
     if (myPos == null) { const used = new Set(seats.map((s) => s.pos)); if (D && !D.house) used.add(D.pos); myPos = 0; while (used.has(myPos) && myPos < NSEAT) myPos++; myPos %= NSEAT; }
     const slotOf = (p) => ((p ?? 0) - myPos + NSEAT) % NSEAT;
-    const bySlot = {}; seats.forEach((s) => (bySlot[slotOf(s.pos)] = s));
-    const dSlot = D ? (D.house ? (bySlot[4] ? null : 4) : slotOf(D.pos)) : null;
+    // the banker always sits at the top of the table (like the classic tables); players keep their clockwise order
+    const bySlot = {}, later = [];
+    seats.forEach((s) => { const r = slotOf(s.pos); if (D && r === 4) later.push(s); else bySlot[r] = s; });
+    later.forEach((s) => { const r = [3, 5, 2, 6, 1, 7].find((x) => !bySlot[x]); if (r != null) bySlot[r] = s; });
+    const dSlot = D ? 4 : null;
+    // showdown order: clockwise from the banker, one player at a time
+    if (ph === "show" && showRound !== round) { showRound = round; showT0 = Date.now(); }
+    const order = seats.filter((s) => s.bet).sort((a, b) => ((a.pos - (D?.pos ?? 0) + NSEAT) % NSEAT) - ((b.pos - (D?.pos ?? 0) + NSEAT) % NSEAT));
+    const revAt = (s) => showT0 + REV_FIRST + Math.max(0, order.indexOf(s)) * REV_STEP;
+    const isRev = (s) => ph === "show" && Date.now() >= revAt(s);
+    clearTimeout(revTimer);
+    if (ph === "show") { const nx = order.map(revAt).filter((t) => t > Date.now()); if (nx.length) revTimer = setTimeout(render, Math.min(...nx) - Date.now() + 20); }
+    // new banker banner
+    const bKey = D ? (D.house ? "house" : D.uid) : null;
+    if (D && bKey !== lastBanker && lastBanker !== null) newBankerBanner(D, iBank);
+    if (D) lastBanker = bKey;
+    if (D && D.tein && D.tein !== render.tein) { render.tein = D.tein; if (ph === "bet") { toast(`🔔 TEIN ${D.tein}/3`); sfx("bell"); } }
     const revealAll = ph === "show";
 
     // centre
     const phTxt = !S ? "Connecting…"
       : ph === "wait" ? "Waiting for players…" : ph === "bet" ? "Place your bets" : ph === "play" ? (D?.cards && isShan(D.cards.slice(0, 2)) ? "Banker SHAN!" : "Draw or Stand") : "Results";
-    const bankLine = D ? `<div class="sk-bank"><div class="sk-pot">${[0, 1, 2, 3, 4].map((i) => `<i style="bottom:${i * 4}px"></i>`).join("")}</div>
+    const bankLine = "" && D ? `<div class="sk-bank"><div class="sk-pot">${[0, 1, 2, 3, 4].map((i) => `<i style="bottom:${i * 4}px"></i>`).join("")}</div>
         <div><small>👑 BANKER</small><b>${iBank ? "You" : esc(D.name)}</b><span>${C}${D.house ? "House bank" : fmt(D.pot)}${D.net ? ` <em class="${D.net > 0 ? "up" : "dn"}">${D.net > 0 ? "+" : ""}${fmt(D.net)}</em>` : ""}</span>
         ${D.house ? "" : D.tein ? `<u class="tein">TEIN ${D.tein}/3</u>` : `<u>Tein at ${fmt(D.teinAt)}</u>`}</div></div>` : "";
     el.querySelector("#sk-phase").innerHTML = bankLine + `<div>${phTxt}</div>`;
@@ -451,7 +479,8 @@
       const dCards = D.cards ? D.cards.map((c, i) => face(c, `D${i}`)).join("") : Array.from({ length: D.n || 0 }, (_, i) => back(`D${i}`)).join("");
       const [L, Tp, side, ud] = dSlot == null ? HSLOT : SLOT[dSlot];
       const net = D.net != null ? `<div class="st-float ${D.net >= 0 ? "win" : "lose"}">${D.net >= 0 ? "+" : ""}${D.net}</div>` : "";
-      const nmD = `<div class="st-nm"><div>${iBank ? "You" : esc(D.name)}</div></div>`;
+      const tein = D.house ? "" : D.tein ? `<u class="dk-tein">TEIN ${D.tein}/3</u>` : `<u class="dk-at">Tein at ${fmt(D.teinAt)}</u>`;
+      const nmD = `<div class="st-nm"><div>👑 ${iBank ? "You" : esc(D.name)}</div><b class="dk-bank">${C}${D.house ? "∞" : fmt(D.pot)}${D.net ? ` <em class="${D.net > 0 ? "up" : "dn"}">${D.net > 0 ? "+" : ""}${fmt(D.net)}</em>` : ""}</b>${tein}</div>`;
       const avD = `<div class="st-av">${D.house ? `<div class="pic">🏦</div>` : avatar(D)}<div class="st-badge">BANKER</div>${ph === "show" ? net : ""}</div>`;
       parts.push(`<div class="st dealer ${side} ${ud} ${iBank ? "me" : ""}" data-uid="dealer" style="left:${L}%;top:${Tp}%">${avD + nmD}
         <div class="st-cards"><div class="st-hand">${dCards}</div>${D.cards ? `<span class="st-pts">${isShan(D.cards) ? "SHAN " : ""}${D.pts} pts</span>` : ""}</div></div>`);
@@ -467,11 +496,13 @@
         continue;
       }
       let cards = "";
-      if (s.cards) cards = s.cards.map((c, i) => (mine && !revealAll && !peeked.has(i) ? back(`${s.uid}-${i}`) : face(c, `${s.uid}-${i}`))).join("");
+      const rv = revealAll && (isRev(s) || !s.bet);
+      if (s.cards && revealAll && !rv && !mine) cards = s.cards.map((_, i) => back(`${s.uid}-${i}`)).join("");
+      else if (s.cards) cards = s.cards.map((c, i) => (mine && !revealAll && !peeked.has(i) ? back(`${s.uid}-${i}`) : face(c, `${s.uid}-${i}`))).join("");
       else cards = Array.from({ length: s.n || 0 }, (_, i) => back(`${s.uid}-${i}`)).join("");
-      const showPts = s.cards && s.cards.length && (revealAll || s.cards.every((_, i) => peeked.has(i)));
+      const showPts = s.cards && s.cards.length && ((revealAll && (rv || mine)) || s.cards.every((_, i) => peeked.has(i)));
       let tag = "";
-      if (ph === "show" && s.res) {
+      if (ph === "show" && s.res && rv) {
         const shan = s.cards && isShan(s.cards);
         tag = s.res === "win" ? `<div class="st-tag win">${shan ? "SHAN · " : ""}WIN</div>${s.mult > 1 ? `<div class="st-x">x${s.mult}</div>` : ""}`
           : s.res === "tie" ? `<div class="st-tag tie">TIE</div>` : `<div class="st-tag lose">LOSE</div>`;
@@ -508,7 +539,7 @@
     if (bs) bs.onclick = () => { send({ t: "stand" }); haptic("light"); closeSq(); };
     if (bo) bo.onclick = () => { bpHide = false; render(); };
     betPanel(ph, me);
-    if (ph === "show" && flowed !== round) { flowed = round; setTimeout(() => coinFlow(seats), 900); }
+    if (ph === "show") { const due = order.filter((s) => isRev(s) && !flowedU.has(s.uid)); due.forEach((s) => flowedU.add(s.uid)); if (due.length) { sfx("tick"); setTimeout(() => { coinFlow(due); sfx("coin"); }, 250); } }
 
     squeeze(ph, me);
 
@@ -607,6 +638,8 @@
   function floats(box, ph, seats) {
     if (ph !== "show") return;
     seats.forEach((s) => {
+      if (s.bet && Date.now() < showT0 + REV_FIRST) return;
+      if (s.bet && !flowedU.has(s.uid)) return;
       if (!s.res || s.res === "tie" || floated.has(s.uid)) return;
       floated.add(s.uid);
       const st = box.querySelector(`.st[data-uid="${s.uid}"] .st-av`); if (!st) return;
@@ -614,6 +647,28 @@
       f.textContent = s.res === "win" ? `+${s.win}` : `-${s.bet}`;
       st.appendChild(f);
     });
+  }
+  // small sounds made in code (no audio files): bell for a new banker / Tein, tick for each showdown, coins
+  let AC = null;
+  function tone(f, t0, d, type = "sine", v = 0.18) {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + t0;
+      o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.05);
+    } catch {}
+  }
+  function sfx(k) {
+    if (k === "bell") { tone(880, 0, 0.6); tone(1320, 0.12, 0.7); tone(1760, 0.24, 0.9, "sine", 0.12); }
+    else if (k === "tick") tone(1200, 0, 0.08, "square", 0.06);
+    else if (k === "coin") { for (let i = 0; i < 4; i++) tone(1500 + i * 180, i * 0.06, 0.12, "triangle", 0.08); }
+  }
+  document.addEventListener("pointerdown", () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch {} }, { once: true });
+  function newBankerBanner(D, iBank) {
+    const o = document.createElement("div"); o.className = "sk-newb";
+    o.innerHTML = `<small>NEW BANKER</small><b>👑 ${iBank ? "You" : esc(D.name)}</b><span>${C}${D.house ? "House bank" : "Bank " + fmt(D.pot)}</span>`;
+    el.appendChild(o); haptic("medium"); sfx("bell");
+    setTimeout(() => o.remove(), 2600);
   }
   function flyChip(b) {
     const myStack = el.querySelector(".st.me .st-av") || el.querySelector("#sk-deck");
