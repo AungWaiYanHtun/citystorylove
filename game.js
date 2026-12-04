@@ -73,6 +73,11 @@
   .lb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px;margin-top:8px}
   .rm{position:relative;border:0;background:none;padding:0;color:#fff;display:flex;flex-direction:column;align-items:center}
   .rm:active{transform:scale(.97)}
+  .rm-lock{display:none;position:absolute;top:6px;right:10px;z-index:3;font-size:22px;filter:drop-shadow(0 2px 3px #000)}
+  .rm.locked .rm-lock{display:block}
+  .rm.locked .rm-med,.rm.locked .rm-lv{filter:grayscale(1) brightness(.6)}
+  .rm.locked .rm-box{opacity:.6}
+  .rm.locked .rm-sub{color:#ff8a80}
   .rm-med{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;z-index:2;
     background:radial-gradient(circle at 50% 45%,#3d2a55 0 52%,transparent 53%),conic-gradient(from 200deg,#fff2c0,#c08a2a,#fff5cf,#9a6a1a,#f7dc8c,#c08a2a,#fff2c0);
     box-shadow:0 0 0 3px #2a1d08,0 0 24px rgba(240,190,80,.35),0 10px 20px rgba(0,0,0,.7)}
@@ -262,7 +267,7 @@
         <div class="lb-grid">
           ${TABLES.map((t) => `<button class="rm" data-t="${t.id}">
             <span class="rm-med ${MED[t.id][1]}"><span>${MED[t.id][0]}</span></span><span class="rm-lv">${t.title.toUpperCase()}</span>
-            <span class="rm-box"><span class="rm-row">${C}<b>${fmt(t.min)} - ${fmt(t.max)}</b></span><span class="rm-row"><small>${MED[t.id][2]} · up to 7 players</small></span></span></button>`).join("")}
+            <span class="rm-box"><span class="rm-row">${C}<b>${fmt(t.min)} - ${fmt(t.max)}</b></span><span class="rm-row"><small class="rm-sub">${MED[t.id][2]} · up to 8 players</small></span></span><span class="rm-lock">🔒</span></button>`).join("")}
           <button class="rm" id="s9-rules"><span class="rm-med"><span style="color:#ffd77a;font-weight:900;font-family:Georgia,serif">?</span></span><span class="rm-lv">HOW TO PLAY</span>
             <span class="rm-box"><span class="rm-row"><b style="font-size:14px">Rules</b></span><span class="rm-row"><small>Points & payouts</small></span></span></button>
         </div>
@@ -274,8 +279,26 @@
     lob.querySelector("#s9-rules").onclick = lob.querySelector("#lb-rl").onclick = () => showRules(lob);
     lob.querySelector("#lb-ms").onclick = () => window.CityCoins?.missions();
     lob.querySelector("#lb-wl").onclick = () => window.CityCoins?.open();
-    lob.querySelectorAll(".rm[data-t]").forEach((b) => (b.onclick = () => openTable(TABLES.find((t) => t.id === b.dataset.t))));
+    // a room opens only when you have at least its minimum bet
+    lob.querySelectorAll(".rm[data-t]").forEach((b) => (b.onclick = () => {
+      const t = TABLES.find((x) => x.id === b.dataset.t);
+      if (bal() < t.min) { haptic("error"); toast(`🔒 ${t.title} needs at least ${fmt(t.min)} City Coins. You have ${fmt(bal())}. Get free coins in Missions.`); return; }
+      openTable(t);
+    }));
+    roomLocks(); clearInterval(lockT); lockT = setInterval(roomLocks, 1000);
     try { tg.BackButton.show(); tg.BackButton.onClick(lobbyBack); } catch {}
+  }
+  let lockT = 0;
+  function roomLocks() {
+    if (!lob.classList.contains("on")) return clearInterval(lockT);
+    const c = bal();
+    lob.querySelectorAll(".rm[data-t]").forEach((b) => {
+      const t = TABLES.find((x) => x.id === b.dataset.t), off = c < t.min;
+      b.classList.toggle("locked", off);
+      const sub = b.querySelector(".rm-sub");
+      const txt = off ? `🔒 Need ${fmt(t.min)} coins to enter` : `${MED[t.id][2]} · up to 8 players`;
+      if (sub && sub.textContent !== txt) sub.textContent = txt;
+    });
   }
   function closeLobby() {
     lob.classList.remove("on"); lob.innerHTML = "";
