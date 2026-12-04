@@ -6,13 +6,19 @@
   const tg = window.Telegram?.WebApp;
   const API = (window.VIDEOSPACE_CONFIG?.GAME_API_URL || "").replace(/\/$/, "");
   const A = "assets/farm/";
-  const V = "?v=4";
+  const V = "?v=6";
   const COIN = '<img src="assets/coin.png" class="if-coin" alt="">';
   let S = null, zoom = 2, timer = 0, busy = false, modal = "", sellN = 5;
 
   /* World layout, in percent of the map image (768x1376). */
   const HOUSE = { x: 30, base: 50, w: (lv) => 10 + lv * 1.4 };        // centre x, bottom y, width by level
-  const MARKET = { x: 73, base: 52, w: 18 };
+  /* The four stalls already drawn on the market plaza: two open, two kept for future features. */
+  const SHOPS = [
+    { id: "crops", name: "Crops shop", x: 68.5, y: 45.9 },
+    { id: "meat", name: "Chicken & Pork shop", x: 81.8, y: 45.8 },
+    { id: "s3", name: "Shop", x: 61.6, y: 48.3, locked: true },
+    { id: "s4", name: "Shop", x: 88.3, y: 47.6, locked: true },
+  ];
   const PW = 12;                                                       // plot width
   const PLOTS = [
     { x: 28.5, y: 61.5 }, { x: 41.5, y: 61.5 }, { x: 54.5, y: 61.5 },
@@ -55,6 +61,9 @@
   .if-name.gold{background:linear-gradient(180deg,#ffd75e,#e99a12);color:#3b2400}
   .if-name.green{background:linear-gradient(180deg,#43c96b,#1f8f45);color:#fff}
   .if-up{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:#1f8f45;color:#fff;border:.12em solid #fff;font-size:.9em}
+  .if-badge{position:absolute;left:50%;top:-.4em;transform:translateX(-50%);width:1.8em;height:1.8em;font-size:1em;font-weight:900;animation:ifBob 1s ease-in-out infinite}
+  .if-shop{position:absolute;width:9%;height:7%;transform:translate(-50%,-50%);border:0;background:none;padding:0;border-radius:1em}
+  .if-shop:active{background:rgba(255,255,255,.25)}
   .if-plot{position:absolute;width:${PW}%;aspect-ratio:1/0.82;border:0;background:none;padding:0}
   .if-plot>img{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;filter:drop-shadow(0 .4em .4em rgba(0,0,0,.28))}
   .if-plot.locked>img{filter:grayscale(.8) brightness(.75);opacity:.6}
@@ -152,15 +161,18 @@
   function worldObjects() {
     const t = now(), lv = S.house, r = S.rules;
     const canUp = lv < r.houseMax && S.coins >= r.nextHouseCost;
-    let h = `<button class="if-obj" data-house="1" style="left:${HOUSE.x}%;bottom:${100 - HOUSE.base}%;width:${HOUSE.w(lv)}%"><img src="${A}house${lv}.webp${V}" alt="My house"><span class="if-name gold">🏡 Lv${lv}${canUp ? '<span class="if-up">↑</span>' : ""}</span></button>`;
-    h += `<button class="if-obj" data-market="1" style="left:${MARKET.x}%;bottom:${100 - MARKET.base}%;width:${MARKET.w}%"><img src="${A}marketb.webp${V}" alt="Market"><span class="if-name green">🏪 Market</span></button>`;
+    let h = `<button class="if-obj" data-house="1" style="left:${HOUSE.x}%;bottom:${100 - HOUSE.base}%;width:${HOUSE.w(lv)}%"><img src="${A}house${lv}.webp${V}" alt="My house">${canUp ? '<span class="if-up if-badge">↑</span>' : ""}</button>`;
+    SHOPS.forEach((sh) => {
+      h += `<button class="if-shop" data-shop="${sh.id}" style="left:${sh.x}%;top:${sh.y}%" aria-label="${sh.name}"></button>`;
+      if (sh.locked) h += `<span class="if-lock" style="left:${sh.x}%;top:${sh.y - 4.5}%;pointer-events:none">🔒</span>`;
+    });
     const n = owned();
     S.plots.forEach((p, k) => {
       const pos = PLOTS[k];
       if (!p.owned && k > n) return; // only the next plot to buy is shown
       let cls = "", img = "corn0", lab = "", extra = "";
       if (!p.owned) { cls = "locked"; lab = `🔒 ${COIN}${p.price}`; }
-      else if (!p.planted) { cls = "empty"; lab = S.seeds > 0 ? "🌱 Plant" : "No seeds"; }
+      else if (!p.planted) { cls = "empty"; }
       else if (p.ready <= t) { cls = "ready"; img = "corn3"; lab = "🌽 Harvest"; }
       else {
         const prog = (t - p.planted) / Math.max(1, p.ready - p.planted);
@@ -168,7 +180,7 @@
         lab = `⏳ <span data-left="${p.ready}">${fmt(p.ready - t)}</span>`;
         extra = p.watered ? `<span class="wet">💧</span>` : `<span class="wat" data-water="${k}">💧</span>`;
       }
-      h += `<button class="if-plot ${cls}" data-plot="${k}" style="left:${pos.x}%;top:${pos.y}%"><img src="${A}${img}.webp${V}" alt="">${extra}<span class="lab">${lab}</span></button>`;
+      h += `<button class="if-plot ${cls}" data-plot="${k}" style="left:${pos.x}%;top:${pos.y}%"><img src="${A}${img}.webp${V}" alt="">${extra}${lab ? `<span class="lab">${lab}</span>` : ""}</button>`;
     });
     LOCKED.forEach((l) => { h += `<button class="if-lock" data-locked="${l.name}" style="left:${l.x}%;top:${l.y}%">🔒 ${l.name}</button>`; });
     let tip = "";
@@ -196,7 +208,7 @@
     if (!S || !$("#if-objs")) return;
     $("#if-objs").innerHTML = worldObjects();
     $("#if-hud").innerHTML = `<span class="if-chip">${COIN} ${S.coins}</span><span class="if-chip">🌽 ${S.corn}</span><span class="if-chip">🌱 ${S.seeds}</span><button class="if-x" data-close="1">✕</button>`;
-    $("#if-modal").innerHTML = modal === "market" ? marketModal() : modal === "house" ? houseModal() : modal === "top" ? topModal() : "";
+    $("#if-modal").innerHTML = modal === "market" ? marketModal() : modal === "meat" ? meatModal() : modal === "house" ? houseModal() : modal === "top" ? topModal() : "";
     if (modal === "top") loadTop();
   }
   function focusHome() {
@@ -217,7 +229,7 @@
   }
   function marketModal() {
     const r = S.rules, n = sellN, po = owned();
-    return panel("🏪 Market", `
+    return panel("🌽 Crops shop", `
       <div class="if-row"><div class="ic"><img src="${A}corn1.webp${V}" alt=""></div><div class="t"><b>Corn seeds</b><small>${COIN}${r.seedPrice} each · grows in ${Math.round(r.growMs / 60000)} min</small></div>
         <div class="if-step"><button data-n="-1">−</button><span>${n}</span><button data-n="1">+</button></div>
         <button class="if-btn g" data-buy="seeds">${COIN}${n * r.seedPrice}</button></div>
@@ -229,6 +241,11 @@
         <input class="if-in" id="if-to" placeholder="@username or Telegram ID" autocomplete="off">
         <input class="if-in" id="if-am" type="number" min="1" placeholder="Corn amount" style="width:60%;margin:0">
         <button class="if-btn b" data-send="1" style="margin-left:auto">Send 🌽</button></div>`);
+  }
+  function meatModal() {
+    return panel("🍗 Chicken & Pork shop", `
+      <div class="if-row"><div class="ic">🍗</div><div class="t"><b>Chicken</b><small>Raise chickens on Coop Isle</small></div><button class="if-btn" disabled>🔒 Soon</button></div>
+      <div class="if-row"><div class="ic">🥩</div><div class="t"><b>Pork</b><small>Raise pigs on the Ranch</small></div><button class="if-btn" disabled>🔒 Soon</button></div>`);
   }
   function houseModal() {
     const r = S.rules, lv = S.house;
@@ -259,6 +276,11 @@
     if (d.mclose) { modal = ""; return draw(); }
     if (d.house) return openModal("house");
     if (d.market) return openModal("market");
+    if (d.shop) {
+      const sh = SHOPS.find((x) => x.id === d.shop);
+      if (sh.locked) return toast("🔒 This shop opens in a future update");
+      return openModal(sh.id === "meat" ? "meat" : "market");
+    }
     if (d.open) return openModal(d.open);
     if (d.home) { modal = ""; draw(); return focusHome(); }
     if (d.locked) return toast(`🔒 ${d.locked} opens in a future update`);
@@ -318,7 +340,7 @@
   }
 
   async function boot(root) {
-    const imgs = ["world", "marketb", "corn0", "corn1", "corn2", "corn3", "house1", "house2"];
+    const imgs = ["world", "corn0", "corn1", "corn2", "corn3", "house1", "house2"];
     const total = imgs.length + 1; let done = 0;
     const step = () => { done++; const pc = Math.round(done / total * 100); const g = $("#if-pg"), t = $("#if-pt"); if (g) g.style.width = pc + "%"; if (t) t.textContent = `Loading… ${pc}%`; };
     const pics = imgs.map((n) => new Promise((ok) => { const i = new Image(); i.onload = i.onerror = () => { step(); ok(); }; i.src = A + n + ".webp" + V; }));
