@@ -6,11 +6,11 @@
   const tg = window.Telegram?.WebApp;
   const API = (window.VIDEOSPACE_CONFIG?.GAME_API_URL || "").replace(/\/$/, "");
   const A = "assets/farm/";
-  const V = "?v=9";
+  const V = "?v=12";
   const COIN = '<img src="assets/coin.png" class="if-coin" alt="">';
   let S = null, zoom = 2, timer = 0, busy = false, modal = "", sellN = 5;
 
-  /* World layout, in percent of the map image (768x1376). */
+  /* World layout, in percent of the map image (2048x3669, HD). */
   const HOUSE = { x: 30, base: 50, w: (lv) => 10 + lv * 1.4 };        // centre x, bottom y, width by level
   /* The four stalls already drawn on the market plaza: two open, two kept for future features. */
   const SHOPS = [
@@ -136,8 +136,86 @@
   .if-splash small{font-weight:700;opacity:.85}
   .if-splash .if-x{position:absolute;right:8px;top:calc(8px + env(safe-area-inset-top,0px))}
   @keyframes ifFloat{50%{transform:translateY(-8px)}}
+  #if-fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  #if-fx>*{position:absolute;pointer-events:none}
+  .fx-wm{inset:0;overflow:hidden;-webkit-mask:url(${A}fx/water_m.webp${V}) 0 0/100% 100% no-repeat;mask:url(${A}fx/water_m.webp${V}) 0 0/100% 100% no-repeat}
+  .fx-wm i{position:absolute;left:-15%;top:-10%;width:130%;height:120%;background:url(${A}fx/wave.webp${V}) 0 0/10% auto repeat;opacity:.5;animation:fxW1 16s linear infinite;will-change:transform}
+  .fx-wm i.fx-w2{background-size:15% auto;opacity:.28;transform:scaleX(-1);animation:fxW2 23s linear infinite}
+  @keyframes fxW1{from{transform:translate3d(0,0,0)}to{transform:translate3d(10%,6.05%,0)}}
+  @keyframes fxW2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-15%,9.07%,0)}}
+  .fx-foam{left:0;top:0;width:100%;height:100%;opacity:.6;animation:fxFoam 3.6s ease-in-out infinite}
+  .fx-foam.f2{animation-delay:-1.8s;opacity:.0}
+  @keyframes fxFoam{0%,100%{opacity:.25}50%{opacity:.85}}
+  .fx-sp{width:1.1%;aspect-ratio:1;margin:-.55% 0 0 -.55%;background:radial-gradient(circle,#fff 0 12%,rgba(255,255,255,.7) 18%,transparent 40%),linear-gradient(90deg,transparent 46%,#fff 50%,transparent 54%),linear-gradient(0deg,transparent 46%,#fff 50%,transparent 54%);border-radius:50%;opacity:0;animation:fxSp 4.5s ease-in-out infinite}
+  @keyframes fxSp{0%,70%,100%{opacity:0;transform:scale(.2) rotate(0)}82%{opacity:.95;transform:scale(1) rotate(20deg)}}
+  .fx-fall{overflow:hidden;-webkit-mask:url(${A}fx/fall_m.webp${V}) 0 0/100% 100%;mask:url(${A}fx/fall_m.webp${V}) 0 0/100% 100%}
+  .fx-fall i{position:absolute;left:0;top:-100%;width:100%;height:200%;background:url(${A}fx/fall.webp${V}) 0 0/40% auto repeat;opacity:.85;animation:fxFall .9s linear infinite}
+  @keyframes fxFall{from{transform:translateY(0)}to{transform:translateY(16.1%)}}
+  .fx-tr{background-image:url(${A}world.webp${V});background-repeat:no-repeat;transform-origin:50% 100%;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%);animation:fxSway 3s ease-in-out infinite alternate;will-change:transform}
+  @keyframes fxSway{0%{transform:skewX(calc(var(--a) * -1)) rotate(calc(var(--a) * -.25))}100%{transform:skewX(var(--a)) rotate(calc(var(--a) * .25))}}
+  .fx-an{transform:translate(-50%,-100%)}
+  .fx-an::before{content:"";position:absolute;left:12%;right:16%;bottom:0;height:14%;border-radius:50%;background:rgba(0,0,0,.2);filter:blur(1px)}
+  .fx-an i{position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%;display:none}
+  .fx-an.flip i{transform:scaleX(-1)}
+  .fx-an i.e{display:block;animation:fxEat 1.4s ease-in-out infinite}
+  .fx-an.idle i.e{display:none}.fx-an.idle i.s{display:block}
+  .fx-an.walk i.e,.fx-an.walk i.s{display:none}
+  .fx-an.walk i.w{display:block;background-size:400% 100%;animation:fxWalk .5s steps(4) infinite}
+  @keyframes fxWalk{from{background-position:0 0}to{background-position:133.333% 0}}
+  @keyframes fxEat{0%,100%{translate:0 0}50%{translate:0 1.5%}}
+  .fx-gl{left:-6%;width:2.2%;aspect-ratio:105/220;animation:fxFly 50s linear infinite}
+  .fx-gl i,.fx-gl s{position:absolute;inset:0;background:url(${A}fx/gull.webp${V}) 0 0/100% 100% no-repeat}
+  .fx-gl i.wg,.fx-gl s{animation:fxFlapW 2.8s ease-in-out infinite;animation-delay:inherit}
+  .fx-gl i.bd{background-image:url(${A}fx/gull_b.webp${V})}
+  .fx-gl s{filter:brightness(0) blur(1.5px);opacity:.16;translate:90% 160%}
+  @keyframes fxFly{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(1275%,40%) rotate(4deg)}50%{transform:translate(2550%,-25%) rotate(-4deg)}75%{transform:translate(3825%,30%) rotate(3deg)}100%{transform:translate(5100%,0) rotate(0)}}
+  @keyframes fxFlapW{0%,40%,100%{transform:scaleY(1)}5%,15%,25%{transform:scaleY(.28)}10%,20%,30%{transform:scaleY(1.04)}35%{transform:scaleY(.55)}}
   `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+  const FX_TREES = [[5.86, 5.49, 5.86, 2.55], [0.0, 8.18, 5.86, 2.84], [2.29, 11.74, 6.35, 3.12], [7.23, 11.45, 5.86, 2.84], [15.04, 14.94, 5.86, 2.84], [23.34, 4.54, 4.88, 2.27], [26.86, 6.06, 4.88, 2.27], [24.66, 9.63, 5.37, 2.55], [40.67, 9.41, 5.37, 2.55], [45.36, 10.94, 5.37, 2.55], [0.98, 27.1, 3.91, 4.25], [4.54, 26.7, 3.42, 3.97], [21.0, 35.9, 8.79, 4.54], [30.76, 35.9, 8.79, 4.54], [41.41, 36.18, 7.81, 3.97], [46.73, 38.72, 7.32, 3.69], [9.03, 40.91, 7.32, 3.69], [5.37, 43.23, 6.84, 3.4], [3.42, 37.69, 4.88, 2.27], [85.69, 36.26, 8.3, 4.25], [91.7, 34.14, 6.84, 3.69], [95.12, 37.78, 5.86, 3.4], [49.9, 24.68, 4.88, 2.55], [28.32, 58.34, 7.81, 2.84], [82.42, 62.38, 7.81, 2.84], [19.38, 69.25, 7.32, 2.84], [61.04, 76.37, 6.84, 2.55], [62.01, 60.87, 4.88, 1.7], [73.73, 72.76, 4.88, 1.7], [4.88, 74.21, 9.77, 4.25], [18.07, 80.55, 6.84, 5.1], [25.88, 81.7, 6.84, 4.54], [70.8, 81.16, 6.84, 4.54], [78.61, 81.98, 6.84, 3.97]];
+  const FX_SPARKS = [[47.85, 91.33, 1.6], [5.76, 3.11, 3.16], [93.99, 21.94, 1.35], [96.48, 69.66, 3.94], [0.34, 53.5, 3.64], [66.46, 9.68, 3.2], [25.39, 3.05, 0.6], [94.82, 73.37, 3.75], [26.17, 2.37, 0.06], [42.19, 3.11, 1.01], [63.18, 8.09, 2.68], [30.86, 79.94, 2.57], [18.41, 80.59, 1.46], [54.35, 4.42, 3.62], [65.38, 9.98, 1.12], [52.1, 9.35, 2.43], [52.88, 13.57, 1.82], [40.33, 34.81, 2.51], [7.37, 1.69, 0.07], [98.97, 60.94, 3.34], [68.51, 22.16, 3.33], [69.48, 6.05, 3.35], [58.59, 5.04, 1.84], [89.16, 0.38, 1.05], [36.57, 0.11, 1.34], [72.12, 11.69, 1.51], [52.73, 0.35, 1.83], [26.66, 1.39, 1.93], [39.84, 34.78, 3.91], [94.58, 1.94, 1.16], [77.34, 23.41, 3.67], [55.91, 12.56, 2.81], [68.75, 41.97, 1.26], [66.26, 0.19, 1.3], [74.41, 7.25, 1.57], [55.03, 5.37, 1.12], [29.74, 27.83, 3.88], [85.55, 3.22, 3.25], [40.67, 80.32, 0.32], [96.63, 62.2, 2.68]];
+  /* Living world: water ripples, shore foam, waterfall, swaying trees, sparkles, gulls, and farm animals that wander and graze. */
+  const FXA = A + "fx/";
+  const AR = 3669 / 2048;                                                // map height / width
+  const FALL = { x: 20.8, y: 10.9, w: 10.45, h: 14.5 };
+  const ANIMALS = [
+    { k: "cow", w: 4.8, x0: 79.0, x1: 81.8, y0: 31.5, y1: 32.4, sp: 0.9 },
+    { k: "pig", w: 3.5, x0: 87.4, x1: 93.4, y0: 32.9, y1: 34.3, sp: 1.2 },
+    { k: "pig", w: 3.5, x0: 87.4, x1: 93.4, y0: 32.9, y1: 34.3, sp: 1.1 },
+    { k: "pig", w: 3.3, x0: 78.8, x1: 82.6, y0: 35.4, y1: 36.1, sp: 1.0 },
+  ];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function fxHTML() {
+    const tr = FX_TREES.map(([x, y, w, h], i) => {
+      const a = (1.1 + (i % 4) * 0.25) * (h > 3 ? 0.8 : 1), d = 2.8 + (i % 5) * 0.45;
+      return `<i class="fx-tr" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-size:${(10000 / w).toFixed(2)}% ${(10000 / h).toFixed(2)}%;background-position:${(x / (100 - w) * 100).toFixed(3)}% ${(y / (100 - h) * 100).toFixed(3)}%;--a:${a.toFixed(2)}deg;animation-duration:${d.toFixed(2)}s;animation-delay:-${((x / 100) * 3).toFixed(2)}s"></i>`;
+    }).join("");
+    const sp = FX_SPARKS.map(([x, y, d]) => `<b class="fx-sp" style="left:${x}%;top:${y}%;animation-delay:-${d}s"></b>`).join("");
+    const an = ANIMALS.map((a, i) => `<div class="fx-an" id="fx-an${i}" style="width:${a.w}%;aspect-ratio:${a.k === "cow" ? "220/159" : "170/114"};left:${((a.x0 + a.x1) / 2).toFixed(2)}%;top:${((a.y0 + a.y1) / 2).toFixed(2)}%"><i class="w" style="background-image:url(${FXA}${a.k}_walk.webp${V})"></i><i class="e" style="background-image:url(${FXA}${a.k}_eat.webp${V})"></i><i class="s" style="background-image:url(${FXA}${a.k}_idle.webp${V})"></i></div>`).join("");
+    const gl = [[18, 0, 46], [24, -14, 52], [9, -30, 60]].map(([y, d, t]) => `<div class="fx-gl" style="top:${y}%;animation-duration:${t}s;animation-delay:${d}s"><s style="animation-delay:${(d % 3) - 0.7}s"></s><i class="wg" style="animation-delay:${(d % 3) - 0.7}s"></i><i class="bd"></i></div>`).join("");
+    return `<div class="fx-wm"><i class="fx-w1"></i><i class="fx-w2"></i></div><img class="fx-foam f1" src="${FXA}foam1.webp${V}" alt=""><img class="fx-foam f2" src="${FXA}foam2.webp${V}" alt="">${sp}<div class="fx-fall" style="left:${FALL.x}%;top:${FALL.y}%;width:${FALL.w}%;height:${FALL.h}%"><i></i></div>${tr}${an}${gl}`;
+  }
+  let fxGen = 0;
+  function fxStart() {
+    const g = ++fxGen;
+    ANIMALS.forEach((a, i) => {
+      const el = $("#fx-an" + i); if (!el) return;
+      a.x = (a.x0 + a.x1) / 2; a.y = (a.y0 + a.y1) / 2;
+      const step = () => {
+        if (g !== fxGen || !el.isConnected) return;
+        let tx = 0, ty = 0;
+        for (let k = 0; k < 8; k++) { tx = rnd(a.x0, a.x1); ty = rnd(a.y0, a.y1); if (ANIMALS.every((b, j) => j === i || b.x == null || Math.hypot(b.x - tx, (b.y - ty) * AR) > 3)) break; }
+        const dx = tx - a.x, dy = (ty - a.y) * AR;
+        const dur = Math.max(1.2, Math.hypot(dx, dy) / a.sp);
+        el.classList.remove("idle"); el.classList.add("walk"); if (Math.abs(dx) > 0.15) el.classList.toggle("flip", dx < 0);
+        el.style.transition = `left ${dur}s ease-in-out, top ${dur}s ease-in-out`;
+        el.style.left = tx + "%"; el.style.top = ty + "%"; el.style.zIndex = Math.round(ty * 10);
+        a.x = tx; a.y = ty;
+        setTimeout(() => { if (g !== fxGen) return; el.classList.remove("walk"); el.classList.toggle("idle", Math.random() < 0.35); setTimeout(step, rnd(2500, 6500)); }, dur * 1000);
+      };
+      setTimeout(step, rnd(300, 3000));
+    });
+  }
 
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -227,13 +305,13 @@
 
   function shell() {
     const root = $("#if-root");
-    root.innerHTML = `<div class="if-scroll" id="if-sc"><div class="if-map" id="if-map" style="width:${zoom * 100}%;--z:${zoom}"><img class="bg" src="${A}world.webp${V}" alt="Island City"><div class="if-water"></div><div id="if-objs"></div></div></div>
+    root.innerHTML = `<div class="if-scroll" id="if-sc"><div class="if-map" id="if-map" style="width:${zoom * 100}%;--z:${zoom}"><img class="bg" src="${A}world.webp${V}" alt="Island City"><div id="if-fx">${fxHTML()}</div><div id="if-objs"></div></div></div>
       <div class="if-top" id="if-hud"></div>
       <div class="if-zoom"><button data-z="1">+</button><button data-z="-1">−</button></div>
       <div class="if-bar"><button data-open="market"><i>🏪</i>Market</button><button data-house="1"><i>🏡</i>House</button><button data-edit="1" id="if-editbtn"><i>✏️</i>Build</button><button data-home="1"><i>🎯</i>My Island</button><button data-open="top"><i>🏆</i>Top</button></div>
       <div id="if-buildbar"></div>
       <div id="if-modal"></div>`;
-    draw();
+    draw(); fxStart();
     requestAnimationFrame(() => focusHome());
   }
   function draw() {
