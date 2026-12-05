@@ -6,7 +6,7 @@
   const tg = window.Telegram?.WebApp;
   const API = (window.VIDEOSPACE_CONFIG?.GAME_API_URL || "").replace(/\/$/, "");
   const A = "assets/farm/";
-  const V = "?v=8";
+  const V = "?v=9";
   const COIN = '<img src="assets/coin.png" class="if-coin" alt="">';
   let S = null, zoom = 2, timer = 0, busy = false, modal = "", sellN = 5;
 
@@ -21,8 +21,8 @@
   ];
   /* Plots: players place them anywhere on the farm island grass (build mode). */
   const PW = 11.5, PH = 4.53;                                             // plot size, % of map width / height
-  const AREA = { x0: 22, x1: 92, y0: 59, y1: 75.5 };                   // same bounds the server checks
-  const MASK = { x0: 150, y0: 800, cell: 4, nx: 150, ny: 70, bits: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/wEAAAAAAAAAAAAAAAAAAADA/38AAAAAAAAAAAAAAAAAAAAA/P8fAAAAAAAAAAAAAAAAAAAA2P//BwAAAAAAAAAAAAAAAAAAAP///w8AYAAAAAAAAAAAAAAAAPD/////f/gBAAAAAAAAAAAAAAD+/////x//DwAAAAAAAAAAAADw///////H/wcAAAAAAAAAAACA//////////8DAAAAAAAAAAAA+P/////////3AAAAAAAAAAAAAP//////////HwAAAAAAAAAAAOD//////////wcAAAAAAAAAAAD8//////////8fAAAAAAAAAAAA////////////H4ADAHgAAAAAwP///////////x/wAQC8BwAAAOD//////////////wDwfwAAAAD4/////////////z8A/j8AAAAA/P////////////8fAPwfAAAAAP7/////////////H4DvDwAAAMD//////////////x/wcQIAAADw//////////////8/HDwAAAAA/v//////////////5wMEAAAAwP////////////////gDAAAAAPz/////////////////AAAAAOD/////////////////HwYAAAD8/////////////////8cHAADA///////////////////wAQAA+P////////////////8//gAAgP///////////////////38AAPD//////////////////z8+AAD8//////////////////8DDwAA//////////////////9/4AMAwP//////////////////P/8AAPD///////////////////8fAAD8////////////////////BwAAP////////////////////wAAwD/+/////////////////w8AAPCP//////////////////8BAAD4/////////////////+E/AAAA+P///////////////x/4AwAAAPz////////////////HfwAAAAD/9////////////////w8AAAAAf/j///////////////8AAAAAgB////////////////8HAAAAAMA///////////////9/AAAAAADgj//////////n//9/AwAAAAAA+P////////8HAPB/AAAAAAAAAPz///////9/AAAAAAAAAAAAAAD8////////BwAAAAAAAAAAAAAA6P//////PwAAAAAAAAAAAAAAAPD//////wcAAAAAAAAAAAAAAADw/////x8AAAAAAAAAAAAAAAAAgP7///8AAAAAAAAAAAAAAAAAAAD4//8HAAAAAAAAAAAAAAAAAAAAgH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" }; // farm-island grass, 4px cells
+  const AREA = { x0: 20, x1: 90, y0: 60.5, y1: 76 };                   // same bounds the server checks
+  const MASK = { x0: 150, y0: 800, cell: 4, nx: 150, ny: 70, bits: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P8fAAAAAAAAAAAAAAAAAAAAwP//BwAAAAAAAAAAAAAAAAAAAP7//QEAIAAAAAAAAAAAAAAAAMD//uMHAP4AAAAAAAAAAAAAAADw////DwB/AAAAAAAAAAAAAADg/P///w/MBwAAAAAAAAAAAAAA+P/////D/wAAAAAAAAAAAAAAQPz/////+z8AEAAAAAAAAAAAABz///////8fAB4AAAAAAAAAAICP////////HwAeAAAAAAAAAADwg/////////+DDwAAAAAAAAAA/oD/////////+w8AAAAAAAAAgCH+//////////8HAAAAAAAAADDw////////////BwAAAAAAAAAe/////////////wMAAAAAAACA//////////////8DAAAAAAAA8P//////////////BwAAAAAAAP7//////////////z8AAAAAAID3////////////////AwAAAABw8v//////////////xwEAAAAA/v////////////////AHAAAAgP///////////////3/wAQAAAPD///////////////8PPgYAAAD8////////////////34cHAACA///////////////////wAQAAoP////////////////8H/AAAAIj/////////////////Dz4AAADw/////////////////38eAAAA8P////////////////8DBwAAAPj///////////////9/4AEAAAD+////////////////PzgAAGDg/////////////////x8PAAD8////////////////////AwAAP///////////////////fwAAYD/+/////////////////x8AAGiO//////////////////8DAACA/////////////////+B/AAAA+P///////////////x/4HwAAAPD////////////////H/wMAAMD78////////////////38AAIDhf/j///////////////sPAABg5B/4////////////////AQAALucf/v//////////////fwAAgI//Af/////////////v/w8AAODj//H///////////////8BAAD48f///////////////4E/AAAAfvj//////////////3z4BwAAAD/c+////////////x8P8AAAAMAP8Pn///////////8DAAwAAADg4QT8/////////v/PANABAAAA8B8Av/7/////T///MQA/AAAAAPwPwOf////////////4AQAAAAD8H/z/////////////HwAAAAAA+P///////////////wAAAAAAAAD//////////////wMAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" }; // farm-island grass, 4px cells
   const maskBits = (() => { const b = atob(MASK.bits), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; })();
   function isGrass(xp, yp) {
     const cx = Math.floor((xp * 7.68 - MASK.x0) / MASK.cell), cy = Math.floor((yp * 13.76 - MASK.y0) / MASK.cell);
@@ -33,7 +33,7 @@
     if (!(x >= AREA.x0 && x + PW <= AREA.x1 && y >= AREA.y0 && y + PH <= AREA.y1)) return false;
     let bad = 0, all = 0;
     for (let gx = x + PW * 0.04; gx <= x + PW * 0.96; gx += 0.5) for (let gy = y + PH * 0.05; gy <= y + PH * 0.97; gy += 0.3) { all++; if (!isGrass(gx, gy)) bad++; }
-    if (bad / all > 0.06) return false;
+    if (bad / all > 0.15) return false;
     return !S.plots.some((p, k) => p.owned && k !== self && p.x != null && Math.abs(p.x - x) < PW + 0.8 && Math.abs(p.y - y) < PH + 0.4);
   }
   function firstFree() {
