@@ -32,6 +32,18 @@
   .cc-row .cc-t{flex:1}.cc-row .cc-t b{display:block}.cc-row .cc-t b{font-size:14px}.cc-row .cc-t small{opacity:.7;font-size:12px}
   .cc-row .cc-r{font-weight:700;color:#4fc3ff;font-size:13px}.cc-plus{color:#4cd07d!important}
   .cc-row.cc-btn{cursor:pointer}.cc-row.cc-off{opacity:.5}
+  .cc-dp{position:fixed;inset:0;z-index:9990;background:rgba(10,6,20,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}
+  .cc-dp.on{opacity:1}
+  .cc-dpb{position:relative;width:100%;max-width:360px;border-radius:24px;padding:22px 16px 18px;text-align:center;background:linear-gradient(180deg,#fff7e3,#ffe9c2);color:#3b2600;box-shadow:0 20px 60px rgba(0,0,0,.4);transform:scale(.85);transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+  .cc-dp.on .cc-dpb{transform:none}
+  .cc-dpx{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:#3b2600;font-size:15px}
+  .cc-dpg{font-size:54px;line-height:1;animation:cgBounce 1.2s ease-in-out infinite}
+  .cc-dpt{font-weight:900;font-size:25px;line-height:1.2;margin-top:6px}
+  .cc-dps{font-size:13px;opacity:.75;margin:4px 0 14px}
+  .cc-dpb .cc-week div{background:rgba(255,255,255,.7)}
+  .cc-dpb .cc-week div.now{background:linear-gradient(135deg,#ffe08a,#f5a623)}
+  .cc-dpc{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:4px;border:0;border-radius:16px;padding:14px;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(115deg,#ff9a3c,#ff5c93);box-shadow:0 8px 20px rgba(255,92,147,.4)}
+  .cc-dpc img{width:22px;height:22px}
   .cc-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:-2px 0 10px}
   .cc-week div{border-radius:10px;padding:6px 0 5px;text-align:center;background:rgba(127,127,127,.09);font-size:10px;line-height:1.25;opacity:.6}
   .cc-week div b{display:block;font-size:13px}
@@ -89,7 +101,28 @@
     return d;
   }
   function setW(d) { W = { ...W, ...d }; const p = document.querySelector("#cc-pill b"); if (p) p.textContent = W.coins; try { localStorage.setItem(CK, JSON.stringify(W)); } catch {} }
-  async function load() { try { setW(await call("/api/coins")); } catch {} }
+  let popShown = false;
+  async function load() {
+    try { setW(await call("/api/coins")); } catch { return; }
+    if (!W.bonusClaimed && !popShown) { popShown = true; setTimeout(bonusPopup, 600); }
+  }
+  // ---------- Daily Bonus popup on open (until today's bonus is claimed) ----------
+  function bonusPopup() {
+    if (W.bonusClaimed || document.querySelector(".cc-dp")) return;
+    const el = document.createElement("div"); el.className = "cc-dp";
+    el.innerHTML = `<div class="cc-dpb"><button class="cc-dpx">✕</button>
+      <div class="cc-dpg">🎁</div><div class="cc-dpt">Daily Bonus</div>
+      <div class="cc-dps">Day ${W.bonusDay || 1} · log in 7 days in a row for 🎁 100</div>
+      ${bonusWeek()}
+      <button class="cc-dpc">Claim +${W.bonusAmount || 10} <img src="assets/coin.png" alt=""></button></div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add("on"));
+    tg?.HapticFeedback?.impactOccurred("medium");
+    const close = () => { el.classList.remove("on"); setTimeout(() => el.remove(), 250); };
+    el.querySelector(".cc-dpx").onclick = close;
+    el.onclick = (e) => { if (e.target === el) close(); };
+    el.querySelector(".cc-dpc").onclick = async () => { close(); await claimBonus(false); };
+  }
 
   function close() { document.querySelector(".cc-back")?.remove(); }
   function sheet(html) {
@@ -197,7 +230,7 @@
       <p class="cc-note">Limits reset every day at 00:00 (Myanmar time).</p>`);
     b.querySelector(".cc-bk").onclick = openWallet;
     b.querySelector("#cc-ad").onclick = watchAd;
-    b.querySelector("#cc-bo").onclick = claimBonus;
+    b.querySelector("#cc-bo").onclick = () => claimBonus(true);
     b.querySelector("#cc-sp").onclick = openSpin;
   }
 
@@ -228,13 +261,13 @@
     el.onclick = (e) => { if (e.target === el) close(); };
   }
 
-  async function claimBonus() {
+  async function claimBonus(reopen = true) {
     if (busy) return;
     if (W.bonusClaimed) return toast("Daily Bonus already claimed. Come back tomorrow!");
     busy = true;
     try { const d = await call("/api/coins/bonus", "POST"); setW(d); celebrate(d.added, `Daily Bonus · Day ${d.day}`); }
     catch (e) { toast(e.message); }
-    finally { busy = false; openMissions(); }
+    finally { busy = false; if (reopen === true) openMissions(); }
   }
 
   async function watchAd() {
@@ -286,6 +319,6 @@
     try { localStorage.removeItem("cc_w"); const c = JSON.parse(localStorage.getItem(CK) || "null"); if (c) setW(c); } catch {}   // old shared cache removed
     if (API && tg?.initData) load();
   }
-  window.CityCoins = { open: openWallet, missions: openMissions, reload: load, celebrate, set: setW, get: () => W };
+  window.CityCoins = { open: openWallet, missions: openMissions, bonus: bonusPopup, reload: load, celebrate, set: setW, get: () => W };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
