@@ -241,12 +241,34 @@
   .ef-dlg>div{width:min(86%,340px);padding:20px;border-radius:20px;background:linear-gradient(160deg,#2a1c3a,#140e20);border:1px solid rgba(240,211,155,.4);text-align:center}
   .ef-dlg h4{margin:0 0 6px;color:#f0d39b;font-size:17px}.ef-dlg p{margin:0 0 8px;font-size:13px;opacity:.8;line-height:1.7}
   /* launcher card in #game-root */
-  .ef-launch{position:relative;display:block;width:100%;max-width:560px;margin:22px auto;border:0;padding:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#000 center/cover;box-shadow:0 20px 60px rgba(0,0,0,.5);color:#fff;text-align:left}
-  .ef-launch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,4,16,.95))}
-  .ef-launch div{position:absolute;z-index:1;left:18px;right:18px;bottom:18px}
-  .ef-launch small{color:#f0d39b;letter-spacing:.18em;font-size:10px;font-weight:800}
-  .ef-launch b{display:block;font:700 34px/1.1 "Playfair Display",serif;margin:4px 0}
-  .ef-launch span{display:inline-block;margin-top:10px;padding:10px 22px;border-radius:999px;background:linear-gradient(115deg,#fff0c4,#e3b45a);color:#1b1204;font-weight:900}
+  .ef-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px;margin:18px auto;padding:0 2px}
+  .ef-tile{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#1a0f22 center/cover;box-shadow:0 12px 30px rgba(60,20,50,.35);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ef-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(20,6,26,.55) 62%,rgba(12,4,18,.96));pointer-events:none}
+  .ef-bl{position:absolute;z-index:2;top:9px;left:9px;display:flex;align-items:center;gap:4px;padding:4px 9px 4px 7px;border-radius:999px;font:900 11px/1 "DM Sans",sans-serif;letter-spacing:.06em;color:#fff;background:linear-gradient(120deg,#ff7eb3,#b26bff 55%,#6aa8ff);box-shadow:0 3px 12px rgba(255,90,170,.55),inset 0 0 0 1px rgba(255,255,255,.45)}
+  .ef-bl i{font-style:normal;font-size:12px}
+  .ef-tile .ef-tt{position:absolute;z-index:2;left:11px;right:11px;bottom:11px}
+  .ef-tile b{display:block;font:700 19px/1.1 "Playfair Display",serif;text-shadow:0 2px 10px rgba(0,0,0,.6);margin-bottom:8px}
+  .ef-tile .ef-tb{display:flex;gap:6px}
+  .ef-tile .ef-tb button{flex:1;border:0;border-radius:999px;padding:8px 4px;font:900 12.5px/1 "DM Sans",sans-serif;white-space:nowrap}
+  .ef-tile .ef-play{background:linear-gradient(115deg,#fff0c4,#e3b45a);color:#1b1204}
+  .ef-tile .ef-info{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+  .ef-det{position:fixed;inset:0;z-index:9998;background:rgba(10,4,16,.6);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+  .ef-det.on{opacity:1}
+  .ef-det .sh{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#2a1530,#140a1c);color:#fff;border-radius:24px 24px 0 0;transform:translateY(30px);transition:transform .3s;font-family:"DM Sans",sans-serif}
+  .ef-det.on .sh{transform:none}
+  .ef-det .hero{position:relative;aspect-ratio:16/10;background:center 22%/cover}
+  .ef-det .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#2a1530)}
+  .ef-det .hero .ef-bl{top:14px;left:14px;font-size:12px;padding:6px 12px 6px 9px}
+  .ef-det .x{position:absolute;z-index:3;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:16px}
+  .ef-det .bd{padding:0 20px 24px;margin-top:-26px;position:relative;z-index:2}
+  .ef-det h3{margin:0;font:700 30px/1.1 "Playfair Display",serif}
+  .ef-det .by{margin:6px 0 12px;color:#f0d39b;font-size:13px;font-weight:700}
+  .ef-det .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .ef-det .tags span{padding:5px 10px;border-radius:999px;background:rgba(255,126,179,.14);color:#ffb3d1;font-size:12px;font-weight:800;box-shadow:inset 0 0 0 1px rgba(255,126,179,.35)}
+  .ef-det p{margin:0 0 12px;line-height:1.7;font-size:15px;color:rgba(255,255,255,.88);white-space:pre-line}
+  .ef-det p.hk{font:italic 600 17px/1.5 "Playfair Display",serif;color:#ffd6e6}
+  .ef-det .go{display:block;width:100%;margin-top:8px;border:0;border-radius:16px;padding:15px;font:900 16px/1 "DM Sans",sans-serif;background:linear-gradient(115deg,#fff0c4,#e3b45a);color:#1b1204}
+  .ef-det.ef-my,.ef-det.ef-my h3,.ef-games.ef-my b{font-family:"Noto Sans Myanmar","Padauk",sans-serif}
   `;
 
   /* ---------------- UI shell ---------------- */
@@ -691,16 +713,35 @@
     try { tg?.enableVerticalSwipes?.(); } catch {}
   }
   let launchBtn = null;
+  const BL = () => `<span class="ef-bl"><i>💕</i>BL</span>`;
   function paintLauncher() {
     if (!launchBtn) return;
-    launchBtn.innerHTML = `<div><small>VISUAL NOVEL · SEASON 1</small><b>${esc(S.title)}</b><em style="font-style:normal;opacity:.8">${esc(S.subtitle)} · ${t("author")} ${esc(S.author)}</em><br><span>▶ ${t("play")}</span></div>`;
+    launchBtn.parentNode.classList.toggle("ef-my", LANG === "my");
+    launchBtn.innerHTML = `${BL()}<div class="ef-tt"><b>${esc(S.title)}</b><div class="ef-tb"><button class="ef-play">▶ ${t("play")}</button><button class="ef-info">${t("details")}</button></div></div>`;
+    launchBtn.querySelector(".ef-play").onclick = (e) => { e.stopPropagation(); haptic(); open(); };
+    launchBtn.querySelector(".ef-info").onclick = (e) => { e.stopPropagation(); haptic(); details(); };
+  }
+  function details() {
+    const d = document.createElement("div"); d.className = "ef-det" + (LANG === "my" ? " ef-my" : "");
+    d.innerHTML = `<div class="sh"><div class="hero" style="background-image:url('${A}bg/${S.cover}.webp')">${BL()}<button class="x">✕</button></div><div class="bd">
+      <h3>${esc(S.title)}</h3><div class="by">Perth × Santa · ${t("author")} ${esc(S.author)}</div>
+      <div class="tags">${t("det_tags").split("|").map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+      <p class="hk">${esc(t("det_hook"))}</p><p>${esc(t("det_syn"))}</p><p style="font-size:13.5px;color:#f0d39b">${esc(t("det_play"))}</p>
+      <button class="go">▶ ${t("play")}</button></div></div>`;
+    document.body.appendChild(d); requestAnimationFrame(() => d.classList.add("on"));
+    const close = () => { d.classList.remove("on"); setTimeout(() => d.remove(), 260); };
+    d.onclick = (e) => { if (e.target === d) close(); };
+    d.querySelector(".x").onclick = close;
+    d.querySelector(".go").onclick = () => { haptic(); close(); open(); };
   }
   function mountLauncher() {
     const root = document.getElementById("game-root"); if (!root) return;
-    const b = document.createElement("button"); b.className = "ef-launch"; b.style.backgroundImage = `url("${A}bg/${S.cover}.webp")`;
-    launchBtn = b; paintLauncher();
+    const g = document.createElement("div"); g.className = "ef-games";
+    const b = document.createElement("div"); b.className = "ef-tile"; b.setAttribute("role", "button");
+    b.style.backgroundImage = `url("${A}bg/icon_eternal_flower.webp")`;
+    g.appendChild(b); launchBtn = b; paintLauncher();
     b.onclick = () => { haptic(); open(); };
-    root.appendChild(b);
+    root.appendChild(g);
     injectCss();
   }
 

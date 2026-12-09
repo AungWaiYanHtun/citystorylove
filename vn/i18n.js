@@ -2,6 +2,10 @@
    Story text lives in story-eternal-flower(.ru/.es/.my).js. */
 window.VN_I18N = {
   en: {
+    details: "Details", det_tags: "💕 BL|Romance|Royal|Visual Novel|Choices matter",
+    det_hook: "Two young kings. Two kingdoms. One flower that never fades.",
+    det_syn: "Perth, the newly crowned king of Sukumpantanasam, writes one invitation by his own hand — to Santa, the brilliant warrior-king of Oudompoch.\nThe moment their eyes meet across the banquet hall, both hearts whisper the same thing: “I've met him before…”\nBeneath the Eternal Flower, a love that never ends begins to bloom. But an army is gathering in the north, and this war will change their lives forever.",
+    det_play: "💕 A BL romance — your choices shape their bond. Find the hidden petals and unlock the True Heart ending.",
     play: "Play", start: "Start", start_over: "Start over", continue: "Continue", resume: "Resume",
     scenes: "Scenes", gallery: "Gallery", awards: "Awards", settings: "Settings", log: "Log",
     auto: "Auto", skip: "Skip", author: "Author", best: "Best", main_menu: "Main Menu", main_menu_saved: "Main Menu (auto-saved)",
@@ -30,6 +34,10 @@ window.VN_I18N = {
     a_gallery: "Full Gallery", a_gallery_d: "Unlock every picture",
   },
   ru: {
+    details: "Подробнее", det_tags: "💕 BL|Романтика|Королевская|Визуальная новелла|Выбор важен",
+    det_hook: "Два юных короля. Два королевства. Один цветок, который никогда не увядает.",
+    det_syn: "Перт, только что коронованный король Сукумпантанасама, своей рукой пишет одно-единственное приглашение — Санте, блистательному королю-воину Удомпхоча.\nВ тот миг, когда их взгляды встречаются в пиршественном зале, оба сердца шепчут одно и то же: «Я уже встречал его…»\nПод Вечным цветком расцветает любовь, у которой нет конца. Но на севере собирается армия, и эта война навсегда изменит их жизни.",
+    det_play: "💕 BL-романтика — ваши выборы определяют их связь. Найдите спрятанные лепестки и откройте концовку «Истинное сердце».",
     play: "Играть", start: "Начать", start_over: "Начать заново", continue: "Продолжить", resume: "Продолжить",
     scenes: "Сцены", gallery: "Галерея", awards: "Награды", settings: "Настройки", log: "Журнал",
     auto: "Авто", skip: "Пропуск", author: "Автор", best: "Рекорд", main_menu: "Главное меню", main_menu_saved: "Главное меню (сохранено)",
@@ -58,6 +66,10 @@ window.VN_I18N = {
     a_gallery: "Полная галерея", a_gallery_d: "Откройте все изображения",
   },
   es: {
+    details: "Detalles", det_tags: "💕 BL|Romance|Realeza|Novela visual|Tus decisiones cuentan",
+    det_hook: "Dos jóvenes reyes. Dos reinos. Una flor que nunca se marchita.",
+    det_syn: "Perth, el recién coronado rey de Sukumpantanasam, escribe de su puño y letra una sola invitación: para Santa, el brillante rey guerrero de Oudompoch.\nEn el instante en que sus miradas se cruzan en el salón del banquete, ambos corazones susurran lo mismo: «Ya lo conocía…»\nBajo la Flor Eterna empieza a florecer un amor que nunca termina. Pero un ejército se reúne en el norte, y esta guerra cambiará sus vidas para siempre.",
+    det_play: "💕 Un romance BL: tus decisiones moldean su vínculo. Encuentra los pétalos ocultos y desbloquea el final Corazón Verdadero.",
     play: "Jugar", start: "Empezar", start_over: "Empezar de nuevo", continue: "Continuar", resume: "Reanudar",
     scenes: "Escenas", gallery: "Galería", awards: "Logros", settings: "Ajustes", log: "Historial",
     auto: "Auto", skip: "Saltar", author: "Autora", best: "Récord", main_menu: "Menú principal", main_menu_saved: "Menú principal (guardado)",
@@ -86,6 +98,10 @@ window.VN_I18N = {
     a_gallery: "Galería completa", a_gallery_d: "Desbloquea todas las imágenes",
   },
   my: {
+    details: "အသေးစိတ်", det_tags: "💕 BL|အချစ်|ဘုရင်|Visual Novel|ရွေးချယ်မှုက အရေးကြီး",
+    det_hook: "ဘုရင်ငယ်နှစ်ပါး။ နိုင်ငံနှစ်ခု။ ဘယ်တော့မှ မညှိုးနွမ်းမယ့် ပန်းတစ်ပွင့်။",
+    det_syn: "Sukumpantanasam ရဲ့ ဘုရင်သစ် Perth ဟာ ဖိတ်စာတစ်စောင်ကို ကိုယ်တိုင် လက်ရေးနဲ့ ရေးလိုက်တယ် — Oudompoch ရဲ့ စစ်ရေးထူးချွန်တဲ့ ဘုရင်ငယ် Santa ဆီကို။\nဧည့်ခံပွဲခန်းမထဲ မျက်လုံးချင်း ဆုံမိတဲ့ အခိုက်မှာ နှလုံးသားနှစ်ခုလုံးက တစ်ခုတည်းကို တိုးတိုးလေး ပြောနေကြတယ် — “ဒီလူကို အရင်က တွေ့ဖူးသလိုပဲ…”\nEternal Flower အောက်မှာ ဘယ်တော့မှ မဆုံးနိုင်တဲ့ အချစ်တစ်ခု စတင် ပွင့်လန်းလာပေမယ့်… မြောက်ဘက်မှာ စစ်တပ်တွေ စုရုံးနေပြီ။ ဒီစစ်ပွဲက သူတို့ဘဝကို ထာဝရ ပြောင်းလဲသွားစေမယ်။",
+    det_play: "💕 BL ဇာတ်လမ်း — မင်းရဲ့ ရွေးချယ်မှုတွေက သူတို့နှစ်ယောက်ရဲ့ သံယောဇဉ်ကို ဖန်တီးမယ်။ ဖုံးကွယ်ထားတဲ့ ပွင့်ချပ်တွေရှာပြီး True Heart ending ကို ဖွင့်ပါ။",
     play: "ဆော့မယ်", start: "စတင်ဆော့မယ်", start_over: "အစကနေ ပြန်စမယ်", continue: "ဆက်ဆော့မယ်", resume: "ဆက်ဖတ်မယ်",
     scenes: "အခန်းများ", gallery: "Gallery", awards: "ဆုတံဆိပ်", settings: "Settings", log: "Log",
     auto: "Auto", skip: "Skip", author: "Author", best: "အကောင်းဆုံး", main_menu: "ပင်မစာမျက်နှာ", main_menu_saved: "ပင်မ (အလိုအလျောက် သိမ်းပြီး)",
