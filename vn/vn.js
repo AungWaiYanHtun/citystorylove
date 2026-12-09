@@ -637,7 +637,7 @@
       });
     });
     const bo = bonusOpen();
-    html += `<div class="ef-ch-h">🌸 Bonus</div><div class="ef-card ${bo ? "" : "lock"}"><img src="${A}bg/cg_eternal_flower.webp" alt=""><div class="t"><b>${esc(S.scenes.bonus1.title)}</b><small>${bo ? t("unlocked") : t("bonus_lock", { n: P.petals.length, m: PETALS })}</small></div><div class="acts">${bo ? `<button data-s="bonus1">Play</button>` : ""}</div></div>`;
+    html += `<div class="ef-ch-h">🌸 Bonus</div><div class="ef-card ${bo ? "" : "lock"}"><img src="${A}bg/cg_eternal_flower.webp" alt=""><div class="t"><b>${esc(S.scenes.bonus1.title)}</b><small>${bo ? t("unlocked") : t("bonus_lock", { n: P.petals.length, m: PETALS })}</small></div><div class="acts">${bo ? `<button data-s="bonus1">${t("play")}</button>` : ""}</div></div>`;
     const d = page(t("scenes"), S.subtitle, html);
     d.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { haptic(); startScene(b.dataset.s); }));
   }

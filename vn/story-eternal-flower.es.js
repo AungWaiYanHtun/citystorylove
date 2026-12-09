@@ -62,6 +62,14 @@
   {
    "id": "war",
    "name": "Darkenval"
+  },
+  {
+   "id": "cg_hug",
+   "name": "El abrazo"
+  },
+  {
+   "id": "cg_kiss",
+   "name": "El primer beso"
   }
  ],
  "chapters": [
@@ -674,11 +682,29 @@
      "t": "Santa..."
     },
     {
+     "n": "Sin darse cuenta, Perth atrajo a Santa entre sus brazos.",
+     "cg": "cg_hug",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "c": "santa",
+     "t": "...¿Perth?"
+    },
+    {
+     "c": "perth",
+     "t": "Solo un momento... déjame quedarme así."
+    },
+    {
+     "n": "Los brazos de Santa rodearon lentamente la espalda de Perth y lo abrazaron con la misma fuerza.",
+     "love": 1
+    },
+    {
      "n": "En ese momento, un soldado llegó corriendo hacia ellos.",
      "sfx": "sfx/footsteps.mp3",
      "show": {
       "soldier": "center"
-     }
+     },
+     "cg": null
     },
     {
      "c": "soldier",
@@ -778,7 +804,31 @@
      ]
     },
     {
-     "n": "Pasó una brisa de atardecer."
+     "n": "Santa alzó la mirada hacia él, y el mundo entero quedó en silencio.",
+     "bgm": "music/kiss.mp3"
+    },
+    {
+     "n": "Bajo la Flor Eterna, Perth se inclinó... y sus labios se encontraron.",
+     "video": "video/kiss.mp4",
+     "cg": "cg_kiss",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "n": "«Así que esto es... un amor que nunca termina.»",
+     "think": true
+    },
+    {
+     "c": "santa",
+     "t": "No me sueltes... Perth."
+    },
+    {
+     "c": "perth",
+     "t": "Nunca... Santa."
+    },
+    {
+     "n": "Pasó una brisa de atardecer.",
+     "cg": null,
+     "bgm": "music/tension.mp3"
     },
     {
      "n": "Y en esa brisa... los destinos de los dos reyes se fueron uniendo poco a poco."
