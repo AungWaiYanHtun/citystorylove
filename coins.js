@@ -32,6 +32,12 @@
   .cc-row .cc-t{flex:1}.cc-row .cc-t b{display:block}.cc-row .cc-t b{font-size:14px}.cc-row .cc-t small{opacity:.7;font-size:12px}
   .cc-row .cc-r{font-weight:700;color:#4fc3ff;font-size:13px}.cc-plus{color:#4cd07d!important}
   .cc-row.cc-btn{cursor:pointer}.cc-row.cc-off{opacity:.5}
+  .cc-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:-2px 0 10px}
+  .cc-week div{border-radius:10px;padding:6px 0 5px;text-align:center;background:rgba(127,127,127,.09);font-size:10px;line-height:1.25;opacity:.6}
+  .cc-week div b{display:block;font-size:13px}
+  .cc-week div.ok{opacity:.85;background:rgba(76,208,125,.16);color:#2ea865}
+  .cc-week div.now{opacity:1;background:linear-gradient(135deg,#ffe8a3,#f5b942);color:#3b2600;box-shadow:0 3px 10px rgba(245,185,66,.45)}
+  .cc-week div.d7 b{font-size:14px}
   .cc-coin{width:1.15em;height:1.15em;vertical-align:-.2em;object-fit:contain}
   .cc-card .cc-coin{width:42px;height:42px;vertical-align:middle;margin-right:8px}
   .cc-card b{display:inline!important;vertical-align:middle}
@@ -173,10 +179,19 @@
     });
   }
 
+  const BONUS_DEF = [10, 20, 30, 40, 50, 60, 100];
+  function bonusWeek() {
+    const tb = W.bonusTable || BONUS_DEF, day = W.bonusDay || 1;
+    return `<div class="cc-week">${tb.map((v, i) => {
+      const n = i + 1, ok = n < day || (W.bonusClaimed && n === day), now = !W.bonusClaimed && n === day;
+      return `<div class="${ok ? "ok" : now ? "now" : ""}${n === 7 ? " d7" : ""}">${n === 7 ? "🎁 " : ""}Day ${n}<b>${ok ? "✓" : v}</b>${ok ? v : ""}</div>`;
+    }).join("")}</div>`;
+  }
   function openMissions() {
     const adDone = W.ads >= W.adsMax;
     const b = sheet(`<div class="cc-head"><button class="cc-bk">‹</button><h3>Missions</h3><button class="cc-x">✕</button></div>
-      <div class="cc-row cc-btn ${W.bonusClaimed ? "cc-off" : ""}" id="cc-bo"><div class="cc-ic">🎁</div><div class="cc-t"><b>Daily Bonus · Day ${W.bonusDay || 1}</b><small>${W.bonusClaimed ? "Claimed today · come back tomorrow" : `Claim +${W.bonusAmount || 100} ${C} free`} every day</small></div><div class="cc-r">${W.bonusClaimed ? "✓" : "Claim ›"}</div></div>
+      <div class="cc-row cc-btn ${W.bonusClaimed ? "cc-off" : ""}" id="cc-bo"><div class="cc-ic">🎁</div><div class="cc-t"><b>Daily Bonus · Day ${W.bonusDay || 1}</b><small>${W.bonusClaimed ? "Claimed today · come back tomorrow" : `Claim +${W.bonusAmount || 10} ${C} free`} · 7-day streak</small></div><div class="cc-r">${W.bonusClaimed ? "✓" : "Claim ›"}</div></div>
+      ${bonusWeek()}
       <div class="cc-row cc-btn ${adDone ? "cc-off" : ""}" id="cc-ad"><div class="cc-ic">📺</div><div class="cc-t"><b>Watch ads</b><small>+${W.adReward} ${C} for each ad · ${W.adsMax} ads a day</small></div><div class="cc-r">${W.ads} / ${W.adsMax} ›</div></div>
       <div class="cc-row cc-btn ${W.spinsLeft ? "" : "cc-off"}" id="cc-sp"><div class="cc-ic">🎡</div><div class="cc-t"><b>Lucky Spin</b><small>Free spin daily · win up to 10 ${C}</small></div><div class="cc-r">${W.spinsLeft} spins ›</div></div>
       <p class="cc-note">Limits reset every day at 00:00 (Myanmar time).</p>`);
