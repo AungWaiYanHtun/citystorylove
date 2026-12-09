@@ -7,5 +7,10 @@ window.VIDEOSPACE_CONFIG = {
   GAME_API_URL: "https://ccitystorylove-game.aungwaiyanhtun786.workers.dev",
   // AdsGram Reward block (Watch ads mission)
   ADSGRAM_BLOCK_ID: "58330",
+  // Visual Novel ads. Reward ads (unlock scenes, petal hint) use VN_REWARD_BLOCK_ID, or ADSGRAM_BLOCK_ID if empty.
+  VN_REWARD_BLOCK_ID: "",
+  // Optional AdsGram *Interstitial* block shown between scenes (leave "" to turn off)
+  VN_INTERSTITIAL_BLOCK_ID: "",
+  VN_INTERSTITIAL_EVERY: 2,
   TELEGRAM_BOT_USERNAME: "Fetish_OnlyFan_bot"
 };
