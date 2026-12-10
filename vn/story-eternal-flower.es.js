@@ -1128,6 +1128,35 @@
     },
     {
      "n": "Sus manos se unieron con ternura."
+    },
+    {
+     "ifEver": "gift_lotus",
+     "lines": [
+      {
+       "n": "Perth recordó el loto que Santa le había regalado. Aún florecía en un cuenco de su estudio."
+      }
+     ]
+    },
+    {
+     "ifEver": "gift_sword",
+     "lines": [
+      {
+       "n": "Perth pensó en la espada de plata que Santa le había regalado. «Para protegerlo junto a ti»."
+      }
+     ]
+    },
+    {
+     "ifEver": "true_heart",
+     "lines": [
+      {
+       "c": "santa",
+       "t": "Como aquella noche... todavía recuerdo tu mano."
+      },
+      {
+       "c": "perth",
+       "t": "Yo también..."
+      }
+     ]
     }
    ]
   },
@@ -1344,6 +1373,14 @@
      "n": "Perth desenvainó su espada."
     },
     {
+     "ifEver": "gift_sword",
+     "lines": [
+      {
+       "n": "Era la espada de plata de Oudompoch, el regalo de Santa, y brillaba como una promesa."
+      }
+     ]
+    },
+    {
      "c": "perth",
      "t": "¡Al frente! ¡A la carga!"
     },
@@ -1538,6 +1575,15 @@
       {
        "n": "Durante un latido, la mano enguantada de Santa rozó la de Perth: la promesa del balcón, sin palabras.",
        "sfx": "sfx/sparkle.mp3"
+      }
+     ]
+    },
+    {
+     "ifEver": "true_heart",
+     "lines": [
+      {
+       "c": "santa",
+       "t": "No he olvidado nuestra promesa, Perth."
       }
      ]
     },

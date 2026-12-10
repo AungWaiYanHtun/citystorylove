@@ -2,6 +2,7 @@
    Story text lives in story-eternal-flower(.ru/.es/.my).js. */
 window.VN_I18N = {
   en: {
+    share: "Share", share_text: "I just played {n} — a BL royal romance on Telegram. Come play with me!", ost: "Music (OST)", letter_title: "Today's love letter", letter_ok: "♥ Thank you",
     a_ep2: "Episode 2 Complete", a_ep2_d: "Read Episode 2 to the end", ep2_done: "Episode 2 Complete", next_ep: "Play {n}", need_prev_ep: "Finish {n} first",
     details: "Details", det_tags: "💕 BL|Romance|Royal|Visual Novel|Choices matter",
     det_hook: "Two young kings. Two kingdoms. One flower that never fades.",
@@ -35,6 +36,7 @@ window.VN_I18N = {
     a_gallery: "Full Gallery", a_gallery_d: "Unlock every picture",
   },
   ru: {
+    share: "Поделиться", share_text: "Я играю в {n} — королевскую BL-историю любви в Telegram. Сыграй со мной!", ost: "Музыка (OST)", letter_title: "Письмо дня", letter_ok: "♥ Спасибо",
     a_ep2: "Эпизод 2 пройден", a_ep2_d: "Дочитайте эпизод 2 до конца", ep2_done: "Эпизод 2 пройден", next_ep: "Играть: {n}", need_prev_ep: "Сначала пройдите: {n}",
     details: "Подробнее", det_tags: "💕 BL|Романтика|Королевская|Визуальная новелла|Выбор важен",
     det_hook: "Два юных короля. Два королевства. Один цветок, который никогда не увядает.",
@@ -68,6 +70,7 @@ window.VN_I18N = {
     a_gallery: "Полная галерея", a_gallery_d: "Откройте все изображения",
   },
   es: {
+    share: "Compartir", share_text: "Estoy jugando {n}, un romance BL real en Telegram. ¡Ven a jugar conmigo!", ost: "Música (OST)", letter_title: "Carta de amor de hoy", letter_ok: "♥ Gracias",
     a_ep2: "Episodio 2 completado", a_ep2_d: "Lee el episodio 2 hasta el final", ep2_done: "Episodio 2 completado", next_ep: "Jugar {n}", need_prev_ep: "Termina primero {n}",
     details: "Detalles", det_tags: "💕 BL|Romance|Realeza|Novela visual|Tus decisiones cuentan",
     det_hook: "Dos jóvenes reyes. Dos reinos. Una flor que nunca se marchita.",
@@ -101,6 +104,7 @@ window.VN_I18N = {
     a_gallery: "Galería completa", a_gallery_d: "Desbloquea todas las imágenes",
   },
   my: {
+    share: "မျှဝေမယ်", share_text: "{n} ကစားနေတယ် — Telegram ပေါ်က BL ဘုရင့်အချစ်ဇာတ်လမ်း။ လာကစားကြရအောင်!", ost: "သီချင်းများ (OST)", letter_title: "ဒီနေ့ရဲ့ ချစ်စာ", letter_ok: "♥ ကျေးဇူးပါ",
     a_ep2: "အပိုင်း ၂ ပြီးဆုံး", a_ep2_d: "အပိုင်း ၂ ကို အဆုံးထိ ဖတ်ပါ", ep2_done: "အပိုင်း ၂ ပြီးဆုံး", next_ep: "{n} ကစားမယ်", need_prev_ep: "{n} ကို အရင်ပြီးအောင်ဖတ်ပါ",
     details: "အသေးစိတ်", det_tags: "💕 BL|အချစ်|ဘုရင်|Visual Novel|ရွေးချယ်မှုက အရေးကြီး",
     det_hook: "ဘုရင်ငယ်နှစ်ပါး။ နိုင်ငံနှစ်ခု။ ဘယ်တော့မှ မညှိုးနွမ်းမယ့် ပန်းတစ်ပွင့်။",

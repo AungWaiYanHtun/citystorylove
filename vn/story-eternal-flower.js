@@ -371,6 +371,16 @@
           L("santa", "Promise..."),
           N("Perth took his hand.", { cg: "cg_promise", sfx: "sfx/sparkle.mp3" }),
           N("Their hands joined softly together."),
+          { ifEver: "gift_lotus", lines: [
+            N("Perth remembered the lotus Santa had given him. It still bloomed in a bowl in his study."),
+          ] },
+          { ifEver: "gift_sword", lines: [
+            N("Perth thought of the silver sword Santa had given him. \"To protect it together with you.\""),
+          ] },
+          { ifEver: "true_heart", lines: [
+            L("santa", "Just like that night... I still remember your hand."),
+            L("perth", "So do I..."),
+          ] },
         ],
       },
 
@@ -438,6 +448,9 @@
           N("The war bell roared out.", { sfx: "sfx/thunder.mp3" }),
           N("BOOOOOM!"),
           N("Perth drew his sword."),
+          { ifEver: "gift_sword", lines: [
+            N("It was the silver sword of Oudompoch — Santa's gift — and it shone like a promise."),
+          ] },
           L("perth", "Straight ahead! Charge!"),
           N("At Perth's command, the soldiers roared and rushed forward."),
           N("Hoofbeats, clashing swords, men shouting... the great plain plunged into battle.", { bg: "war" }),
@@ -498,6 +511,9 @@
           L("santa", "As long as we're together..."),
           { ifLove: 5, flagOn: "ep2_heart", lines: [
             N("For a single heartbeat, Santa's gloved hand brushed Perth's — the promise from the balcony, unspoken.", { sfx: "sfx/sparkle.mp3" }),
+          ] },
+          { ifEver: "true_heart", lines: [
+            L("santa", "I haven't forgotten our promise, Perth."),
           ] },
           N("Perth raised his sword once more."),
           L("perth", "Begin!"),

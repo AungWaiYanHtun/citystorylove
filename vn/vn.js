@@ -240,7 +240,7 @@
   .ef-end p{line-height:1.9;opacity:.9;white-space:pre-wrap}
   .ef-dlg{position:absolute;inset:0;z-index:45;display:grid;place-items:center;background:rgba(0,0,0,.6);animation:vnF .2s}
   .ef-dlg>div{width:min(86%,340px);padding:20px;border-radius:20px;background:linear-gradient(160deg,#2a1c3a,#140e20);border:1px solid rgba(240,211,155,.4);text-align:center}
-  .ef-dlg h4{margin:0 0 6px;color:#f0d39b;font-size:17px}.ef-dlg p{margin:0 0 8px;font-size:13px;opacity:.8;line-height:1.7}
+  .ef-dlg h4{margin:0 0 6px;color:#f0d39b;font-size:17px}.ef-letter img{width:112px;height:112px;object-fit:cover;object-position:50% 2%;border-radius:50%;border:2px solid #f0d39b;background:radial-gradient(circle,#3a2850,#120c1c);display:block;margin:0 auto 8px}.ef-letter small{display:block;color:#ff9cc6;font-weight:800;margin-bottom:4px}.ef-dlg .ef-letter p{font-size:14px;opacity:.95;white-space:pre-line}.ef-dlg p{margin:0 0 8px;font-size:13px;opacity:.8;line-height:1.7}
   /* launcher card in #game-root */
   .ef-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px;margin:18px auto;padding:0 2px}
   .ef-tile{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#1a0f22 center/cover;box-shadow:0 12px 30px rgba(60,20,50,.35);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -339,6 +339,24 @@
     else { el.classList.add("on"); el.style.left = (POS[pos] ?? 50) + "%"; }
     el.dataset.pos = pos;
   }
+  /* ---- expressions: VN_FACES (story-faces.js) or a line's face/faces; reverts to normal after FACE_TTL lines ---- */
+  const FACES = window.VN_FACES || {}, FACE_SET = ["happy", "sad", "blush", "angry", "surprised"], FACE_TTL = 4;
+  const faceList = (id) => S.chars[id]?.faces || ({ perth: FACE_SET, santa: FACE_SET })[id] || [];
+  function setFace(id, f) {
+    const el = chars[id], c = S.chars[id]; if (!el || !c) return;
+    const ok = f && faceList(id).includes(f), src = A + (ok ? c.img.replace(/\.webp$/, "_" + f + ".webp") : c.img);
+    const img = el.querySelector("img"); if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+    el.dataset.face = ok ? f : ""; el.dataset.ttl = FACE_TTL;
+  }
+  function applyFaces(l, at) {
+    const key = run.scene + ":" + run.frames.slice(1).map((f) => "/" + f.at + "." + f.opt).join("") + "|" + at;
+    const set = { ...(FACES[key] || {}), ...(l.faces || {}) }; if (l.face && l.c) set[l.c] = l.face;
+    Object.entries(chars).forEach(([id, el]) => {
+      if (set[id] !== undefined) return setFace(id, set[id]);
+      if (el.dataset.face && --el.dataset.ttl <= 0) setFace(id, "");
+    });
+  }
+  function preloadFaces() { ["perth", "santa"].forEach((id) => S.chars[id] && faceList(id).forEach((f) => { const i = new Image(); i.src = A + S.chars[id].img.replace(/\.webp$/, "_" + f + ".webp"); })); }
   function hideChar(id) {
     if (id === "all") return Object.keys(chars).forEach(hideChar);
     const el = chars[id]; if (!el) return; el.classList.remove("on"); delete chars[id]; setTimeout(() => el.remove(), 500);
@@ -367,7 +385,7 @@
     run = { scene: sceneId, love: snap.love, flags: { ...snap.flags }, frames: resolveFrames(sceneId, opts.resume?.frames), log: [], auto: false, skip: false, ready: false, hint: false, busy: false };
     if (opts.resume) { run.love = opts.resume.love; run.flags = { ...opts.resume.flags }; }
     run.tap = tap; run.kickAuto = kickAuto;
-    setBg(sc.bg, true); media.setBgm(sc.bgm);
+    setBg(sc.bg, true); media.setBgm(sc.bgm); preloadFaces();
     if (opts.resume?.show) Object.entries(opts.resume.show).forEach(([k, v]) => showChar(k, v));
     if (opts.resume?.bg) setBg(opts.resume.bg, true);
     topBar(true); ui.box.hidden = true; toolsPaint();
@@ -396,8 +414,8 @@
         if (f.i >= f.lines.length) { run.frames.pop(); continue; }
         const at = f.i, l = f.lines[f.i++];
         if (l.end) return endScreen(l.end);
-        if (l.if !== undefined || l.ifLove !== undefined) {
-          const ok = l.if !== undefined ? !!run.flags[l.if] : run.love >= l.ifLove;
+        if (l.if !== undefined || l.ifLove !== undefined || l.ifEver !== undefined) {
+          const ok = l.if !== undefined ? !!run.flags[l.if] : l.ifEver !== undefined ? P.flagsEver.includes(l.ifEver) : run.love >= l.ifLove;
           if (ok && l.flagOn) setFlag(l.flagOn);
           if (ok) run.frames.push({ lines: l.lines, i: 0, at, opt: -1 });
           else if (l.else) run.frames.push({ lines: l.else, i: 0, at, opt: -2 });
@@ -414,6 +432,7 @@
         if (l.choice) { snapshotResume(); run.skip = false; toolsPaint(); return choice(l, at); }
         if (l.n === undefined && l.t === undefined) continue;
         // text line
+        applyFaces(l, at);
         const key = lineKey();
         const wasRead = P.read.includes(key);
         if (!wasRead) { P.read.push(key); if (P.read.length > 3000) P.read.splice(0, 500); }
@@ -539,10 +558,34 @@
       ${kind === "ep1" && !bonusOpen() ? `<p style="font-size:13px;opacity:.75">${t("tip_petals", { n: P.petals.length, m: PETALS })}</p>` : ""}
       ${next ? `<p style="font-size:13px;color:#f0d39b">${esc(next.title)} · ${esc(next.name)} — ${t("soon_l")}</p>` : ""}
       ${play ? `<button class="ef-btn gold" id="ef-e-next">▶ ${esc(t("next_ep", { n: play.title }))}</button>` : ""}
+      <button class="ef-btn" id="ef-e-share">📤 ${t("share")}</button>
       <button class="ef-btn ${play ? "" : "gold"}" id="ef-e-home">${t("main_menu")}</button>`, "ef-end");
     $("#ef-e-home", ui.layer).onclick = () => { haptic(); home(); };
+    $("#ef-e-share", ui.layer).onclick = () => { haptic(); share(kind === "ep1" ? (tH ? "true" : "normal") : kind); };
     if (play) $("#ef-e-next", ui.layer).onclick = () => { haptic(); clearLayer(); startScene(play.scenes[0]); };
     run = null;
+  }
+
+  /* ---------------- share card ---------------- */
+  function share(kind) {
+    const bot = CFG.TELEGRAM_BOT_USERNAME || "", link = bot ? `https://t.me/${bot}?start=ef` : location.origin;
+    const card = { true: "share_true", normal: "share_normal", ep2: "share_ep2", bonus1: "share_true" }[kind] || "share_normal";
+    const txt = t("share_text", { n: S.title }) + " ❀";
+    try {
+      if (tg?.shareToStory && tg.isVersionAtLeast?.("7.8")) return tg.shareToStory(`${location.origin}/${A}share/${card}.jpg`, { text: txt, widget_link: { url: link, name: S.title } });
+    } catch {}
+    const u = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(txt)}`;
+    tg?.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, "_blank");
+  }
+  /* ---------------- daily love letter (once per Myanmar day) ---------------- */
+  const mmDayStr = () => new Date(Date.now() + 6.5 * 3600e3).toISOString().slice(0, 10);
+  function dailyLetter() {
+    const L = (window.VN_LETTERS || {})[LANG] || (window.VN_LETTERS || {}).en; if (!L || !L.length) return;
+    const day = mmDayStr(); if (P.letterDay === day) return;
+    P.letterDay = day; P.letters = (P.letters || 0) + 1; save();
+    const n = Math.floor(Date.now() / 864e5), m = L[n % L.length], c = S.chars[m.from];
+    const d = layer(`<div class="ef-letter"><img src="${A}${c.img.replace(/\.webp$/, "_happy.webp")}" alt=""><small>💌 ${t("letter_title")}</small><h4>${esc(c.name)}</h4><p>${esc(m.text)}</p><button class="ef-btn gold">${t("letter_ok")}</button></div>`, "ef-dlg");
+    $("button", d).onclick = () => { haptic(); d.remove(); };
   }
 
   /* ---------------- ads ---------------- */
@@ -623,6 +666,7 @@
     $("#ef-h-next", d) && ($("#ef-h-next", d).onclick = () => { haptic(); startScene(nextId); });
     $("#ef-h-new", d).onclick = () => { haptic(); P.snap.s1 = { love: 0, flags: {} }; startScene("s1", { snap: { love: 0, flags: {} } }); };
     d.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { haptic(); ({ ch: chapters, gal: gallery, ach: achievements, set: settings })[b.dataset.p](); }));
+    setTimeout(dailyLetter, 700);
   }
   function page(title, sub, body) {
     const d = layer(`<button class="ef-ib ef-x">✕</button><h3>${esc(title)}</h3><div class="sub">${esc(sub)}</div>${body}`);
@@ -650,7 +694,10 @@
   function gallery() {
     const html = `<div class="ef-grid">${S.cgs.map((c) => P.cgs.includes(c.id) ? `<div data-g="${c.id}"><img src="${A}bg/${c.id}.webp" alt=""><small>${esc(c.name)}</small></div>` : `<div>🔒<small>???</small></div>`).join("")}</div>
       <div class="ef-ch-h">${t("characters")}</div><div class="ef-grid">${Object.values(S.chars).map((c) => `<div style="background:radial-gradient(circle at 50% 30%,#3a2850,#120c1c)"><img src="${A}${c.img}" style="object-fit:contain" alt=""><small>${esc(c.name)}</small></div>`).join("")}</div>`;
-    const d = page(t("gallery"), t("pics", { n: P.cgs.length, m: S.cgs.length }), html);
+    const OST = [["title", "Eternal Flower"], ["palace_morning", "Palace Morning"], ["garden_day", "Lotus Garden"], ["banquet", "Royal Banquet"], ["sunset_love", "Sunset Love"], ["tension", "War of Darkenval"], ["kiss", "Our First Kiss"]];
+    const ost = `<div class="ef-ch-h">🎵 ${t("ost")}</div>` + OST.map(([f, n], k) => `<div class="ef-card ef-ost" data-m="music/${f}.mp3"><div style="font-size:24px;width:40px;text-align:center">${media.bgmSrc === "music/" + f + ".mp3" ? "🔊" : "▶"}</div><div class="t"><b>${k + 1}. ${n}</b></div></div>`).join("");
+    const d = page(t("gallery"), t("pics", { n: P.cgs.length, m: S.cgs.length }), html + ost);
+    d.querySelectorAll("[data-m]").forEach((r) => (r.onclick = () => { haptic(); media.setBgm(r.dataset.m); d.querySelectorAll("[data-m] div:first-child").forEach((x) => (x.textContent = "▶")); r.firstElementChild.textContent = "🔊"; }));
     d.querySelectorAll("[data-g]").forEach((g) => (g.onclick = () => { const v = layer(`<img src="${A}bg/${g.dataset.g}.webp" style="width:100%;height:100%;object-fit:contain">`, "ef-dlg"); v.onclick = () => v.remove(); }));
   }
   function achievements() {
