@@ -2,6 +2,7 @@
    Story text lives in story-eternal-flower(.ru/.es/.my).js. */
 window.VN_I18N = {
   en: {
+    a_ep2: "Episode 2 Complete", a_ep2_d: "Read Episode 2 to the end", ep2_done: "Episode 2 Complete", next_ep: "Play {n}", need_prev_ep: "Finish {n} first",
     details: "Details", det_tags: "💕 BL|Romance|Royal|Visual Novel|Choices matter",
     det_hook: "Two young kings. Two kingdoms. One flower that never fades.",
     det_syn: "Perth, the newly crowned king of Sukumpantanasam, writes one invitation by his own hand — to Santa, the brilliant warrior-king of Oudompoch.\nThe moment their eyes meet across the banquet hall, both hearts whisper the same thing: “I've met him before…”\nBeneath the Eternal Flower, a love that never ends begins to bloom. But an army is gathering in the north, and this war will change their lives forever.",
@@ -34,6 +35,7 @@ window.VN_I18N = {
     a_gallery: "Full Gallery", a_gallery_d: "Unlock every picture",
   },
   ru: {
+    a_ep2: "Эпизод 2 пройден", a_ep2_d: "Дочитайте эпизод 2 до конца", ep2_done: "Эпизод 2 пройден", next_ep: "Играть: {n}", need_prev_ep: "Сначала пройдите: {n}",
     details: "Подробнее", det_tags: "💕 BL|Романтика|Королевская|Визуальная новелла|Выбор важен",
     det_hook: "Два юных короля. Два королевства. Один цветок, который никогда не увядает.",
     det_syn: "Перт, только что коронованный король Сукумпантанасама, своей рукой пишет одно-единственное приглашение — Санте, блистательному королю-воину Удомпхоча.\nВ тот миг, когда их взгляды встречаются в пиршественном зале, оба сердца шепчут одно и то же: «Я уже встречал его…»\nПод Вечным цветком расцветает любовь, у которой нет конца. Но на севере собирается армия, и эта война навсегда изменит их жизни.",
@@ -66,6 +68,7 @@ window.VN_I18N = {
     a_gallery: "Полная галерея", a_gallery_d: "Откройте все изображения",
   },
   es: {
+    a_ep2: "Episodio 2 completado", a_ep2_d: "Lee el episodio 2 hasta el final", ep2_done: "Episodio 2 completado", next_ep: "Jugar {n}", need_prev_ep: "Termina primero {n}",
     details: "Detalles", det_tags: "💕 BL|Romance|Realeza|Novela visual|Tus decisiones cuentan",
     det_hook: "Dos jóvenes reyes. Dos reinos. Una flor que nunca se marchita.",
     det_syn: "Perth, el recién coronado rey de Sukumpantanasam, escribe de su puño y letra una sola invitación: para Santa, el brillante rey guerrero de Oudompoch.\nEn el instante en que sus miradas se cruzan en el salón del banquete, ambos corazones susurran lo mismo: «Ya lo conocía…»\nBajo la Flor Eterna empieza a florecer un amor que nunca termina. Pero un ejército se reúne en el norte, y esta guerra cambiará sus vidas para siempre.",
@@ -98,6 +101,7 @@ window.VN_I18N = {
     a_gallery: "Galería completa", a_gallery_d: "Desbloquea todas las imágenes",
   },
   my: {
+    a_ep2: "အပိုင်း ၂ ပြီးဆုံး", a_ep2_d: "အပိုင်း ၂ ကို အဆုံးထိ ဖတ်ပါ", ep2_done: "အပိုင်း ၂ ပြီးဆုံး", next_ep: "{n} ကစားမယ်", need_prev_ep: "{n} ကို အရင်ပြီးအောင်ဖတ်ပါ",
     details: "အသေးစိတ်", det_tags: "💕 BL|အချစ်|ဘုရင်|Visual Novel|ရွေးချယ်မှုက အရေးကြီး",
     det_hook: "ဘုရင်ငယ်နှစ်ပါး။ နိုင်ငံနှစ်ခု။ ဘယ်တော့မှ မညှိုးနွမ်းမယ့် ပန်းတစ်ပွင့်။",
     det_syn: "Sukumpantanasam ရဲ့ ဘုရင်သစ် Perth ဟာ ဖိတ်စာတစ်စောင်ကို ကိုယ်တိုင် လက်ရေးနဲ့ ရေးလိုက်တယ် — Oudompoch ရဲ့ စစ်ရေးထူးချွန်တဲ့ ဘုရင်ငယ် Santa ဆီကို။\nဧည့်ခံပွဲခန်းမထဲ မျက်လုံးချင်း ဆုံမိတဲ့ အခိုက်မှာ နှလုံးသားနှစ်ခုလုံးက တစ်ခုတည်းကို တိုးတိုးလေး ပြောနေကြတယ် — “ဒီလူကို အရင်က တွေ့ဖူးသလိုပဲ…”\nEternal Flower အောက်မှာ ဘယ်တော့မှ မဆုံးနိုင်တဲ့ အချစ်တစ်ခု စတင် ပွင့်လန်းလာပေမယ့်… မြောက်ဘက်မှာ စစ်တပ်တွေ စုရုံးနေပြီ။ ဒီစစ်ပွဲက သူတို့ဘဝကို ထာဝရ ပြောင်းလဲသွားစေမယ်။",

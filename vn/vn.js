@@ -37,6 +37,7 @@
   const ACH = [
     { id: "first_meet", icon: "👑", name: "a_first_meet", desc: "a_first_meet_d", coins: 10 },
     { id: "ep1_clear", icon: "📖", name: "a_ep1", desc: "a_ep1_d", coins: 30 },
+    { id: "ep2_clear", icon: "⚔️", name: "a_ep2", desc: "a_ep2_d", coins: 30 },
     { id: "true_heart", icon: "💞", name: "a_true", desc: "a_true_d", coins: 50 },
     { id: "all_petals", icon: "🌸", name: "a_petals", desc: "a_petals_d", coins: 50 },
     { id: "both_gifts", icon: "🎁", name: "a_gifts", desc: "a_gifts_d", coins: 20 },
@@ -528,16 +529,19 @@
     if (kind === "ep1") P.best = Math.max(P.best || 0, love);
     const tH = kind === "ep1" && love >= S.trueLove;
     P.resume = null; save(true); checkAch();
-    const next = S.chapters.find((c) => c.soon);
+    const ci = S.chapters.findIndex((c) => c.id === kind), nx = ci >= 0 ? S.chapters[ci + 1] : null;
+    const next = nx && nx.soon ? nx : (ci < 0 ? S.chapters.find((c) => c.soon) : null), play = nx && !nx.soon ? nx : null;
     layer(`<div style="font-size:44px">${tH ? "💞" : "❀"}</div>
-      <h2>${kind === "bonus1" ? t("bonus_done") : t("ep1_done")}</h2>
+      <h2>${kind === "bonus1" ? t("bonus_done") : kind === "ep2" ? t("ep2_done") : t("ep1_done")}</h2>
       ${kind === "ep1" ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">♥ ${love}/${S.loveMax} · ${tH ? t("end_true") : t("end_normal")}</p>` : ""}
       <p>${esc(S.author_note)}</p>
       ${kind === "ep1" && !tH ? `<p style="font-size:13px;opacity:.75">${t("tip_true", { n: S.trueLove })}</p>` : ""}
       ${kind === "ep1" && !bonusOpen() ? `<p style="font-size:13px;opacity:.75">${t("tip_petals", { n: P.petals.length, m: PETALS })}</p>` : ""}
       ${next ? `<p style="font-size:13px;color:#f0d39b">${esc(next.title)} · ${esc(next.name)} — ${t("soon_l")}</p>` : ""}
-      <button class="ef-btn gold" id="ef-e-home">${t("main_menu")}</button>`, "ef-end");
+      ${play ? `<button class="ef-btn gold" id="ef-e-next">▶ ${esc(t("next_ep", { n: play.title }))}</button>` : ""}
+      <button class="ef-btn ${play ? "" : "gold"}" id="ef-e-home">${t("main_menu")}</button>`, "ef-end");
     $("#ef-e-home", ui.layer).onclick = () => { haptic(); home(); };
+    if (play) $("#ef-e-next", ui.layer).onclick = () => { haptic(); clearLayer(); startScene(play.scenes[0]); };
     run = null;
   }
 
@@ -588,6 +592,7 @@
     const give = (id) => { if (!has(id)) { P.ach.push(id); got.push(id); } };
     if (P.done.includes("s3")) give("first_meet");
     if (P.done.includes("s6")) give("ep1_clear");
+    if (P.done.includes("e2s4")) give("ep2_clear");
     if (P.flagsEver.includes("true_heart")) give("true_heart");
     if (P.petals.length >= PETALS) give("all_petals");
     if (P.flagsEver.includes("gift_lotus") && P.flagsEver.includes("gift_sword")) give("both_gifts");
@@ -626,14 +631,15 @@
   }
   function chapters() {
     let html = "";
-    S.chapters.forEach((c) => {
+    S.chapters.forEach((c, ci) => {
       html += `<div class="ef-ch-h">${esc(c.title)} · ${esc(c.name)}</div>`;
+      const pc = ci > 0 ? S.chapters[ci - 1] : null, prevOk = !pc || !pc.scenes || P.done.includes(pc.scenes[pc.scenes.length - 1]);
       if (c.soon) { html += `<div class="ef-card lock"><img src="${A}bg/war.webp" alt=""><div class="t"><b>⏳ ${t("soon")}</b><small>${t("tbc")}</small></div></div>`; return; }
       c.scenes.forEach((id, k) => {
         const sc = S.scenes[id], lock = isLocked(id), done = P.done.includes(id);
-        const reach = k === 0 || P.done.includes(c.scenes[k - 1]);
+        const reach = k === 0 ? prevOk : P.done.includes(c.scenes[k - 1]);
         html += `<div class="ef-card ${lock ? "lock" : ""}"><img src="${A}bg/${sc.bg}.webp" alt=""><div class="t"><b>${k + 1}. ${esc(sc.title)}</b><small>${done ? "✓ " + t("read") : lock ? "🔒 " + t("one_ad") + " / " + S.unlockCoins + " 🪙" : t("new")} · 🌸 ${countScenePetals(id)} ${t("left")}</small></div>
-          <div class="acts">${reach ? `<button data-s="${id}">${lock ? "🔓 " + t("unlock") : done ? t("replay") : t("play")}</button>` : `<button class="alt" disabled>${t("prev_first")}</button>`}</div></div>`;
+          <div class="acts">${reach ? `<button data-s="${id}">${lock ? "🔓 " + t("unlock") : done ? t("replay") : t("play")}</button>` : `<button class="alt" disabled>${k === 0 ? esc(t("need_prev_ep", { n: pc.title })) : t("prev_first")}</button>`}</div></div>`;
       });
     });
     const bo = bonusOpen();
