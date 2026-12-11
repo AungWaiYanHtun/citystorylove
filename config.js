@@ -12,5 +12,8 @@ window.VIDEOSPACE_CONFIG = {
   // Optional AdsGram *Interstitial* block shown between scenes (leave "" to turn off)
   VN_INTERSTITIAL_BLOCK_ID: "",
   VN_INTERSTITIAL_EVERY: 2,
+  // Eternal Flower shop: outfit price (City Coins) and Special Scene Pass price (Telegram Stars). Keep VN_PASS_STARS equal to the backend.
+  VN_OUTFIT_COINS: 100,
+  VN_PASS_STARS: 50,
   TELEGRAM_BOT_USERNAME: "Fetish_OnlyFan_bot"
 };
