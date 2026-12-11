@@ -48,6 +48,8 @@
       secretary: { name: "Secretary",    img: "char/secretary.webp", color: "#b9c7d8" },
       soldier:   { name: "Soldier",      img: "char/soldier.webp",   color: "#ffb36b" },
       darkenval: { name: "King of Darkenval", img: "char/darkenval.webp", color: "#e0566b" },
+      general: { name: "General Kraisorn", img: "char/general.webp", color: "#e0a050" },
+      rayan: { name: "Prince Rayan", img: "char/rayan.webp", color: "#b49cff" },
     },
 
     cgs: [
@@ -61,6 +63,8 @@
       { id: "cg_promise", name: "Moonlight Promise" },
       { id: "balcony_night", name: "Palace Balcony at Night" },
       { id: "border_field", name: "The Border Plain" },
+      { id: "cg_flashback", name: "A Thousand Years Ago" },
+      { id: "santa_room", name: "Santa's Room" },
       { id: "cg_kiss", name: "First Kiss" },
     ],
 
@@ -451,6 +455,12 @@
           { ifEver: "gift_sword", lines: [
             N("It was the silver sword of Oudompoch — Santa's gift — and it shone like a promise."),
           ] },
+          { mini: "sword", lines: [
+            N("Perth's blade met every strike. The enemy soldiers fell back.", { love: 1, face: "angry" }),
+            L("santa", "Perth... you were amazing.", { face: "happy" }),
+          ], else: [
+            N("Perth was pushed back, but Santa's sword covered him just in time.", { face: "surprised" }),
+          ] },
           L("perth", "Straight ahead! Charge!"),
           N("At Perth's command, the soldiers roared and rushed forward."),
           N("Hoofbeats, clashing swords, men shouting... the great plain plunged into battle.", { bg: "war" }),
@@ -522,7 +532,110 @@
           N("Hidden in the eyes of the King of Darkenval was a danger."),
           N("His plan..."),
           N("was far bigger than a single war."),
+          { ifLove: 8, lines: [
+            { ending: "happy" },
+            N("Yet Perth and Santa stood side by side, unshaken. Whatever came, they would face it as one.", { show: {"perth": "left", "santa": "right"}, faces: {"perth": "happy", "santa": "happy"} }),
+          ], else: [
+            { ifLove: 7, lines: [
+              { ending: "bittersweet" },
+              N("That night, Perth looked toward Santa's tent. So close... yet the war stood between them.", { show: {"perth": "center"}, face: "sad" }),
+            ], else: [
+              { ending: "tragic" },
+              N("That night, Santa rode back to Oudompoch alone. Perth didn't stop him... and regretted it until dawn.", { show: {"perth": "center"}, face: "sad" }),
+            ] },
+          ] },
           { end: "ep2" },
+        ],
+      },
+
+      /* ---------------- Special Story · 1 ---------------- */
+      sp1: {
+        title: "Santa's Heart", extra: true, req: {"done": "s6"}, bg: "santa_room", bgm: "music/sunset_love.mp3",
+        lines: [
+          N("Oudompoch Palace. Night.", { hide: "all" }),
+          T("Since the day I met him... my heart hasn't been calm."),
+          N("Santa sat at his desk, a blank letter in front of him.", { show: {"santa": "center"} }),
+          T("A king should write about treaties and borders..."),
+          T("But all I want to write is his name."),
+          L("santa", "Perth Thanapon...", { face: "blush" }),
+          N("He dipped the brush in ink."),
+          { mini: "letter", lines: [
+            N("The words flowed like a quiet river. Santa read them again and smiled.", { face: "happy" }),
+            L("santa", "Will he laugh at me... or keep it close to his heart?", { face: "blush" }),
+          ], else: [
+            N("Santa crumpled the paper. The words were too stiff, too royal.", { face: "sad" }),
+            L("santa", "...Next time, I'll be braver."),
+          ] },
+          N("Outside the window, a lotus opened under the moon."),
+          T("Perth... if you knew how often I think of you..."),
+          T("would you still look at me the same way?"),
+          N("Santa placed the letter beside the lotus and blew out the candle."),
+          { end: "extra" },
+        ],
+      },
+
+      /* ---------------- Special Story · 2 ---------------- */
+      sp2: {
+        title: "Darkenval's Shadow", extra: true, req: {"done": "e2s4"}, bg: "hall", bgm: "music/tension.mp3",
+        lines: [
+          N("Sukumpantanasam Palace. The war council.", { hide: "all", show: {"perth": "left", "general": "right"} }),
+          L("general", "Your Majesty. I bring news of Darkenval."),
+          L("perth", "Speak, General Kraisorn."),
+          L("general", "Twenty years ago, King Darkenval lost his queen to a plague."),
+          L("general", "Since then, he believes only conquest can keep what he loves from dying."),
+          L("perth", "So he wants to own everything... so he can never lose anything again.", { face: "sad" }),
+          L("general", "And he is not alone. His son, Prince Rayan, rides with him."),
+          N("Far away, on a dark hill, a young man with silver hair watched the border.", { bg: "border_field", hide: "all", show: {"rayan": "center"} }),
+          L("rayan", "So that is Oudompoch's king... Santa."),
+          L("rayan", "Beautiful. Far too beautiful to stand beside Perth."),
+          N("Rayan smiled, and the smile was colder than the night wind."),
+          L("rayan", "When this war ends... Santa will be mine."),
+          N("Back in the palace, General Kraisorn knelt before Perth.", { bg: "hall", hide: "all", show: {"perth": "left", "general": "right"} }),
+          L("general", "Whatever happens, my sword is yours. And so is my life."),
+          L("perth", "Then protect Santa as you would protect me.", { face: "angry" }),
+          L("general", "...I understand, Your Majesty."),
+          { end: "extra" },
+        ],
+      },
+
+      /* ---------------- Special Story · 3 ---------------- */
+      sp3: {
+        title: "A Thousand Years Ago", extra: true, req: {"hearts": 12}, bg: "balcony_night", bgm: "music/garden_day.mp3",
+        lines: [
+          N("Sometimes, in dreams, Perth saw a river he had never visited.", { hide: "all" }),
+          N("And a face he had always known.", { cg: "cg_flashback" }),
+          N("A thousand years ago..."),
+          N("Two young men without crowns sat beneath a tree of glowing lotuses."),
+          L("santa", "Promise me... in every life, we'll find each other."),
+          L("perth", "Even if I forget my own name... I won't forget you."),
+          N("The lotus between their hands glowed brighter, as if it had heard them.", { sfx: "sfx/sparkle.mp3" }),
+          N("Perth woke with tears on his cheeks.", { cg: null, show: {"perth": "center"}, face: "sad" }),
+          L("perth", "I've seen you before... Santa. Long before this life.", { face: "happy" }),
+          N("At the same moment in Oudompoch, Santa woke too, hand on his chest, smiling without knowing why.", { bg: "santa_room", hide: "all" }),
+          { end: "extra" },
+        ],
+      },
+
+      /* ---------------- Special Story · 4 ---------------- */
+      sp4: {
+        title: "Lanterns on the Lake", extra: true, req: {"pass": true}, bg: "balcony_night", bgm: "music/sunset_love.mp3",
+        lines: [
+          N("The night before the army marched, Perth led Santa to a hidden lake.", { hide: "all", show: {"perth": "left", "santa": "right"} }),
+          L("santa", "Where are we going?", { face: "surprised" }),
+          L("perth", "Somewhere the war can't find us. Just for tonight.", { face: "happy" }),
+          N("A small boat waited by the shore. Perth wanted to fill it with flowers for Santa."),
+          { mini: "flower", lines: [
+            L("santa", "Lotus, jasmine and moonflower... you remembered everything I love.", { face: "blush" }),
+          ], else: [
+            L("santa", "You picked these yourself? Then they're perfect.", { face: "happy" }),
+          ] },
+          N("They pushed the boat onto the water.", { bgm: "" }),
+          N("Hundreds of lanterns rose and floated around them.", { video: "video/lanterns.mp4", cg: "cg_lanterns", bgm: "music/sunset_love.mp3" }),
+          L("santa", "Perth... can we stay like this a little longer?"),
+          L("perth", "As long as you want. Tonight, I'm not a king."),
+          L("perth", "I'm just the one who loves you.", { sfx: "sfx/sparkle.mp3" }),
+          N("Santa's head rested on Perth's shoulder. The lanterns drifted up toward the stars."),
+          { end: "extra" },
         ],
       },
 

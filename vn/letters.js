@@ -121,3 +121,359 @@ window.VN_LETTERS = {
   }
  ]
 };
+
+/* Mini-games text. letter: 3 rows, each option [text, score 0-2] (win = total 4+). flower: [emoji, name, 1 = Santa's favourite] (win = 2+ favourites). Keep the same order in every language. */
+window.VN_MINI = {
+ "en": {
+  "letter": [
+   {
+    "q": "How will Santa begin?",
+    "o": [
+     [
+      "My dearest Perth,",
+      2
+     ],
+     [
+      "To the King of Sukumpantanasam,",
+      0
+     ],
+     [
+      "Perth,",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "What will he write next?",
+    "o": [
+     [
+      "I see your face every time I close my eyes.",
+      2
+     ],
+     [
+      "I hope the border is quiet.",
+      0
+     ],
+     [
+      "I keep the lotus you liked near my window.",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "How will he end it?",
+    "o": [
+     [
+      "Come back to me safely.",
+      2
+     ],
+     [
+      "Respectfully, King Santa.",
+      0
+     ],
+     [
+      "Write back soon.",
+      1
+     ]
+    ]
+   }
+  ],
+  "flower_hint": "Santa loves flowers that bloom at night or by the water. Pick 3.",
+  "flower": [
+   [
+    "🪷",
+    "Lotus",
+    1
+   ],
+   [
+    "🌼",
+    "Jasmine",
+    1
+   ],
+   [
+    "🌙",
+    "Moonflower",
+    1
+   ],
+   [
+    "🌹",
+    "Rose",
+    0
+   ],
+   [
+    "🌻",
+    "Sunflower",
+    0
+   ],
+   [
+    "🏵️",
+    "Marigold",
+    0
+   ]
+  ]
+ },
+ "ru": {
+  "letter": [
+   {
+    "q": "Как Санта начнёт письмо?",
+    "o": [
+     [
+      "Мой дорогой Перт,",
+      2
+     ],
+     [
+      "Королю Сукумпантанасама,",
+      0
+     ],
+     [
+      "Перт,",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "Что он напишет дальше?",
+    "o": [
+     [
+      "Я вижу твоё лицо каждый раз, когда закрываю глаза.",
+      2
+     ],
+     [
+      "Надеюсь, на границе спокойно.",
+      0
+     ],
+     [
+      "Я держу у окна лотос, который тебе понравился.",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "Как он закончит?",
+    "o": [
+     [
+      "Вернись ко мне невредимым.",
+      2
+     ],
+     [
+      "С уважением, король Санта.",
+      0
+     ],
+     [
+      "Ответь поскорее.",
+      1
+     ]
+    ]
+   }
+  ],
+  "flower_hint": "Санта любит цветы, что цветут ночью или у воды. Выбери 3.",
+  "flower": [
+   [
+    "🪷",
+    "Лотос",
+    1
+   ],
+   [
+    "🌼",
+    "Жасмин",
+    1
+   ],
+   [
+    "🌙",
+    "Лунный цветок",
+    1
+   ],
+   [
+    "🌹",
+    "Роза",
+    0
+   ],
+   [
+    "🌻",
+    "Подсолнух",
+    0
+   ],
+   [
+    "🏵️",
+    "Бархатцы",
+    0
+   ]
+  ]
+ },
+ "es": {
+  "letter": [
+   {
+    "q": "¿Cómo empezará Santa?",
+    "o": [
+     [
+      "Mi querido Perth,",
+      2
+     ],
+     [
+      "Al rey de Sukumpantanasam,",
+      0
+     ],
+     [
+      "Perth,",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "¿Qué escribirá después?",
+    "o": [
+     [
+      "Veo tu rostro cada vez que cierro los ojos.",
+      2
+     ],
+     [
+      "Espero que la frontera esté tranquila.",
+      0
+     ],
+     [
+      "Guardo junto a mi ventana el loto que te gustó.",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "¿Cómo terminará?",
+    "o": [
+     [
+      "Vuelve a mí sano y salvo.",
+      2
+     ],
+     [
+      "Respetuosamente, el rey Santa.",
+      0
+     ],
+     [
+      "Escríbeme pronto.",
+      1
+     ]
+    ]
+   }
+  ],
+  "flower_hint": "A Santa le encantan las flores que se abren de noche o junto al agua. Elige 3.",
+  "flower": [
+   [
+    "🪷",
+    "Loto",
+    1
+   ],
+   [
+    "🌼",
+    "Jazmín",
+    1
+   ],
+   [
+    "🌙",
+    "Flor de luna",
+    1
+   ],
+   [
+    "🌹",
+    "Rosa",
+    0
+   ],
+   [
+    "🌻",
+    "Girasol",
+    0
+   ],
+   [
+    "🏵️",
+    "Caléndula",
+    0
+   ]
+  ]
+ },
+ "my": {
+  "letter": [
+   {
+    "q": "Santa ဘယ်လို စမလဲ?",
+    "o": [
+     [
+      "ငါ့ရဲ့ ချစ်လှစွာသော Perth...",
+      2
+     ],
+     [
+      "Sukumpantanasam ဘုရင်ထံသို့...",
+      0
+     ],
+     [
+      "Perth...",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "နောက်ထပ် ဘာရေးမလဲ?",
+    "o": [
+     [
+      "မျက်လုံးမှိတ်လိုက်တိုင်း မင်းမျက်နှာကို မြင်နေတယ်။",
+      2
+     ],
+     [
+      "နယ်စပ်မှာ အေးချမ်းပါစေ။",
+      0
+     ],
+     [
+      "မင်းကြိုက်တဲ့ ကြာပန်းလေးကို ပြတင်းပေါက်နားမှာ ထားထားတယ်။",
+      1
+     ]
+    ]
+   },
+   {
+    "q": "ဘယ်လို အဆုံးသတ်မလဲ?",
+    "o": [
+     [
+      "ငါ့ဆီ ဘေးကင်းကင်း ပြန်လာခဲ့နော်။",
+      2
+     ],
+     [
+      "လေးစားစွာဖြင့် ဘုရင် Santa။",
+      0
+     ],
+     [
+      "မြန်မြန် စာပြန်ပါ။",
+      1
+     ]
+    ]
+   }
+  ],
+  "flower_hint": "Santa က ညဘက်ပွင့်တဲ့ ပန်း ဒါမှမဟုတ် ရေနားက ပန်းတွေကို ကြိုက်တယ်။ ၃ မျိုး ရွေးပါ။",
+  "flower": [
+   [
+    "🪷",
+    "ကြာပန်း",
+    1
+   ],
+   [
+    "🌼",
+    "စံပယ်",
+    1
+   ],
+   [
+    "🌙",
+    "လပွင့်ပန်း",
+    1
+   ],
+   [
+    "🌹",
+    "နှင်းဆီ",
+    0
+   ],
+   [
+    "🌻",
+    "နေကြာ",
+    0
+   ],
+   [
+    "🏵️",
+    "ဇီဇဝါ",
+    0
+   ]
+  ]
+ }
+};

@@ -41,6 +41,16 @@
    "name": "Rey de Darkenval",
    "img": "char/darkenval.webp",
    "color": "#e0566b"
+  },
+  "general": {
+   "name": "General Kraisorn",
+   "img": "char/general.webp",
+   "color": "#e0a050"
+  },
+  "rayan": {
+   "name": "Príncipe Rayan",
+   "img": "char/rayan.webp",
+   "color": "#b49cff"
   }
  },
  "cgs": [
@@ -83,6 +93,14 @@
   {
    "id": "border_field",
    "name": "La llanura fronteriza"
+  },
+  {
+   "id": "cg_flashback",
+   "name": "Hace mil años"
+  },
+  {
+   "id": "santa_room",
+   "name": "La habitación de Santa"
   },
   {
    "id": "cg_kiss",
@@ -1381,6 +1399,27 @@
      ]
     },
     {
+     "mini": "sword",
+     "lines": [
+      {
+       "n": "La espada de Perth detuvo cada golpe. Los soldados enemigos retrocedieron.",
+       "love": 1,
+       "face": "angry"
+      },
+      {
+       "c": "santa",
+       "t": "Perth... estuviste increíble.",
+       "face": "happy"
+      }
+     ],
+     "else": [
+      {
+       "n": "Perth fue empujado hacia atrás, pero la espada de Santa lo cubrió justo a tiempo.",
+       "face": "surprised"
+      }
+     ]
+    },
+    {
      "c": "perth",
      "t": "¡Al frente! ¡A la carga!"
     },
@@ -1614,7 +1653,365 @@
      "n": "era mucho más grande que una sola guerra."
     },
     {
+     "ifLove": 8,
+     "lines": [
+      {
+       "ending": "happy"
+      },
+      {
+       "n": "Aun así, Perth y Santa permanecieron hombro con hombro, firmes. Pasara lo que pasara, lo enfrentarían juntos.",
+       "show": {
+        "perth": "left",
+        "santa": "right"
+       },
+       "faces": {
+        "perth": "happy",
+        "santa": "happy"
+       }
+      }
+     ],
+     "else": [
+      {
+       "ifLove": 7,
+       "lines": [
+        {
+         "ending": "bittersweet"
+        },
+        {
+         "n": "Esa noche, Perth miró hacia la tienda de Santa. Tan cerca... y aun así la guerra se interponía entre ellos.",
+         "show": {
+          "perth": "center"
+         },
+         "face": "sad"
+        }
+       ],
+       "else": [
+        {
+         "ending": "tragic"
+        },
+        {
+         "n": "Esa noche, Santa regresó solo a Oudompoch. Perth no lo detuvo... y se arrepintió hasta el amanecer.",
+         "show": {
+          "perth": "center"
+         },
+         "face": "sad"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "end": "ep2"
+    }
+   ]
+  },
+  "sp1": {
+   "title": "El corazón de Santa",
+   "bg": "santa_room",
+   "bgm": "music/sunset_love.mp3",
+   "extra": true,
+   "req": {
+    "done": "s6"
+   },
+   "lines": [
+    {
+     "n": "Palacio de Oudompoch. Noche.",
+     "hide": "all"
+    },
+    {
+     "n": "Desde el día en que lo conocí... mi corazón no ha estado en calma.",
+     "think": true
+    },
+    {
+     "n": "Santa estaba sentado en su escritorio, frente a una carta en blanco.",
+     "show": {
+      "santa": "center"
+     }
+    },
+    {
+     "n": "Un rey debería escribir sobre tratados y fronteras...",
+     "think": true
+    },
+    {
+     "n": "Pero lo único que quiero escribir es su nombre.",
+     "think": true
+    },
+    {
+     "c": "santa",
+     "t": "Perth Thanapon...",
+     "face": "blush"
+    },
+    {
+     "n": "Mojó el pincel en la tinta."
+    },
+    {
+     "mini": "letter",
+     "lines": [
+      {
+       "n": "Las palabras fluyeron como un río tranquilo. Santa las releyó y sonrió.",
+       "face": "happy"
+      },
+      {
+       "c": "santa",
+       "t": "¿Se reirá de mí... o la guardará cerca de su corazón?",
+       "face": "blush"
+      }
+     ],
+     "else": [
+      {
+       "n": "Santa arrugó el papel. Las palabras eran demasiado rígidas, demasiado reales.",
+       "face": "sad"
+      },
+      {
+       "c": "santa",
+       "t": "...La próxima vez seré más valiente."
+      }
+     ]
+    },
+    {
+     "n": "Al otro lado de la ventana, un loto se abrió bajo la luna."
+    },
+    {
+     "n": "Perth... si supieras cuántas veces pienso en ti...",
+     "think": true
+    },
+    {
+     "n": "¿me seguirías mirando de la misma manera?",
+     "think": true
+    },
+    {
+     "n": "Santa dejó la carta junto al loto y apagó la vela."
+    },
+    {
+     "end": "extra"
+    }
+   ]
+  },
+  "sp2": {
+   "title": "La sombra de Darkenval",
+   "bg": "hall",
+   "bgm": "music/tension.mp3",
+   "extra": true,
+   "req": {
+    "done": "e2s4"
+   },
+   "lines": [
+    {
+     "n": "Palacio de Sukumpantanasam. El consejo de guerra.",
+     "hide": "all",
+     "show": {
+      "perth": "left",
+      "general": "right"
+     }
+    },
+    {
+     "c": "general",
+     "t": "Majestad. Traigo noticias de Darkenval."
+    },
+    {
+     "c": "perth",
+     "t": "Habla, general Kraisorn."
+    },
+    {
+     "c": "general",
+     "t": "Hace veinte años, el rey de Darkenval perdió a su reina por una plaga."
+    },
+    {
+     "c": "general",
+     "t": "Desde entonces cree que solo la conquista puede impedir que muera lo que ama."
+    },
+    {
+     "c": "perth",
+     "t": "Así que quiere poseerlo todo... para no volver a perder nada.",
+     "face": "sad"
+    },
+    {
+     "c": "general",
+     "t": "Y no está solo. Su hijo, el príncipe Rayan, cabalga con él."
+    },
+    {
+     "n": "A lo lejos, en una colina oscura, un joven de cabello plateado observaba la frontera.",
+     "bg": "border_field",
+     "hide": "all",
+     "show": {
+      "rayan": "center"
+     }
+    },
+    {
+     "c": "rayan",
+     "t": "Así que ese es el rey de Oudompoch... Santa."
+    },
+    {
+     "c": "rayan",
+     "t": "Hermoso. Demasiado hermoso para estar al lado de Perth."
+    },
+    {
+     "n": "Rayan sonrió, y su sonrisa era más fría que el viento nocturno."
+    },
+    {
+     "c": "rayan",
+     "t": "Cuando termine esta guerra... Santa será mío."
+    },
+    {
+     "n": "De vuelta en el palacio, el general Kraisorn se arrodilló ante Perth.",
+     "bg": "hall",
+     "hide": "all",
+     "show": {
+      "perth": "left",
+      "general": "right"
+     }
+    },
+    {
+     "c": "general",
+     "t": "Pase lo que pase, mi espada es vuestra. Y también mi vida."
+    },
+    {
+     "c": "perth",
+     "t": "Entonces protege a Santa como me protegerías a mí.",
+     "face": "angry"
+    },
+    {
+     "c": "general",
+     "t": "...Entendido, Majestad."
+    },
+    {
+     "end": "extra"
+    }
+   ]
+  },
+  "sp3": {
+   "title": "Hace mil años",
+   "bg": "balcony_night",
+   "bgm": "music/garden_day.mp3",
+   "extra": true,
+   "req": {
+    "hearts": 12
+   },
+   "lines": [
+    {
+     "n": "A veces, en sueños, Perth veía un río que nunca había visitado.",
+     "hide": "all"
+    },
+    {
+     "n": "Y un rostro que siempre había conocido.",
+     "cg": "cg_flashback"
+    },
+    {
+     "n": "Hace mil años..."
+    },
+    {
+     "n": "Dos jóvenes sin corona se sentaban bajo un árbol de lotos resplandecientes."
+    },
+    {
+     "c": "santa",
+     "t": "Prométeme... que en cada vida nos encontraremos."
+    },
+    {
+     "c": "perth",
+     "t": "Aunque olvide mi propio nombre... a ti no te olvidaré."
+    },
+    {
+     "n": "El loto entre sus manos brilló con más fuerza, como si los hubiera oído.",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "n": "Perth despertó con lágrimas en las mejillas.",
+     "cg": null,
+     "show": {
+      "perth": "center"
+     },
+     "face": "sad"
+    },
+    {
+     "c": "perth",
+     "t": "Ya te había visto antes... Santa. Mucho antes de esta vida.",
+     "face": "happy"
+    },
+    {
+     "n": "En ese mismo instante, en Oudompoch, Santa también despertó, con la mano en el pecho, sonriendo sin saber por qué.",
+     "bg": "santa_room",
+     "hide": "all"
+    },
+    {
+     "end": "extra"
+    }
+   ]
+  },
+  "sp4": {
+   "title": "Farolillos en el lago",
+   "bg": "balcony_night",
+   "bgm": "music/sunset_love.mp3",
+   "extra": true,
+   "req": {
+    "pass": true
+   },
+   "lines": [
+    {
+     "n": "La noche antes de que marchara el ejército, Perth llevó a Santa a un lago escondido.",
+     "hide": "all",
+     "show": {
+      "perth": "left",
+      "santa": "right"
+     }
+    },
+    {
+     "c": "santa",
+     "t": "¿Adónde vamos?",
+     "face": "surprised"
+    },
+    {
+     "c": "perth",
+     "t": "A un lugar donde la guerra no pueda encontrarnos. Solo por esta noche.",
+     "face": "happy"
+    },
+    {
+     "n": "Un pequeño bote esperaba en la orilla. Perth quería llenarlo de flores para Santa."
+    },
+    {
+     "mini": "flower",
+     "lines": [
+      {
+       "c": "santa",
+       "t": "Loto, jazmín y flor de luna... recordaste todo lo que amo.",
+       "face": "blush"
+      }
+     ],
+     "else": [
+      {
+       "c": "santa",
+       "t": "¿Las elegiste tú mismo? Entonces son perfectas.",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "n": "Empujaron el bote al agua.",
+     "bgm": ""
+    },
+    {
+     "n": "Cientos de farolillos se alzaron y flotaron a su alrededor.",
+     "video": "video/lanterns.mp4",
+     "cg": "cg_lanterns",
+     "bgm": "music/sunset_love.mp3"
+    },
+    {
+     "c": "santa",
+     "t": "Perth... ¿podemos quedarnos así un poco más?"
+    },
+    {
+     "c": "perth",
+     "t": "Todo lo que quieras. Esta noche no soy un rey."
+    },
+    {
+     "c": "perth",
+     "t": "Solo soy quien te ama.",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "n": "Santa apoyó la cabeza en el hombro de Perth. Los farolillos subían hacia las estrellas."
+    },
+    {
+     "end": "extra"
     }
    ]
   },

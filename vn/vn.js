@@ -42,7 +42,13 @@
     { id: "all_petals", icon: "🌸", name: "a_petals", desc: "a_petals_d", coins: 50 },
     { id: "both_gifts", icon: "🎁", name: "a_gifts", desc: "a_gifts_d", coins: 20 },
     { id: "gallery_full", icon: "🖼️", name: "a_gallery", desc: "a_gallery_d", coins: 20 },
+    { id: "sword_master", icon: "🗡️", name: "a_sword", desc: "a_sword_d", coins: 20 },
+    { id: "all_endings", icon: "🎭", name: "a_endings", desc: "a_endings_d", coins: 50 },
+    { id: "past_life", icon: "🪷", name: "a_past", desc: "a_past_d", coins: 20 },
   ];
+  const OUTFITS = [{ id: "perth_casual", char: "perth", img: "char/perth_casual.webp" }, { id: "santa_casual", char: "santa", img: "char/santa_casual.webp" }];
+  const OUTFIT_COINS = () => Number(CFG.VN_OUTFIT_COINS) || 100, PASS_STARS = () => Number(CFG.VN_PASS_STARS) || 50;
+  const ENDINGS = ["happy", "bittersweet", "tragic"];
 
   /* ---------------- persistent progress ---------------- */
   const blank = () => ({ v: 1, unlocked: [], done: [], petals: [], cgs: [], ach: [], flagsEver: [], read: [], snap: {}, best: 0,
@@ -101,7 +107,15 @@
   const allScenes = () => S.chapters.filter((c) => !c.soon).flatMap((c) => c.scenes);
   const petalTotal = () => { let n = 0; const walk = (ls) => ls.forEach((l) => { if (l.petal) n++; if (l.lines) walk(l.lines); if (l.else) walk(l.else); (l.choice || []).forEach((o) => walk(o.lines || [])); }); allScenes().forEach((id) => walk(S.scenes[id].lines)); return n; };
   const PETALS = petalTotal();
-  const isLocked = (id) => !S.scenes[id].free && !S.scenes[id].bonus && !P.unlocked.includes(id);
+  const isLocked = (id) => !S.scenes[id].free && !S.scenes[id].bonus && !S.scenes[id].extra && !P.unlocked.includes(id);
+  const hearts = () => (P.best || 0) + (P.best2 || 0);
+  function extraOpen(id) {
+    const r = S.scenes[id].req || {};
+    if (r.done) return P.done.includes(r.done);
+    if (r.hearts) return hearts() >= r.hearts;
+    if (r.pass) return P.unlocked.includes("pass");
+    return true;
+  }
   const bonusOpen = () => P.petals.length >= PETALS;
 
   /* ---------------- media ---------------- */
@@ -240,7 +254,7 @@
   .ef-end p{line-height:1.9;opacity:.9;white-space:pre-wrap}
   .ef-dlg{position:absolute;inset:0;z-index:45;display:grid;place-items:center;background:rgba(0,0,0,.6);animation:vnF .2s}
   .ef-dlg>div{width:min(86%,340px);padding:20px;border-radius:20px;background:linear-gradient(160deg,#2a1c3a,#140e20);border:1px solid rgba(240,211,155,.4);text-align:center}
-  .ef-dlg h4{margin:0 0 6px;color:#f0d39b;font-size:17px}.ef-letter img{width:112px;height:112px;object-fit:cover;object-position:50% 2%;border-radius:50%;border:2px solid #f0d39b;background:radial-gradient(circle,#3a2850,#120c1c);display:block;margin:0 auto 8px}.ef-letter small{display:block;color:#ff9cc6;font-weight:800;margin-bottom:4px}.ef-dlg .ef-letter p{font-size:14px;opacity:.95;white-space:pre-line}.ef-dlg p{margin:0 0 8px;font-size:13px;opacity:.8;line-height:1.7}
+  .ef-dlg h4{margin:0 0 6px;color:#f0d39b;font-size:17px}.ef-mini small{display:block;color:#ff9cc6;font-weight:800;margin-bottom:4px}.ef-mini .ef-btn{margin-top:8px}.ef-bar{position:relative;height:26px;border-radius:13px;background:rgba(255,255,255,.12);margin:14px 0 6px;overflow:hidden}.ef-bar .z{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#f0d39b,#ffb86b);border-radius:8px}.ef-bar .m{position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2px;background:#fff;box-shadow:0 0 8px #fff;border-radius:3px}.ef-fl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.ef-fl button{padding:10px 4px;border-radius:14px;border:1px solid rgba(240,211,155,.3);background:rgba(255,255,255,.06);color:#fff;font-size:12px}.ef-fl button b{display:block;font-size:26px}.ef-fl button.on{background:rgba(255,156,198,.3);border-color:#ff9cc6}.ef-letter img{width:112px;height:112px;object-fit:cover;object-position:50% 2%;border-radius:50%;border:2px solid #f0d39b;background:radial-gradient(circle,#3a2850,#120c1c);display:block;margin:0 auto 8px}.ef-letter small{display:block;color:#ff9cc6;font-weight:800;margin-bottom:4px}.ef-dlg .ef-letter p{font-size:14px;opacity:.95;white-space:pre-line}.ef-dlg p{margin:0 0 8px;font-size:13px;opacity:.8;line-height:1.7}
   /* launcher card in #game-root */
   .ef-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px;margin:18px auto;padding:0 2px}
   .ef-tile{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#1a0f22 center/cover;box-shadow:0 12px 30px rgba(60,20,50,.35);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -335,7 +349,7 @@
   function showChar(id, pos) {
     const c = S.chars[id]; if (!c) return;
     let el = chars[id];
-    if (!el) { el = document.createElement("div"); el.className = "ef-ch"; el.innerHTML = `<img src="${A}${c.img}" alt="">`; el.style.left = (POS[pos] ?? 50) + "%"; ui.chars.appendChild(el); chars[id] = el; requestAnimationFrame(() => el.classList.add("on")); }
+    if (!el) { el = document.createElement("div"); el.className = "ef-ch"; el.innerHTML = `<img src="${A}${outfitImg(id) || c.img}" alt="">`; el.style.left = (POS[pos] ?? 50) + "%"; ui.chars.appendChild(el); chars[id] = el; requestAnimationFrame(() => el.classList.add("on")); }
     else { el.classList.add("on"); el.style.left = (POS[pos] ?? 50) + "%"; }
     el.dataset.pos = pos;
   }
@@ -344,18 +358,21 @@
   const faceList = (id) => S.chars[id]?.faces || ({ perth: FACE_SET, santa: FACE_SET })[id] || [];
   function setFace(id, f) {
     const el = chars[id], c = S.chars[id]; if (!el || !c) return;
-    const ok = f && faceList(id).includes(f), src = A + (ok ? c.img.replace(/\.webp$/, "_" + f + ".webp") : c.img);
+    const of = outfitImg(id);
+    const ok = !of && f && faceList(id).includes(f), src = A + (of || (ok ? c.img.replace(/\.webp$/, "_" + f + ".webp") : c.img));
     const img = el.querySelector("img"); if (img.getAttribute("src") !== src) img.setAttribute("src", src);
     el.dataset.face = ok ? f : ""; el.dataset.ttl = FACE_TTL;
   }
   function applyFaces(l, at) {
     const key = run.scene + ":" + run.frames.slice(1).map((f) => "/" + f.at + "." + f.opt).join("") + "|" + at;
-    const set = { ...(FACES[key] || {}), ...(l.faces || {}) }; if (l.face && l.c) set[l.c] = l.face;
+    const set = { ...(FACES[key] || {}), ...(l.faces || {}) };
+    if (l.face) (l.c ? [l.c] : Object.keys(chars)).forEach((id) => (set[id] = l.face));
     Object.entries(chars).forEach(([id, el]) => {
       if (set[id] !== undefined) return setFace(id, set[id]);
       if (el.dataset.face && --el.dataset.ttl <= 0) setFace(id, "");
     });
   }
+  function outfitImg(id) { const o = (P.outfit || {})[id]; const x = o && OUTFITS.find((z) => z.id === o); return x && P.unlocked.includes(x.id) ? x.img : null; }
   function preloadFaces() { ["perth", "santa"].forEach((id) => S.chars[id] && faceList(id).forEach((f) => { const i = new Image(); i.src = A + S.chars[id].img.replace(/\.webp$/, "_" + f + ".webp"); })); }
   function hideChar(id) {
     if (id === "all") return Object.keys(chars).forEach(hideChar);
@@ -414,6 +431,14 @@
         if (f.i >= f.lines.length) { run.frames.pop(); continue; }
         const at = f.i, l = f.lines[f.i++];
         if (l.end) return endScreen(l.end);
+        if (l.ending) { run.ending = l.ending; P.endings = [...new Set([...(P.endings || []), "ep2_" + l.ending])]; save(); checkAch(); continue; }
+        if (l.mini) {
+          ui.box.hidden = true; run.skip = false; run.auto = false;
+          const win = await miniGame(l.mini); if (!run) return;
+          if (win) setFlag("mini_" + l.mini);
+          run.frames.push(win ? { lines: l.lines || [], i: 0, at, opt: -1 } : { lines: l.else || [], i: 0, at, opt: -2 });
+          continue;
+        }
         if (l.if !== undefined || l.ifLove !== undefined || l.ifEver !== undefined) {
           const ok = l.if !== undefined ? !!run.flags[l.if] : l.ifEver !== undefined ? P.flagsEver.includes(l.ifEver) : run.love >= l.ifLove;
           if (ok && l.flagOn) setFlag(l.flagOn);
@@ -546,12 +571,16 @@
     const id = run.scene; if (!P.done.includes(id)) P.done.push(id);
     const love = run.love; ui.box.hidden = true; media.stopVoice();
     if (kind === "ep1") P.best = Math.max(P.best || 0, love);
+    if (kind === "ep2") P.best2 = Math.max(P.best2 || 0, love);
+    const ending = run.ending;
     const tH = kind === "ep1" && love >= S.trueLove;
     P.resume = null; save(true); checkAch();
     const ci = S.chapters.findIndex((c) => c.id === kind), nx = ci >= 0 ? S.chapters[ci + 1] : null;
-    const next = nx && nx.soon ? nx : (ci < 0 ? S.chapters.find((c) => c.soon) : null), play = nx && !nx.soon ? nx : null;
+    const next = nx && nx.soon ? nx : (ci < 0 && kind !== "extra" ? S.chapters.find((c) => c.soon) : null), play = nx && !nx.soon ? nx : null;
     layer(`<div style="font-size:44px">${tH ? "💞" : "❀"}</div>
-      <h2>${kind === "bonus1" ? t("bonus_done") : kind === "ep2" ? t("ep2_done") : t("ep1_done")}</h2>
+      <h2>${kind === "bonus1" ? t("bonus_done") : kind === "extra" ? esc(S.scenes[id].title) : kind === "ep2" ? t("ep2_done") : t("ep1_done")}</h2>
+      ${kind === "extra" ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">✨ ${t("extra_done")}</p>` : ""}
+      ${kind === "ep2" && ending ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">♥ ${love}/${S.loveMax} · ${t("ending_" + ending)} (${(P.endings || []).filter((e) => e.startsWith("ep2_")).length}/3)</p>` : ""}
       ${kind === "ep1" ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">♥ ${love}/${S.loveMax} · ${tH ? t("end_true") : t("end_normal")}</p>` : ""}
       <p>${esc(S.author_note)}</p>
       ${kind === "ep1" && !tH ? `<p style="font-size:13px;opacity:.75">${t("tip_true", { n: S.trueLove })}</p>` : ""}
@@ -561,9 +590,70 @@
       <button class="ef-btn" id="ef-e-share">📤 ${t("share")}</button>
       <button class="ef-btn ${play ? "" : "gold"}" id="ef-e-home">${t("main_menu")}</button>`, "ef-end");
     $("#ef-e-home", ui.layer).onclick = () => { haptic(); home(); };
-    $("#ef-e-share", ui.layer).onclick = () => { haptic(); share(kind === "ep1" ? (tH ? "true" : "normal") : kind); };
+    $("#ef-e-share", ui.layer).onclick = () => { haptic(); share(kind === "ep1" ? (tH ? "true" : "normal") : kind === "extra" ? "true" : kind); };
     if (play) $("#ef-e-next", ui.layer).onclick = () => { haptic(); clearLayer(); startScene(play.scenes[0]); };
     run = null;
+  }
+
+  /* ---------------- wardrobe (cosmetic outfits, City Coins) ---------------- */
+  function wardrobe() {
+    P.outfit = P.outfit || {};
+    const html = OUTFITS.map((o) => {
+      const c = S.chars[o.char], own = P.unlocked.includes(o.id), on = P.outfit[o.char] === o.id;
+      return `<div class="ef-card"><img src="${A}${o.img}" style="object-fit:contain;object-position:50% 0;background:radial-gradient(circle,#3a2850,#120c1c)" alt=""><div class="t"><b>${esc(c.name)}</b><small>${t("o_" + o.id)}</small></div>
+        <div class="acts"><button data-o="${o.id}" class="${on ? "alt" : ""}">${on ? "✓ " + t("o_wearing") : own ? t("o_wear") : `🪙 ${OUTFIT_COINS()}`}</button></div></div>`;
+    }).join("") + `<p style="font-size:12px;opacity:.7;text-align:center">${t("o_note")}</p>`;
+    const d = page(t("wardrobe"), t("o_sub"), html);
+    d.querySelectorAll("[data-o]").forEach((b) => (b.onclick = async () => {
+      haptic(); const o = OUTFITS.find((x) => x.id === b.dataset.o);
+      if (P.unlocked.includes(o.id)) { P.outfit[o.char] = P.outfit[o.char] === o.id ? null : o.id; save(); d.remove(); return wardrobe(); }
+      if (!online()) return toast(t("o_tg"));
+      b.disabled = true;
+      try { const r = await call("/api/vn/unlock", { scene: o.id, method: "outfit" }); P.unlocked = [...new Set([...P.unlocked, ...(r.unlocked || [o.id])])]; if (r.coins != null) window.CityCoins?.set?.({ coins: r.coins });
+        P.outfit[o.char] = o.id; save(); toast("👔 " + t("unlocked_t")); haptic("heavy"); d.remove(); wardrobe(); }
+      catch (e) { toast(e.message || t("err")); b.disabled = false; }
+    }));
+  }
+  /* ---------------- Special Scene Pass (Telegram Stars) ---------------- */
+  async function buyPass(then) {
+    if (!online() || !tg?.openInvoice) return toast(t("o_tg"));
+    try {
+      const r = await call("/api/vn/pass", {});
+      tg.openInvoice(r.invoiceLink, async (st) => {
+        if (st !== "paid") return;
+        for (let k = 0; k < 6; k++) { await new Promise((z) => setTimeout(z, 1500)); try { const v = await call("/api/vn"); if ((v.unlocked || []).includes("pass")) { P.unlocked = [...new Set([...P.unlocked, ...v.unlocked])]; save(); toast("⭐ " + t("unlocked_t")); haptic("heavy"); return then?.(); } } catch {} }
+        toast(t("pass_wait"));
+      });
+    } catch (e) { toast(e.message || t("err")); }
+  }
+  /* ---------------- mini-games: sword (timing), letter (words), flower (pick 3) ---------------- */
+  function miniGame(kind) {
+    return new Promise((done) => {
+      const M = (window.VN_MINI || {})[LANG] || (window.VN_MINI || {}).en || {};
+      const d = layer(`<div class="ef-mini"></div>`, "ef-dlg"), box = $(".ef-mini", d);
+      const finish = (win) => { box.innerHTML = `<div style="font-size:46px">${win ? "🏆" : "💫"}</div><h4>${t(win ? "mini_win" : "mini_lose")}</h4><button class="ef-btn gold">${t("mini_go")}</button>`; haptic(win ? "heavy" : "medium");
+        $("button", box).onclick = () => { d.remove(); done(win); }; };
+      if (kind === "sword") {
+        let round = 0, hits = 0, pos = 0, dir = 1, raf, zone;
+        const draw = () => { box.innerHTML = `<small>⚔️ ${t("mini_sword")}</small><h4>${t("mini_sword_p")}</h4><div class="ef-bar"><i class="z"></i><i class="m"></i></div><p>${"❤️".repeat(hits)}${"🤍".repeat(round - hits)} · ${round}/5</p><button class="ef-btn gold">🗡️ ${t("mini_strike")}</button>`;
+          zone = 30 + Math.random() * 45; $(".z", box).style.cssText = `left:${zone}%;width:16%`; $("button", box).onclick = strike; };
+        const tick = () => { pos += dir * (1.1 + round * 0.35); if (pos > 100 || pos < 0) { dir *= -1; pos = Math.max(0, Math.min(100, pos)); } const m = $(".m", box); if (m) m.style.left = pos + "%"; raf = requestAnimationFrame(tick); };
+        const strike = () => { const hit = pos >= zone && pos <= zone + 16; if (hit) hits++; round++; haptic(hit ? "heavy" : "light"); toast(hit ? "⚔️ " + t("mini_hit") : "🛡️ " + t("mini_miss"));
+          if (round >= 5) { cancelAnimationFrame(raf); return finish(hits >= 3); } draw(); };
+        draw(); tick();
+      } else if (kind === "letter") {
+        let row = 0, score = 0; const rows = M.letter || [];
+        const draw = () => { const r = rows[row]; box.innerHTML = `<small>✉️ ${t("mini_letter")} · ${row + 1}/${rows.length}</small><h4>${esc(r.q)}</h4>` + r.o.map((o, k) => `<button class="ef-btn" data-k="${k}">${esc(o[0])}</button>`).join("");
+          box.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { haptic(); score += r.o[+b.dataset.k][1]; row++; row >= rows.length ? finish(score >= 4) : draw(); })); };
+        rows.length ? draw() : finish(true);
+      } else if (kind === "flower") {
+        const fl = M.flower || [], pick = new Set();
+        const draw = () => { box.innerHTML = `<small>💐 ${t("mini_flower")} · ${pick.size}/3</small><h4>${esc(M.flower_hint || "")}</h4><div class="ef-fl">` + fl.map((f, k) => `<button data-k="${k}" class="${pick.has(k) ? "on" : ""}"><b>${f[0]}</b>${esc(f[1])}</button>`).join("") + `</div>`;
+          box.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { haptic(); const k = +b.dataset.k; pick.has(k) ? pick.delete(k) : pick.add(k);
+            if (pick.size >= 3) { const good = [...pick].filter((x) => fl[x][2]).length; return setTimeout(() => finish(good >= 2), 250); } draw(); })); };
+        fl.length ? draw() : finish(true);
+      } else finish(true);
+    });
   }
 
   /* ---------------- share card ---------------- */
@@ -640,6 +730,9 @@
     if (P.petals.length >= PETALS) give("all_petals");
     if (P.flagsEver.includes("gift_lotus") && P.flagsEver.includes("gift_sword")) give("both_gifts");
     if (S.cgs.every((c) => P.cgs.includes(c.id))) give("gallery_full");
+    if (P.flagsEver.includes("mini_sword")) give("sword_master");
+    if (ENDINGS.every((e) => (P.endings || []).includes("ep2_" + e))) give("all_endings");
+    if (P.done.includes("sp3")) give("past_life");
     if (!got.length) return;
     save();
     got.forEach((id, k) => setTimeout(() => {
@@ -660,7 +753,9 @@
       ${res ? `<button class="ef-btn gold" id="ef-h-cont">▶ ${t("continue")} · ${esc(S.scenes[P.resume.scene].title)}</button>` : ""}
       ${nextId ? `<button class="ef-btn gold" id="ef-h-next">▶ ${t("continue")} · ${esc(S.scenes[nextId].title)}${isLocked(nextId) ? " 🔒" : ""}</button>` : ""}
       <button class="ef-btn ${res || nextId ? "" : "gold"}" id="ef-h-new">${P.done.length ? "↺ " + t("start_over") : "▶ " + t("start")}</button>
-      <div class="ef-row"><button data-p="ch"><i>📖</i>${t("scenes")}</button><button data-p="gal"><i>🖼️</i>${t("gallery")}</button><button data-p="ach"><i>🏆</i>${t("awards")}</button><button data-p="set"><i>⚙️</i>${t("settings")}</button></div>`, "ef-home");
+      <div class="ef-row"><button data-p="ch"><i>📖</i>${t("scenes")}</button><button data-p="gal"><i>🖼️</i>${t("gallery")}</button><button data-p="ach"><i>🏆</i>${t("awards")}</button><button data-p="set"><i>⚙️</i>${t("settings")}</button></div>
+      <button class="ef-btn" id="ef-h-ward" style="margin-top:8px">👔 ${t("wardrobe")}</button>`, "ef-home");
+    $("#ef-h-ward", d).onclick = () => { haptic(); wardrobe(); };
     $("#ef-h-cont", d) && ($("#ef-h-cont", d).onclick = () => { haptic(); startScene(P.resume.scene, { resume: P.resume }); });
     $("#ef-h-x", d).onclick = close;
     $("#ef-h-next", d) && ($("#ef-h-next", d).onclick = () => { haptic(); startScene(nextId); });
@@ -688,7 +783,15 @@
     });
     const bo = bonusOpen();
     html += `<div class="ef-ch-h">🌸 Bonus</div><div class="ef-card ${bo ? "" : "lock"}"><img src="${A}bg/cg_eternal_flower.webp" alt=""><div class="t"><b>${esc(S.scenes.bonus1.title)}</b><small>${bo ? t("unlocked") : t("bonus_lock", { n: P.petals.length, m: PETALS })}</small></div><div class="acts">${bo ? `<button data-s="bonus1">${t("play")}</button>` : ""}</div></div>`;
+    const xs = Object.keys(S.scenes).filter((id) => S.scenes[id].extra);
+    if (xs.length) html += `<div class="ef-ch-h">✨ ${t("extras")} · ♥ ${hearts()}</div>` + xs.map((id) => {
+      const sc = S.scenes[id], r = sc.req || {}, open = extraOpen(id), done = P.done.includes(id);
+      const why = r.done ? t("x_need_done", { n: S.scenes[r.done]?.title || r.done }) : r.hearts ? t("x_need_hearts", { n: hearts(), m: r.hearts }) : r.pass ? t("x_pass", { n: PASS_STARS() }) : "";
+      return `<div class="ef-card ${open ? "" : "lock"}"><img src="${A}bg/${({ sp1: "santa_room", sp3: "cg_flashback", sp4: "cg_lanterns" })[id] || sc.bg}.webp" alt=""><div class="t"><b>${r.pass ? "⭐ " : ""}${esc(sc.title)}</b><small>${done ? "✓ " + t("read") : open ? t("new") : "🔒 " + esc(why)}</small></div>
+        <div class="acts">${open ? `<button data-s="${id}">${done ? t("replay") : t("play")}</button>` : r.pass ? `<button data-pass="1">⭐ ${PASS_STARS()}</button>` : ""}</div></div>`;
+    }).join("");
     const d = page(t("scenes"), S.subtitle, html);
+    $("[data-pass]", d) && ($("[data-pass]", d).onclick = () => { haptic(); buyPass(() => { d.remove(); chapters(); }); });
     d.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { haptic(); startScene(b.dataset.s); }));
   }
   function gallery() {
