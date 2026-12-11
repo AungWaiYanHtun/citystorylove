@@ -38,6 +38,8 @@
     { id: "first_meet", icon: "👑", name: "a_first_meet", desc: "a_first_meet_d", coins: 10 },
     { id: "ep1_clear", icon: "📖", name: "a_ep1", desc: "a_ep1_d", coins: 30 },
     { id: "ep2_clear", icon: "⚔️", name: "a_ep2", desc: "a_ep2_d", coins: 30 },
+    { id: "ep3_clear", icon: "🥀", name: "a_ep3", desc: "a_ep3_d", coins: 30 },
+    { id: "ep4_clear", icon: "🏙️", name: "a_ep4", desc: "a_ep4_d", coins: 30 },
     { id: "true_heart", icon: "💞", name: "a_true", desc: "a_true_d", coins: 50 },
     { id: "all_petals", icon: "🌸", name: "a_petals", desc: "a_petals_d", coins: 50 },
     { id: "both_gifts", icon: "🎁", name: "a_gifts", desc: "a_gifts_d", coins: 20 },
@@ -86,7 +88,7 @@
       const U = (a, b) => [...new Set([...(a || []), ...(b || [])])];
       ["done", "petals", "cgs", "ach", "flagsEver", "read"].forEach((k) => (P[k] = U(P[k], sv[k])));
       P.unlocked = U(P.unlocked, d.unlocked);
-      P.best = Math.max(P.best || 0, sv.best || 0);
+      ["best", "best2", "best3", "best4"].forEach((k) => (P[k] = Math.max(P[k] || 0, sv[k] || 0)));
       P.snap = { ...(sv.snap || {}), ...(P.snap || {}) };
       if (!P.resume && sv.resume) P.resume = sv.resume;
       save();
@@ -108,7 +110,7 @@
   const petalTotal = () => { let n = 0; const walk = (ls) => ls.forEach((l) => { if (l.petal) n++; if (l.lines) walk(l.lines); if (l.else) walk(l.else); (l.choice || []).forEach((o) => walk(o.lines || [])); }); allScenes().forEach((id) => walk(S.scenes[id].lines)); return n; };
   const PETALS = petalTotal();
   const isLocked = (id) => !S.scenes[id].free && !S.scenes[id].bonus && !S.scenes[id].extra && !P.unlocked.includes(id);
-  const hearts = () => (P.best || 0) + (P.best2 || 0);
+  const hearts = () => (P.best || 0) + (P.best2 || 0) + (P.best3 || 0) + (P.best4 || 0);
   function extraOpen(id) {
     const r = S.scenes[id].req || {};
     if (r.done) return P.done.includes(r.done);
@@ -576,17 +578,18 @@
     const id = run.scene; if (!P.done.includes(id)) P.done.push(id);
     const love = run.love; ui.box.hidden = true; media.stopVoice();
     if (kind === "ep1") P.best = Math.max(P.best || 0, love);
-    if (kind === "ep2") P.best2 = Math.max(P.best2 || 0, love);
+    const epN = /^ep([2-9])$/.exec(kind); if (epN) P["best" + epN[1]] = Math.max(P["best" + epN[1]] || 0, love);
     const ending = run.ending;
     const tH = kind === "ep1" && love >= S.trueLove;
     P.resume = null; save(true); checkAch();
     const ci = S.chapters.findIndex((c) => c.id === kind), nx = ci >= 0 ? S.chapters[ci + 1] : null;
     const next = nx && nx.soon ? nx : (ci < 0 && kind !== "extra" ? S.chapters.find((c) => c.soon) : null), play = nx && !nx.soon ? nx : null;
     layer(`<div style="font-size:44px">${tH ? "💞" : "❀"}</div>
-      <h2>${kind === "bonus1" ? t("bonus_done") : kind === "extra" ? esc(S.scenes[id].title) : kind === "ep2" ? t("ep2_done") : t("ep1_done")}</h2>
+      <h2>${kind === "bonus1" ? t("bonus_done") : kind === "extra" ? esc(S.scenes[id].title) : /^ep[2-9]$/.test(kind) ? t(kind + "_done") : t("ep1_done")}</h2>
       ${kind === "extra" ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">✨ ${t("extra_done")}</p>` : ""}
       ${kind === "ep2" && ending ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">♥ ${love}/${S.loveMax} · ${t("ending_" + ending)} (${(P.endings || []).filter((e) => e.startsWith("ep2_")).length}/3)</p>` : ""}
       ${kind === "ep1" ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">♥ ${love}/${S.loveMax} · ${tH ? t("end_true") : t("end_normal")}</p>` : ""}
+      ${/^ep[3-9]$/.test(kind) ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">♥ ${love}/${S.loveMax}</p>` : ""}
       <p>${esc(S.author_note)}</p>
       ${kind === "ep1" && !tH ? `<p style="font-size:13px;opacity:.75">${t("tip_true", { n: S.trueLove })}</p>` : ""}
       ${kind === "ep1" && !bonusOpen() ? `<p style="font-size:13px;opacity:.75">${t("tip_petals", { n: P.petals.length, m: PETALS })}</p>` : ""}
@@ -664,7 +667,7 @@
   /* ---------------- share card ---------------- */
   function share(kind) {
     const bot = CFG.TELEGRAM_BOT_USERNAME || "", link = bot ? `https://t.me/${bot}?start=ef` : location.origin;
-    const card = { true: "share_true", normal: "share_normal", ep2: "share_ep2", bonus1: "share_true" }[kind] || "share_normal";
+    const card = { true: "share_true", normal: "share_normal", ep2: "share_ep2", ep3: "share_ep3", ep4: "share_ep4", bonus1: "share_true" }[kind] || "share_normal";
     const txt = t("share_text", { n: S.title }) + " ❀";
     try {
       if (tg?.shareToStory && tg.isVersionAtLeast?.("7.8")) return tg.shareToStory(`${location.origin}/${A}share/${card}.jpg`, { text: txt, widget_link: { url: link, name: S.title } });
@@ -731,6 +734,8 @@
     if (P.done.includes("s3")) give("first_meet");
     if (P.done.includes("s6")) give("ep1_clear");
     if (P.done.includes("e2s4")) give("ep2_clear");
+    if (P.done.includes("e3s3")) give("ep3_clear");
+    if (P.done.includes("e4s3")) give("ep4_clear");
     if (P.flagsEver.includes("true_heart")) give("true_heart");
     if (P.petals.length >= PETALS) give("all_petals");
     if (P.flagsEver.includes("gift_lotus") && P.flagsEver.includes("gift_sword")) give("both_gifts");

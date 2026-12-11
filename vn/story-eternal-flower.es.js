@@ -51,6 +51,21 @@
    "name": "Príncipe Rayan",
    "img": "char/rayan.webp",
    "color": "#b49cff"
+  },
+  "perthm": {
+   "name": "Perth",
+   "img": "char/perth_ceo.webp",
+   "color": "#f0c674"
+  },
+  "santam": {
+   "name": "Santa",
+   "img": "char/santa_designer.webp",
+   "color": "#8fb8ff"
+  },
+  "sec2": {
+   "name": "Secretario",
+   "img": "char/secretary_modern.webp",
+   "color": "#b9c7d8"
   }
  },
  "cgs": [
@@ -103,6 +118,30 @@
    "name": "La habitación de Santa"
   },
   {
+   "id": "cg_last_stand",
+   "name": "De la mano"
+  },
+  {
+   "id": "city",
+   "name": "La gran ciudad"
+  },
+  {
+   "id": "ceo_office",
+   "name": "La oficina del CEO"
+  },
+  {
+   "id": "cg_office_meet",
+   "name": "¿Nos conocimos antes?"
+  },
+  {
+   "id": "bedroom_night",
+   "name": "Una noche inquieta"
+  },
+  {
+   "id": "cg_same_dream",
+   "name": "El mismo sueño"
+  },
+  {
    "id": "cg_kiss",
    "name": "El primer beso"
   }
@@ -135,6 +174,26 @@
   {
    "id": "ep3",
    "title": "Episodio 3",
+   "name": "La última promesa",
+   "scenes": [
+    "e3s1",
+    "e3s2",
+    "e3s3"
+   ]
+  },
+  {
+   "id": "ep4",
+   "title": "Episodio 4",
+   "name": "Renacer",
+   "scenes": [
+    "e4s1",
+    "e4s2",
+    "e4s3"
+   ]
+  },
+  {
+   "id": "ep5",
+   "title": "Episodio 5",
    "name": "Próximamente...",
    "soon": true
   }
@@ -1702,6 +1761,1503 @@
     },
     {
      "end": "ep2"
+    }
+   ]
+  },
+  "e3s1": {
+   "title": "Victoria y amenaza",
+   "bg": "border_field",
+   "bgm": "music/tension.mp3",
+   "free": true,
+   "lines": [
+    {
+     "n": "En la gran llanura fronteriza, la batalla llevaba horas.",
+     "hide": "all"
+    },
+    {
+     "n": "El choque de espadas y lanzas no cesaba.",
+     "sfx": "sfx/sword.mp3"
+    },
+    {
+     "n": "Perth Thanapon Sukumpantanasam detuvo con su espada el golpe de un soldado enemigo.",
+     "show": {
+      "perth": "left"
+     }
+    },
+    {
+     "mini": "sword",
+     "lines": [
+      {
+       "n": "«¡CLANG!» La espada de Perth resistió.",
+       "love": 1,
+       "face": "angry"
+      }
+     ],
+     "else": [
+      {
+       "n": "«¡CLANG!» Perth se tambaleó, pero siguió en pie.",
+       "face": "surprised"
+      }
+     ]
+    },
+    {
+     "n": "Santa Pongsapak Oudompoch luchaba justo a su lado.",
+     "show": {
+      "perth": "left",
+      "santa": "right"
+     }
+    },
+    {
+     "n": "Santa gritó."
+    },
+    {
+     "c": "santa",
+     "t": "¡Perth! ¡A tu lado!",
+     "face": "surprised"
+    },
+    {
+     "n": "Un soldado enemigo lanzó una estocada con su lanza hacia Perth."
+    },
+    {
+     "n": "Santa la bloqueó al instante con su propia lanza. «¡CLASH!»",
+     "sfx": "sfx/sword.mp3",
+     "face": "angry"
+    },
+    {
+     "n": "Los ojos de Perth se abrieron un poco."
+    },
+    {
+     "c": "perth",
+     "t": "¡Santa!",
+     "face": "surprised"
+    },
+    {
+     "n": "Santa se rió."
+    },
+    {
+     "c": "santa",
+     "t": "¿No te lo dije...? Que te protegería...",
+     "face": "happy"
+    },
+    {
+     "q": "¿Qué responde Perth?",
+     "choice": [
+      {
+       "t": "🤍 «Entonces yo también te protegeré».",
+       "love": 2,
+       "flag": "e3_protect",
+       "lines": [
+        {
+         "c": "perth",
+         "t": "Entonces yo también te protegeré. Siempre.",
+         "face": "happy"
+        }
+       ]
+      },
+      {
+       "t": "⚔️ Asentir y volver a la lucha",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Perth asintió una vez y volvió a alzar la espada, espalda con espalda con Santa."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Un destello de ternura cruzó los ojos de Perth."
+    },
+    {
+     "n": "Pero la batalla aún no había terminado."
+    },
+    {
+     "n": "Por fin..."
+    },
+    {
+     "n": "El ejército del Reino de Darkenval se retiró."
+    },
+    {
+     "n": "El silencio cayó sobre la gran llanura."
+    },
+    {
+     "n": "Perth respiró hondo."
+    },
+    {
+     "c": "perth",
+     "t": "Se están retirando..."
+    },
+    {
+     "n": "Santa bajó de su caballo."
+    },
+    {
+     "c": "santa",
+     "t": "Hoy, al menos... hemos ganado...",
+     "face": "happy"
+    },
+    {
+     "n": "Perth esbozó una pequeña sonrisa."
+    },
+    {
+     "n": "Pero...",
+     "bgm": ""
+    },
+    {
+     "n": "A lo lejos, un caballo se acercaba despacio.",
+     "sfx": "sfx/footsteps.mp3"
+    },
+    {
+     "n": "Un hombre vestido de negro."
+    },
+    {
+     "n": "El Rey del Reino de Darkenval.",
+     "show": {
+      "perth": "left",
+      "darkenval": "center",
+      "santa": "right"
+     },
+     "bgm": "music/tension.mp3"
+    },
+    {
+     "n": "Los soldados alzaron sus espadas de inmediato."
+    },
+    {
+     "n": "Perth gritó."
+    },
+    {
+     "c": "perth",
+     "t": "¡Alto!",
+     "face": "angry"
+    },
+    {
+     "n": "El Rey de Darkenval desmontó. Su rostro era frío como el hielo."
+    },
+    {
+     "c": "darkenval",
+     "t": "Perth Thanapon... Santa Pongsapak..."
+    },
+    {
+     "c": "santa",
+     "t": "¿Qué quieres?",
+     "face": "angry"
+    },
+    {
+     "n": "El Rey de Darkenval sonrió."
+    },
+    {
+     "c": "darkenval",
+     "t": "Vosotros dos lucháis bastante bien..."
+    },
+    {
+     "c": "perth",
+     "t": "Ahórrate las palabras bonitas. Ve al grano...",
+     "face": "angry"
+    },
+    {
+     "n": "El Rey de Darkenval se acercó lentamente."
+    },
+    {
+     "c": "darkenval",
+     "t": "Tengo una oferta para vosotros..."
+    },
+    {
+     "c": "santa",
+     "t": "¿Qué oferta?"
+    },
+    {
+     "c": "darkenval",
+     "t": "Vuestros dos reinos..."
+    },
+    {
+     "c": "perth",
+     "t": "Imposible..."
+    },
+    {
+     "c": "darkenval",
+     "t": "Aún no he terminado de hablar..."
+    },
+    {
+     "c": "santa",
+     "t": "Entonces continúa..."
+    },
+    {
+     "c": "darkenval",
+     "t": "¿Me entregaréis vuestros reinos..."
+    },
+    {
+     "n": "Los ojos de Perth se volvieron fríos."
+    },
+    {
+     "c": "darkenval",
+     "t": "O si no... vosotros dos... moriréis.",
+     "sfx": "sfx/thunder.mp3"
+    },
+    {
+     "n": "Sí. El Rey de Darkenval les tenía una profunda envidia. Quería poseer todas las tierras posibles... y los viejos rencores nunca se habían apagado."
+    },
+    {
+     "n": "Por un momento, la llanura quedó en silencio."
+    },
+    {
+     "n": "Santa miró a Perth. Perth le devolvió la mirada."
+    },
+    {
+     "c": "darkenval",
+     "t": "Tenéis tiempo para pensarlo..."
+    },
+    {
+     "n": "Volvió a montar en su caballo."
+    },
+    {
+     "c": "darkenval",
+     "t": "La próxima vez que nos veamos... dadme vuestra respuesta."
+    },
+    {
+     "n": "Dicho esto, dio media vuelta y se marchó. Los soldados guardaron silencio.",
+     "hide": [
+      "darkenval"
+     ],
+     "show": {
+      "perth": "left",
+      "santa": "right"
+     }
+    },
+    {
+     "c": "santa",
+     "t": "Perth..."
+    },
+    {
+     "n": "Perth respiró hondo."
+    },
+    {
+     "c": "perth",
+     "t": "Sé lo que vas a preguntar..."
+    },
+    {
+     "n": "A Santa le ardieron los ojos.",
+     "face": "sad"
+    },
+    {
+     "c": "santa",
+     "t": "¿Vamos a... entregar nuestros reinos?"
+    },
+    {
+     "n": "Perth negó lentamente con la cabeza."
+    },
+    {
+     "c": "perth",
+     "t": "Imposible..."
+    },
+    {
+     "n": "Santa guardó silencio."
+    },
+    {
+     "c": "perth",
+     "t": "Este reino... mi deber es proteger a su gente..."
+    },
+    {
+     "n": "Santa apretó el puño."
+    },
+    {
+     "c": "santa",
+     "t": "Entonces..."
+    },
+    {
+     "n": "Perth miró a Santa directamente."
+    },
+    {
+     "c": "perth",
+     "t": "Sí..."
+    },
+    {
+     "n": "Su voz estaba serena."
+    },
+    {
+     "c": "perth",
+     "t": "Nosotros... moriremos."
+    },
+    {
+     "n": "Los ojos de Santa se llenaron de lágrimas. Pero sonrió.",
+     "face": "sad"
+    },
+    {
+     "c": "santa",
+     "t": "Entonces... juntos.",
+     "love": 1
+    },
+    {
+     "c": "perth",
+     "t": "Juntos...",
+     "face": "happy"
+    },
+    {
+     "n": "Pasó una ráfaga de viento."
+    },
+    {
+     "n": "Y en ese viento... su decisión cambiaría sus vidas para siempre."
+    }
+   ]
+  },
+  "e3s2": {
+   "title": "Te quiero",
+   "bg": "balcony_night",
+   "bgm": "music/sunset_love.mp3",
+   "lines": [
+    {
+     "n": "Una noche, después de la batalla.",
+     "hide": "all"
+    },
+    {
+     "n": "El gran palacio de Sukumpantanasam estaba en silencio."
+    },
+    {
+     "n": "En el balcón superior del palacio, Perth Thanapon Sukumpantanasam estaba solo.",
+     "show": {
+      "perth": "center"
+     }
+    },
+    {
+     "n": "La luz de la luna caía sobre su rostro."
+    },
+    {
+     "n": "Solo un pensamiento ocupaba su mente..."
+    },
+    {
+     "n": "«Moriremos...»",
+     "think": true,
+     "face": "sad"
+    },
+    {
+     "n": "En ese momento, unos pasos se acercaron por detrás.",
+     "sfx": "sfx/footsteps.mp3"
+    },
+    {
+     "c": "santa",
+     "t": "Perth...",
+     "offstage": true
+    },
+    {
+     "n": "Perth se dio la vuelta. Santa Pongsapak Oudompoch.",
+     "show": {
+      "perth": "left",
+      "santa": "right"
+     }
+    },
+    {
+     "c": "perth",
+     "t": "¿Aún no duermes?"
+    },
+    {
+     "n": "Santa asintió."
+    },
+    {
+     "c": "santa",
+     "t": "No puedo dormir..."
+    },
+    {
+     "c": "perth",
+     "t": "Yo tampoco..."
+    },
+    {
+     "n": "Santa se acercó y se quedó a su lado. Solo quedaban el viento y la luz de la luna."
+    },
+    {
+     "c": "santa",
+     "t": "Perth... ¿tienes miedo?"
+    },
+    {
+     "n": "Perth lo pensó un momento. Luego respondió despacio."
+    },
+    {
+     "c": "perth",
+     "t": "No le temo a la muerte..."
+    },
+    {
+     "c": "santa",
+     "t": "¿Entonces a qué le temes?"
+    },
+    {
+     "n": "Perth miró a Santa. Su mirada se suavizó."
+    },
+    {
+     "c": "perth",
+     "t": "Perderte a ti...",
+     "love": 1
+    },
+    {
+     "n": "Santa guardó silencio. Su corazón empezó a latir un poco más rápido.",
+     "face": "blush"
+    },
+    {
+     "c": "santa",
+     "t": "Perth..."
+    },
+    {
+     "c": "perth",
+     "t": "¿Sí?"
+    },
+    {
+     "c": "santa",
+     "t": "Hay algo que quiero decirte..."
+    },
+    {
+     "n": "La mirada de Perth se volvió tierna."
+    },
+    {
+     "c": "perth",
+     "t": "Dímelo..."
+    },
+    {
+     "n": "Santa pareció algo tímido. Pero al final lo dijo."
+    },
+    {
+     "c": "santa",
+     "t": "Te quiero...",
+     "face": "blush",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "n": "Una brisa pasó entre ellos. Por un momento, Perth no pudo responder."
+    },
+    {
+     "q": "¿Qué hará Perth?",
+     "choice": [
+      {
+       "t": "💞 Dar un paso hacia él",
+       "love": 2,
+       "flag": "e3_closer",
+       "lines": [
+        {
+         "n": "Perth sonrió con ternura y se acercó, hasta que entre ellos solo quedó la luz de la luna.",
+         "face": "happy"
+        }
+       ]
+      },
+      {
+       "t": "🌙 Sonreír y decir su nombre",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Entonces Perth sonrió con dulzura.",
+         "face": "happy"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "c": "perth",
+     "t": "Santa..."
+    },
+    {
+     "c": "perth",
+     "t": "Yo también te quiero...",
+     "face": "blush",
+     "love": 1
+    },
+    {
+     "n": "Unas lágrimas brillaron en los ojos de Santa.",
+     "face": "sad"
+    },
+    {
+     "c": "santa",
+     "t": "Entonces... si hay otra vida para nosotros..."
+    },
+    {
+     "c": "perth",
+     "t": "¿Qué pasará?"
+    },
+    {
+     "c": "santa",
+     "t": "¿Nos volveremos a encontrar?"
+    },
+    {
+     "n": "Perth posó su mano sobre la de Santa."
+    },
+    {
+     "c": "perth",
+     "t": "No lo sé..."
+    },
+    {
+     "n": "El rostro de Santa se entristeció un poco. Pero Perth continuó."
+    },
+    {
+     "c": "perth",
+     "t": "Pero..."
+    },
+    {
+     "c": "santa",
+     "t": "¿Qué?"
+    },
+    {
+     "c": "perth",
+     "t": "Estés en la vida que estés... te encontraré.",
+     "face": "happy"
+    },
+    {
+     "n": "Una lágrima cayó de los ojos de Santa."
+    },
+    {
+     "c": "santa",
+     "t": "¿De verdad?"
+    },
+    {
+     "c": "perth",
+     "t": "De verdad..."
+    },
+    {
+     "c": "santa",
+     "t": "Entonces... yo también te encontraré.",
+     "face": "happy"
+    },
+    {
+     "n": "Bajo la luz de la luna, sus ojos solo se veían el uno al otro."
+    },
+    {
+     "c": "perth",
+     "t": "¿Lo prometes?"
+    },
+    {
+     "n": "Santa le tendió la mano."
+    },
+    {
+     "c": "santa",
+     "t": "Lo prometo..."
+    },
+    {
+     "n": "Perth tomó su mano. Pasó una ráfaga de viento.",
+     "cg": "cg_promise",
+     "video": "video/promise.mp4"
+    },
+    {
+     "n": "Y en ese viento... el destino de los dos reyes se acercaba a su fin."
+    },
+    {
+     "n": "Pero... su amor no tendría fin.",
+     "cg": null
+    }
+   ]
+  },
+  "e3s3": {
+   "title": "El último amanecer",
+   "bg": "war",
+   "bgm": "music/tension.mp3",
+   "lines": [
+    {
+     "n": "Una mañana.",
+     "hide": "all"
+    },
+    {
+     "n": "Un día de nubes oscuras y pesadas.",
+     "sfx": "sfx/thunder.mp3"
+    },
+    {
+     "n": "En la gran explanada frente al palacio del Reino de Sukumpantanasam, los soldados formaban filas."
+    },
+    {
+     "n": "Perth Thanapon Sukumpantanasam permanecía en silencio. A su lado, Santa Pongsapak Oudompoch.",
+     "show": {
+      "perth": "left",
+      "santa": "right"
+     }
+    },
+    {
+     "n": "Sus rostros estaban serenos. Pero... su decisión ya estaba tomada."
+    },
+    {
+     "n": "Desde lejos resonó el sonido de cascos. El Rey del Reino de Darkenval.",
+     "sfx": "sfx/footsteps.mp3"
+    },
+    {
+     "n": "Avanzó despacio a caballo, con miles de soldados detrás.",
+     "show": {
+      "perth": "left",
+      "darkenval": "center",
+      "santa": "right"
+     }
+    },
+    {
+     "n": "Sonrió."
+    },
+    {
+     "c": "darkenval",
+     "t": "Así que... supongo que me diréis vuestra respuesta..."
+    },
+    {
+     "n": "Los ojos de Perth eran fríos."
+    },
+    {
+     "c": "perth",
+     "t": "Sí...",
+     "face": "angry"
+    },
+    {
+     "n": "Santa estaba muy cerca, al lado de Perth."
+    },
+    {
+     "c": "darkenval",
+     "t": "¿Entregaréis vuestro reino..."
+    },
+    {
+     "n": "Por un momento, todo quedó en silencio."
+    },
+    {
+     "c": "perth",
+     "t": "No podemos entregarlo..."
+    },
+    {
+     "n": "Los ojos del Rey de Darkenval se entrecerraron."
+    },
+    {
+     "c": "darkenval",
+     "t": "¿Entonces...?"
+    },
+    {
+     "c": "santa",
+     "t": "Nuestra respuesta es solo una..."
+    },
+    {
+     "n": "Perth miró a Santa. Santa le devolvió la mirada."
+    },
+    {
+     "n": "No había miedo en los ojos de ninguno. Solo amor.",
+     "faces": {
+      "perth": "happy",
+      "santa": "happy"
+     }
+    },
+    {
+     "c": "perth",
+     "t": "Nosotros... moriremos. Pero no hagas daño a nuestro pueblo."
+    },
+    {
+     "n": "Los soldados quedaron atónitos."
+    },
+    {
+     "n": "El Rey de Darkenval se rió."
+    },
+    {
+     "c": "darkenval",
+     "t": "Muy bien. ¿Pero de verdad queréis morir vosotros dos?"
+    },
+    {
+     "c": "santa",
+     "t": "No..."
+    },
+    {
+     "c": "santa",
+     "t": "Pero... no podemos entregar nuestros reinos..."
+    },
+    {
+     "c": "perth",
+     "t": "Esta gente es nuestra responsabilidad...",
+     "face": "angry"
+    },
+    {
+     "n": "El Rey de Darkenval sonrió con frialdad."
+    },
+    {
+     "c": "darkenval",
+     "t": "Entonces estáis listos para morir..."
+    },
+    {
+     "n": "Perth se volvió hacia Santa.",
+     "hide": [
+      "darkenval"
+     ],
+     "show": {
+      "perth": "left",
+      "santa": "right"
+     }
+    },
+    {
+     "c": "perth",
+     "t": "Santa..."
+    },
+    {
+     "c": "santa",
+     "t": "¿Sí?",
+     "face": "happy"
+    },
+    {
+     "c": "perth",
+     "t": "En nuestra próxima vida... nos volveremos a encontrar."
+    },
+    {
+     "n": "Las lágrimas brillaban en los ojos de Santa. Pero sonreía.",
+     "face": "sad"
+    },
+    {
+     "c": "santa",
+     "t": "Te encontraré..."
+    },
+    {
+     "c": "perth",
+     "t": "Yo también..."
+    },
+    {
+     "q": "Sus manos se encuentran...",
+     "choice": [
+      {
+       "t": "🤝 Agarrarla y no soltarla nunca",
+       "love": 2,
+       "flag": "e3_hold",
+       "lines": [
+        {
+         "n": "Perth entrelazó sus dedos con los de Santa. Pasara lo que pasara, no lo soltaría."
+        }
+       ]
+      },
+      {
+       "t": "👑 Erguirse como reyes",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Hombro con hombro, los dos reyes alzaron la cabeza."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sus manos se aferraban con fuerza.",
+     "cg": "cg_last_stand",
+     "video": "video/last_stand.mp4"
+    },
+    {
+     "n": "El Rey de Darkenval alzó la mano."
+    },
+    {
+     "c": "darkenval",
+     "t": "Al ataque.",
+     "offstage": true,
+     "sfx": "sfx/thunder.mp3"
+    },
+    {
+     "n": "Los soldados cargaron hacia delante."
+    },
+    {
+     "n": "Pero... Perth solo apretó más fuerte la mano de Santa."
+    },
+    {
+     "c": "santa",
+     "t": "Perth..."
+    },
+    {
+     "c": "perth",
+     "t": "¿Sí?"
+    },
+    {
+     "c": "santa",
+     "t": "Te quiero..."
+    },
+    {
+     "c": "perth",
+     "t": "Yo también te quiero...",
+     "love": 1
+    },
+    {
+     "n": "En ese momento... los soldados los alcanzaron."
+    },
+    {
+     "n": "Las espadas destellaron.",
+     "sfx": "sfx/sword.mp3",
+     "bgm": ""
+    },
+    {
+     "n": "Y entonces..."
+    },
+    {
+     "n": "El rojo cayó sobre la tierra."
+    },
+    {
+     "n": "Las manos de Perth y Santa no se soltaron hasta el último instante.",
+     "bgm": "music/title.mp3"
+    },
+    {
+     "n": "Pasó una ráfaga de viento."
+    },
+    {
+     "n": "Aquel día... los dos reyes murieron.",
+     "hide": "all"
+    },
+    {
+     "n": "Pero..."
+    },
+    {
+     "n": "Su amor nunca terminó.",
+     "sfx": "sfx/sparkle.mp3",
+     "cg": null
+    },
+    {
+     "end": "ep3"
+    }
+   ]
+  },
+  "e4s1": {
+   "title": "Sukumpantanasam Group",
+   "bg": "city",
+   "bgm": "music/palace_morning.mp3",
+   "free": true,
+   "lines": [
+    {
+     "n": "Pasó mucho tiempo...",
+     "hide": "all"
+    },
+    {
+     "n": "Y comenzó una nueva vida.",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "n": "Una ciudad enorme."
+    },
+    {
+     "n": "Rascacielos, ruido de coches, multitudes..."
+    },
+    {
+     "n": "En esa ciudad se alzaba la empresa más famosa."
+    },
+    {
+     "n": "Sukumpantanasam Group."
+    },
+    {
+     "n": "Su CEO: Perth Thanapon Sukumpantanasam.",
+     "show": {
+      "perthm": "center"
+     }
+    },
+    {
+     "n": "Un CEO joven, pero muy exitoso."
+    },
+    {
+     "n": "Todos los empleados lo respetaban."
+    },
+    {
+     "n": "Una mañana.",
+     "bg": "ceo_office"
+    },
+    {
+     "n": "En la gran oficina de Perth se celebraba una reunión."
+    },
+    {
+     "n": "Su secretario le trajo un archivo de diseño.",
+     "show": {
+      "perthm": "left",
+      "sec2": "right"
+     },
+     "sfx": "sfx/footsteps.mp3"
+    },
+    {
+     "c": "sec2",
+     "t": "Jefe... por favor, revise este diseño de proyecto..."
+    },
+    {
+     "n": "Perth tomó el archivo."
+    },
+    {
+     "c": "perthm",
+     "t": "¿De qué diseñador es?"
+    },
+    {
+     "c": "sec2",
+     "t": "Santa Pongsapak Oudompoch."
+    },
+    {
+     "n": "Por un momento, Perth se quedó callado.",
+     "bgm": ""
+    },
+    {
+     "c": "perthm",
+     "t": "¿Santa...?"
+    },
+    {
+     "n": "No sabía por qué..."
+    },
+    {
+     "n": "pero en cuanto oyó ese nombre, su corazón latió un poco más rápido.",
+     "bgm": "music/sunset_love.mp3",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "q": "¿Qué hace Perth?",
+     "choice": [
+      {
+       "t": "💓 Susurrar el nombre una vez más",
+       "love": 2,
+       "flag": "e4_name",
+       "lines": [
+        {
+         "c": "perthm",
+         "t": "Santa... Pongsapak..."
+        },
+        {
+         "n": "El nombre se sintió cálido en sus labios, como algo que hubiera dicho mil veces."
+        }
+       ]
+      },
+      {
+       "t": "📁 Abrir el archivo enseguida",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Perth se sacudió la extraña sensación y se centró en el archivo."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Perth abrió el diseño."
+    },
+    {
+     "n": "Un diseño de proyecto de una belleza extraordinaria."
+    },
+    {
+     "n": "La distribución del edificio, el concepto de iluminación, el paisaje... todo era perfecto."
+    },
+    {
+     "c": "perthm",
+     "t": "Este diseño..."
+    },
+    {
+     "n": "dijo en voz baja."
+    },
+    {
+     "c": "perthm",
+     "t": "Es precioso..."
+    },
+    {
+     "n": "El secretario sonrió."
+    },
+    {
+     "c": "sec2",
+     "t": "Sí, jefe... ahora mismo es el diseñador más famoso de la ciudad..."
+    },
+    {
+     "n": "Perth cerró el archivo."
+    },
+    {
+     "c": "perthm",
+     "t": "Quiero conocerlo..."
+    },
+    {
+     "c": "sec2",
+     "t": "¿Organizo una reunión, jefe?"
+    },
+    {
+     "n": "Perth asintió."
+    },
+    {
+     "c": "perthm",
+     "t": "Sí, hazlo..."
+    },
+    {
+     "n": "Una semana después.",
+     "bg": "city",
+     "hide": "all"
+    },
+    {
+     "n": "Alguien estaba de pie frente al edificio de Sukumpantanasam Group."
+    },
+    {
+     "n": "Santa Pongsapak Oudompoch.",
+     "show": {
+      "santam": "center"
+     }
+    },
+    {
+     "n": "Ahora, el diseñador de proyectos más famoso de la ciudad."
+    },
+    {
+     "n": "Santa respiró hondo."
+    },
+    {
+     "c": "santam",
+     "t": "Una reunión con el CEO..."
+    },
+    {
+     "n": "No sabía por qué..."
+    },
+    {
+     "n": "pero su corazón latía un poco rápido."
+    }
+   ]
+  },
+  "e4s2": {
+   "title": "¿Nos conocimos antes?",
+   "bg": "ceo_office",
+   "bgm": "music/garden_day.mp3",
+   "lines": [
+    {
+     "n": "Un poco más tarde... en la oficina de Perth.",
+     "hide": "all",
+     "show": {
+      "perthm": "left",
+      "sec2": "right"
+     }
+    },
+    {
+     "n": "El secretario llamó a la puerta.",
+     "sfx": "sfx/knock.mp3"
+    },
+    {
+     "c": "sec2",
+     "t": "Jefe... el diseñador ha llegado..."
+    },
+    {
+     "c": "perthm",
+     "t": "Que pase..."
+    },
+    {
+     "n": "La puerta se abrió lentamente.",
+     "sfx": "sfx/door.mp3",
+     "hide": [
+      "sec2"
+     ]
+    },
+    {
+     "n": "Santa entró.",
+     "show": {
+      "perthm": "left",
+      "santam": "right"
+     }
+    },
+    {
+     "n": "En ese momento...",
+     "bgm": ""
+    },
+    {
+     "n": "Los ojos de Perth fueron directos a Santa. Santa también miraba a Perth.",
+     "cg": "cg_office_meet",
+     "video": "video/office_meet.mp4",
+     "bgm": "music/sunset_love.mp3"
+    },
+    {
+     "n": "Por un momento... fue como si el tiempo se detuviera."
+    },
+    {
+     "n": "El corazón de Perth se aceleró de repente."
+    },
+    {
+     "n": "Y en el pecho de Santa también surgió un sentimiento que no podía explicar."
+    },
+    {
+     "n": "«A este hombre... yo...»",
+     "think": true
+    },
+    {
+     "n": "«...en algún lugar, hace mucho...»",
+     "think": true
+    },
+    {
+     "n": "«...siento que ya lo conocía...»",
+     "think": true,
+     "cg": null
+    },
+    {
+     "n": "Perth habló primero."
+    },
+    {
+     "c": "perthm",
+     "t": "Por favor, siéntese, Khun San... Santa..."
+    },
+    {
+     "n": "Santa se sentó. Perth hojeó el archivo."
+    },
+    {
+     "c": "perthm",
+     "t": "Este diseño... ¿lo hiciste tú?"
+    },
+    {
+     "n": "Santa asintió."
+    },
+    {
+     "c": "santam",
+     "t": "Sí, lo hice yo..."
+    },
+    {
+     "n": "Perth miró a Santa directamente."
+    },
+    {
+     "c": "perthm",
+     "t": "Es precioso..."
+    },
+    {
+     "n": "Santa sonrió, algo tímido."
+    },
+    {
+     "c": "santam",
+     "t": "Gracias..."
+    },
+    {
+     "c": "perthm",
+     "t": "Tu nombre..."
+    },
+    {
+     "c": "santam",
+     "t": "Santa Pongsapak Oudompoch."
+    },
+    {
+     "c": "perthm",
+     "t": "Santa..."
+    },
+    {
+     "n": "No sabía por qué... pero al decir ese nombre, una ternura floreció en su corazón.",
+     "love": 1
+    },
+    {
+     "n": "Santa también miraba a Perth."
+    },
+    {
+     "q": "Perth quiere preguntar algo...",
+     "choice": [
+      {
+       "t": "💬 Preguntarle con sinceridad",
+       "love": 2,
+       "flag": "e4_ask",
+       "lines": []
+      },
+      {
+       "t": "🙂 Dudar... y luego preguntar",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Perth dudó, tamborileando sobre el archivo... pero las palabras no se quedaron dentro."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "c": "perthm",
+     "t": "¿Tú... sientes que ya nos conocíamos?"
+    },
+    {
+     "n": "Santa se sorprendió."
+    },
+    {
+     "c": "santam",
+     "t": "¿Usted también lo siente, CEO?"
+    },
+    {
+     "n": "Perth sonrió en silencio."
+    },
+    {
+     "c": "perthm",
+     "t": "Sí..."
+    },
+    {
+     "n": "Santa respiró hondo."
+    },
+    {
+     "c": "santam",
+     "t": "Yo también...",
+     "love": 1
+    },
+    {
+     "n": "El silencio llenó la oficina."
+    },
+    {
+     "n": "Pero... en el corazón de ambos, un amor de una vida pasada despertaba poco a poco.",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "n": "La reunión terminó."
+    },
+    {
+     "n": "Santa recogió sus archivos y se dispuso a levantarse."
+    },
+    {
+     "c": "santam",
+     "t": "Entonces me retiro, CEO..."
+    },
+    {
+     "c": "perthm",
+     "t": "De acuerdo."
+    },
+    {
+     "n": "Santa caminó hacia la puerta. Pero..."
+    },
+    {
+     "n": "una palabra escapó de los labios de Perth."
+    },
+    {
+     "c": "perthm",
+     "t": "Santa..."
+    },
+    {
+     "n": "Santa se detuvo y miró atrás."
+    },
+    {
+     "c": "santam",
+     "t": "¿Sí...?"
+    },
+    {
+     "n": "Por un momento, Perth no encontró las palabras. No sabía por qué... pero no quería que Santa se fuera."
+    },
+    {
+     "c": "perthm",
+     "t": "Este proyecto... quiero que te encargues tú."
+    },
+    {
+     "n": "Santa se sorprendió un poco."
+    },
+    {
+     "c": "santam",
+     "t": "¿De verdad, CEO?"
+    },
+    {
+     "q": "Perth responde...",
+     "choice": [
+      {
+       "t": "🤍 «Me gusta mucho tu diseño...»",
+       "love": 2,
+       "flag": "e4_like",
+       "lines": [
+        {
+         "n": "Perth asintió, sosteniendo la mirada de Santa un poco más de lo que pretendía."
+        },
+        {
+         "c": "perthm",
+         "t": "Me gusta tu diseño..."
+        }
+       ]
+      },
+      {
+       "t": "📄 «Está decidido».",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Perth asintió."
+        },
+        {
+         "c": "perthm",
+         "t": "Está decidido. Me gusta tu diseño..."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Santa sonrió."
+    },
+    {
+     "c": "santam",
+     "t": "Gracias..."
+    },
+    {
+     "n": "Perth miraba a Santa sin darse cuenta. Santa abrió la puerta y salió.",
+     "sfx": "sfx/door.mp3",
+     "hide": [
+      "santam"
+     ],
+     "show": {
+      "perthm": "center"
+     }
+    },
+    {
+     "n": "Cuando la puerta se cerró..."
+    },
+    {
+     "c": "perthm",
+     "t": "Santa..."
+    },
+    {
+     "n": "Solo ese nombre quedó en sus labios."
+    },
+    {
+     "n": "Mientras tanto... fuera del edificio.",
+     "bg": "city",
+     "hide": "all",
+     "show": {
+      "santam": "center"
+     }
+    },
+    {
+     "n": "Santa salió. Su corazón latía un poco rápido."
+    },
+    {
+     "c": "santam",
+     "t": "Perth..."
+    },
+    {
+     "n": "No sabía por qué... pero ese nombre no dejaba de dar vueltas en su mente."
+    },
+    {
+     "n": "Santa respiró hondo."
+    },
+    {
+     "c": "santam",
+     "t": "Solo es un CEO..."
+    },
+    {
+     "n": "Pero... una extraña sensación permanecía en su pecho."
+    }
+   ]
+  },
+  "e4s3": {
+   "title": "El mismo sueño",
+   "bg": "bedroom_night",
+   "bgm": "music/title.mp3",
+   "lines": [
+    {
+     "n": "Esa noche.",
+     "hide": "all"
+    },
+    {
+     "n": "Perth dormía en su casa."
+    },
+    {
+     "n": "Mientras dormía... lo vio en un sueño. Una gran llanura.",
+     "bg": "border_field",
+     "bgm": "music/tension.mp3"
+    },
+    {
+     "n": "Soldados..."
+    },
+    {
+     "n": "El choque de espadas...",
+     "sfx": "sfx/sword.mp3"
+    },
+    {
+     "n": "Y entonces... una persona, de pie en una luz tenue.",
+     "show": {
+      "santa": "center"
+     }
+    },
+    {
+     "c": "santa",
+     "t": "Perth..."
+    },
+    {
+     "n": "En el sueño, Perth lo miró."
+    },
+    {
+     "c": "perth",
+     "t": "¿Santa...?",
+     "offstage": true
+    },
+    {
+     "n": "Justo cuando iba a acercarse..."
+    },
+    {
+     "n": "«¡BOOM!» Estalló el estruendo de la guerra.",
+     "sfx": "sfx/thunder.mp3",
+     "hide": "all"
+    },
+    {
+     "n": "Perth despertó sobresaltado en la cama.",
+     "bg": "bedroom_night",
+     "show": {
+      "perthm": "center"
+     },
+     "bgm": ""
+    },
+    {
+     "c": "perthm",
+     "t": "¡¡¡Shia!!!..."
+    },
+    {
+     "n": "Su corazón latía con fuerza."
+    },
+    {
+     "n": "Perth se frotó la cara con la mano."
+    },
+    {
+     "c": "perthm",
+     "t": "¿Qué clase de sueño es este...? ¿Por qué lo sigo teniendo? Uf..."
+    },
+    {
+     "n": "Pero... un nombre de ese sueño se quedó en su mente.",
+     "bgm": "music/sunset_love.mp3"
+    },
+    {
+     "c": "perthm",
+     "t": "Santa..."
+    },
+    {
+     "n": "Esa misma noche... en casa de Santa. Santa también dormía.",
+     "hide": "all"
+    },
+    {
+     "n": "En su sueño... un gran palacio. Luz de luna.",
+     "bg": "balcony_night"
+    },
+    {
+     "n": "Y entonces... una persona.",
+     "show": {
+      "perth": "center"
+     }
+    },
+    {
+     "c": "perth",
+     "t": "Santa..."
+    },
+    {
+     "n": "En el sueño, Santa respondió."
+    },
+    {
+     "c": "santa",
+     "t": "Perth...",
+     "offstage": true
+    },
+    {
+     "n": "Dos personas, de la mano. Pero...",
+     "show": {
+      "perth": "left",
+      "santa": "right"
+     }
+    },
+    {
+     "n": "Rojo...",
+     "bg": "war",
+     "sfx": "sfx/thunder.mp3"
+    },
+    {
+     "n": "Soldados..."
+    },
+    {
+     "n": "Santa despertó sobresaltado.",
+     "bg": "bedroom_night",
+     "hide": "all",
+     "show": {
+      "santam": "center"
+     }
+    },
+    {
+     "c": "santam",
+     "t": "¡¡Ah!!... ¿Por qué lo sueño una y otra vez?"
+    },
+    {
+     "n": "Se llevó una mano al pecho. Su corazón iba a toda prisa."
+    },
+    {
+     "c": "santam",
+     "t": "Perth..."
+    },
+    {
+     "n": "No sabía por qué... pero ese nombre se acomodó suavemente en su corazón.",
+     "love": 1
+    },
+    {
+     "n": "Esa noche... dos personas dormían en lugares distintos.",
+     "hide": "all"
+    },
+    {
+     "n": "Pero... en los sueños de ambos aparecían los mismos nombres.",
+     "cg": "cg_same_dream",
+     "video": "video/same_dream.mp4"
+    },
+    {
+     "n": "Perth... Santa...",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "n": "Un amor del pasado volvía poco a poco.",
+     "cg": null
+    },
+    {
+     "end": "ep4"
     }
    ]
   },
