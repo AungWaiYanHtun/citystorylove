@@ -243,6 +243,11 @@
   .ef-grid img{width:100%;height:100%;object-fit:cover}
   .ef-grid small{position:absolute;left:0;right:0;bottom:0;padding:6px;font-size:11px;background:linear-gradient(transparent,#000a)}
   .ef-log p{margin:0 0 12px;line-height:1.8;font-size:14px}.ef-log b{color:#f0d39b;display:block;font-size:12px}
+  .ef-load{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 34px calc(70px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(8,4,16,.15) 30%,rgba(8,4,16,.75) 62%,rgba(8,4,16,.98) 85%)}
+  .ef-load .ef-logo{margin-bottom:26px}.ef-load .pb{width:100%;max-width:300px;height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+  .ef-load .pb i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#ff9cc6,#f0d39b);box-shadow:0 0 10px #f0d39b;transition:width .25s}
+  .ef-load p{margin:12px 0 0;color:#f0d39b;font-weight:800;letter-spacing:2px;font-size:14px}
+  .ef-pick>div{max-width:340px}.ef-pick .ef-langs{margin-top:14px}.ef-pick .ef-langs button{padding:14px 10px;font-size:15px}
   .ef-langs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .ef-langs button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:10px;font-weight:800;font-size:14px}
   .ef-langs button.on{background:linear-gradient(115deg,#fff0c4,#e3b45a);color:#1b1204;border-color:transparent}
@@ -806,7 +811,7 @@
   function achievements() {
     page(t("awards"), t("awards_sub", { n: P.ach.length, m: ACH.length }), ACH.map((a) => `<div class="ef-card ${P.ach.includes(a.id) ? "" : "lock"}"><div style="font-size:34px;width:52px;text-align:center;${P.ach.includes(a.id) ? "" : "filter:grayscale(1);opacity:.5"}">${a.icon}</div><div class="t"><b>${esc(t(a.name))}</b><small>${esc(t(a.desc, { n: S.trueLove }))}</small></div><div class="ef-chip">+${a.coins} 🪙</div></div>`).join(""));
   }
-  function setLang(l) {
+  function setLang(l, quiet) {
     if (l === LANG) return;
     haptic("medium");
     P.settings.lang = l; pickLang(l); save();
@@ -823,8 +828,8 @@
         ui.name.textContent = c ? c.name : ""; ui.text.textContent = cur.t ?? cur.n; run.full = ui.text.textContent;
       }
       clearLayer(); topBar(true);
-    } else home();
-    settings();
+    } else if (!quiet) home();
+    if (!quiet) settings();
   }
   function settings() {
     const s = P.settings;
@@ -861,7 +866,30 @@
     if (!ui.wrap) build();
     ui.wrap.hidden = false; document.body.classList.add("ef-open");
     try { tg?.expand?.(); tg?.disableVerticalSwipes?.(); } catch {}
-    home(); syncFromServer();
+    loading().then(langPick).then(() => { home(); syncFromServer(); });
+  }
+  /* loading screen → language popup → title menu */
+  function loading() {
+    return new Promise((done) => {
+      run = null; clearLayer(); hideChar("all"); setCg(null); ui.box.hidden = true; ui.top.innerHTML = "";
+      setBg(S.cover, true, true);
+      const d = layer(`<div class="ef-logo"><b>${esc(S.title)}</b><span>${esc(S.subtitle.toUpperCase())}</span></div><div class="pb"><i></i></div><p>Loading... <span>0</span>%</p>`, "ef-load");
+      const bar = $(".pb i", d), num = $("p span", d);
+      const imgs = [`bg/${S.cover}.webp`, ...Object.values(S.chars).map((c) => c.img).filter(Boolean), ...["hall", "oudompoch_garden", "sunset_garden", "balcony"].map((b) => `bg/${b}.webp`)];
+      let n = 0, shown = 0; const total = imgs.length, t0 = Date.now();
+      const paint = (v) => { bar.style.width = v + "%"; num.textContent = v; };
+      const tick = setInterval(() => { const real = Math.round((n / total) * 100), time = Math.min(100, Math.round((Date.now() - t0) / 14));
+        shown = Math.min(real, time, 100); if (Date.now() - t0 > 7000) shown = 100; paint(shown);
+        if (shown >= 100) { clearInterval(tick); setTimeout(() => { d.remove(); done(); }, 250); } }, 60);
+      imgs.forEach((src) => { const i = new Image(); i.onload = i.onerror = () => n++; i.src = A + src; });
+    });
+  }
+  function langPick() {
+    return new Promise((done) => {
+      const avail = LANGS.filter((l) => window.VN_STORIES[l.id]);
+      const d = layer(`<div><h4>🌐 Language</h4><p>ဘာသာစကား ရွေးပါ · Выберите язык · Elige idioma</p><div class="ef-langs">${avail.map((l) => `<button data-lang="${l.id}" class="${l.id === LANG ? "on" : ""}">${l.flag} ${l.name}</button>`).join("")}</div></div>`, "ef-dlg ef-pick");
+      d.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => { haptic(); P.settings.lang = b.dataset.lang; setLang(b.dataset.lang, true); save(); d.remove(); done(); }));
+    });
   }
   function close() {
     if (run) snapshotResume();
