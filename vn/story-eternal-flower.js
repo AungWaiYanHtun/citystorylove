@@ -255,7 +255,7 @@
           L("santa", "You, Your Majesty..."),
           N("Perth's heart raced completely out of rhythm."),
           L("perth", "Santa..."),
-          N("Before he knew it, Perth had pulled Santa into his arms.", { cg: "cg_hug", sfx: "sfx/sparkle.mp3" }),
+          N("Before he knew it, Perth had pulled Santa into his arms.", { cg: "cg_hug", video: "video/hug.mp4" }),
           L("santa", "...Perth?"),
           L("perth", "Just for a moment... let me stay like this."),
           N("Santa's arms slowly wrapped around Perth's back, holding him just as tightly.", { love: 1 }),
@@ -373,7 +373,7 @@
           L("perth", "Then... promise?"),
           N("Santa held out his hand."),
           L("santa", "Promise..."),
-          N("Perth took his hand.", { cg: "cg_promise", sfx: "sfx/sparkle.mp3" }),
+          N("Perth took his hand.", { cg: "cg_promise", video: "video/promise.mp4" }),
           N("Their hands joined softly together."),
           { ifEver: "gift_lotus", lines: [
             N("Perth remembered the lotus Santa had given him. It still bloomed in a bowl in his study."),
@@ -603,7 +603,7 @@
         title: "A Thousand Years Ago", extra: true, req: {"hearts": 12}, bg: "balcony_night", bgm: "music/garden_day.mp3",
         lines: [
           N("Sometimes, in dreams, Perth saw a river he had never visited.", { hide: "all" }),
-          N("And a face he had always known.", { cg: "cg_flashback" }),
+          N("And a face he had always known.", { cg: "cg_flashback", video: "video/flashback.mp4" }),
           N("A thousand years ago..."),
           N("Two young men without crowns sat beneath a tree of glowing lotuses."),
           L("santa", "Promise me... in every life, we'll find each other."),

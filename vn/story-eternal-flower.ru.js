@@ -724,7 +724,7 @@
     {
      "n": "Сам не заметив как, Перт заключил Санту в объятия.",
      "cg": "cg_hug",
-     "sfx": "sfx/sparkle.mp3"
+     "video": "video/hug.mp4"
     },
     {
      "c": "santa",
@@ -1142,7 +1142,7 @@
     {
      "n": "Перт взял его за руку.",
      "cg": "cg_promise",
-     "sfx": "sfx/sparkle.mp3"
+     "video": "video/promise.mp4"
     },
     {
      "n": "Их руки нежно соединились."
@@ -1894,7 +1894,8 @@
     },
     {
      "n": "И лицо, которое знал всегда.",
-     "cg": "cg_flashback"
+     "cg": "cg_flashback",
+     "video": "video/flashback.mp4"
     },
     {
      "n": "Тысячу лет назад..."

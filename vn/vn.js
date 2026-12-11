@@ -631,14 +631,14 @@
     return new Promise((done) => {
       const M = (window.VN_MINI || {})[LANG] || (window.VN_MINI || {}).en || {};
       const d = layer(`<div class="ef-mini"></div>`, "ef-dlg"), box = $(".ef-mini", d);
-      const finish = (win) => { box.innerHTML = `<div style="font-size:46px">${win ? "🏆" : "💫"}</div><h4>${t(win ? "mini_win" : "mini_lose")}</h4><button class="ef-btn gold">${t("mini_go")}</button>`; haptic(win ? "heavy" : "medium");
+      const finish = (win) => { if (win) media.play("sfx", "sfx/sparkle.mp3"); box.innerHTML = `<div style="font-size:46px">${win ? "🏆" : "💫"}</div><h4>${t(win ? "mini_win" : "mini_lose")}</h4><button class="ef-btn gold">${t("mini_go")}</button>`; haptic(win ? "heavy" : "medium");
         $("button", box).onclick = () => { d.remove(); done(win); }; };
       if (kind === "sword") {
         let round = 0, hits = 0, pos = 0, dir = 1, raf, zone;
         const draw = () => { box.innerHTML = `<small>⚔️ ${t("mini_sword")}</small><h4>${t("mini_sword_p")}</h4><div class="ef-bar"><i class="z"></i><i class="m"></i></div><p>${"❤️".repeat(hits)}${"🤍".repeat(round - hits)} · ${round}/5</p><button class="ef-btn gold">🗡️ ${t("mini_strike")}</button>`;
           zone = 30 + Math.random() * 45; $(".z", box).style.cssText = `left:${zone}%;width:16%`; $("button", box).onclick = strike; };
         const tick = () => { pos += dir * (1.1 + round * 0.35); if (pos > 100 || pos < 0) { dir *= -1; pos = Math.max(0, Math.min(100, pos)); } const m = $(".m", box); if (m) m.style.left = pos + "%"; raf = requestAnimationFrame(tick); };
-        const strike = () => { const hit = pos >= zone && pos <= zone + 16; if (hit) hits++; round++; haptic(hit ? "heavy" : "light"); toast(hit ? "⚔️ " + t("mini_hit") : "🛡️ " + t("mini_miss"));
+        const strike = () => { const hit = pos >= zone && pos <= zone + 16; if (hit) { hits++; media.play("sfx", "sfx/sword.mp3"); } round++; haptic(hit ? "heavy" : "light"); toast(hit ? "⚔️ " + t("mini_hit") : "🛡️ " + t("mini_miss"));
           if (round >= 5) { cancelAnimationFrame(raf); return finish(hits >= 3); } draw(); };
         draw(); tick();
       } else if (kind === "letter") {

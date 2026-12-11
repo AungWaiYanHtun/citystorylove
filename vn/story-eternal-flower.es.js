@@ -724,7 +724,7 @@
     {
      "n": "Sin darse cuenta, Perth atrajo a Santa entre sus brazos.",
      "cg": "cg_hug",
-     "sfx": "sfx/sparkle.mp3"
+     "video": "video/hug.mp4"
     },
     {
      "c": "santa",
@@ -1142,7 +1142,7 @@
     {
      "n": "Perth tomó su mano.",
      "cg": "cg_promise",
-     "sfx": "sfx/sparkle.mp3"
+     "video": "video/promise.mp4"
     },
     {
      "n": "Sus manos se unieron con ternura."
@@ -1894,7 +1894,8 @@
     },
     {
      "n": "Y un rostro que siempre había conocido.",
-     "cg": "cg_flashback"
+     "cg": "cg_flashback",
+     "video": "video/flashback.mp4"
     },
     {
      "n": "Hace mil años..."
