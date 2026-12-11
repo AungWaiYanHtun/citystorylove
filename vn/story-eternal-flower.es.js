@@ -142,6 +142,34 @@
    "name": "El mismo sueño"
   },
   {
+   "id": "coffee_shop",
+   "name": "La cafetería"
+  },
+  {
+   "id": "cg_coffee_date",
+   "name": "Café para dos"
+  },
+  {
+   "id": "city_park",
+   "name": "El parque de la ciudad"
+  },
+  {
+   "id": "cg_starry_walk",
+   "name": "Bajo las estrellas"
+  },
+  {
+   "id": "cg_palace_memory",
+   "name": "Un recuerdo de otra vida"
+  },
+  {
+   "id": "santa_apartment",
+   "name": "El apartamento de Santa"
+  },
+  {
+   "id": "cg_forever",
+   "name": "Para siempre"
+  },
+  {
    "id": "cg_kiss",
    "name": "El primer beso"
   }
@@ -194,8 +222,22 @@
   {
    "id": "ep5",
    "title": "Episodio 5",
-   "name": "Próximamente...",
-   "soon": true
+   "name": "Café para dos",
+   "scenes": [
+    "e5s1",
+    "e5s2",
+    "e5s3"
+   ]
+  },
+  {
+   "id": "ep6",
+   "title": "Episodio 6 · Final",
+   "name": "Para siempre",
+   "scenes": [
+    "e6s1",
+    "e6s2",
+    "e6s3"
+   ]
   }
  ],
  "scenes": {
@@ -3258,6 +3300,777 @@
     },
     {
      "end": "ep4"
+    }
+   ]
+  },
+  "e5s1": {
+   "title": "El nombre en el expediente",
+   "bg": "ceo_office",
+   "bgm": "music/palace_morning.mp3",
+   "free": true,
+   "lines": [
+    {
+     "n": "A la mañana siguiente.",
+     "hide": "all"
+    },
+    {
+     "n": "En el edificio de Sukumpantanasam Group, todos estaban ocupados."
+    },
+    {
+     "n": "En la oficina del CEO estaba sentado Perth Thanapon Sukumpantanasam.",
+     "show": {
+      "perthm": "center"
+     }
+    },
+    {
+     "n": "Frente a él había un expediente. En la portada, un nombre..."
+    },
+    {
+     "n": "Santa Pongsapak Oudompoch.",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "c": "perthm",
+     "t": "Santa..."
+    },
+    {
+     "n": "Ese nombre no dejaba de darle vueltas en la cabeza.",
+     "think": true
+    },
+    {
+     "n": "Justo entonces, llamaron a la puerta.",
+     "sfx": "sfx/knock.mp3"
+    },
+    {
+     "c": "perthm",
+     "t": "Adelante..."
+    },
+    {
+     "n": "La puerta se abrió y Santa entró en la oficina.",
+     "sfx": "sfx/door.mp3",
+     "show": {
+      "perthm": "left",
+      "santam": "right"
+     }
+    },
+    {
+     "n": "Los ojos de Perth fueron directos a Santa. Santa le devolvió la mirada."
+    },
+    {
+     "n": "Por alguna razón... cada vez que se veían, sus corazones latían un poco más rápido.",
+     "love": 1
+    },
+    {
+     "c": "santam",
+     "t": "CEO... vengo a la reunión..."
+    },
+    {
+     "q": "¿Cómo lo recibe Perth?",
+     "choice": [
+      {
+       "t": "☕ Levantarse y apartarle una silla",
+       "love": 2,
+       "flag": "e5_chair",
+       "lines": [
+        {
+         "n": "Perth se levantó y le apartó la silla él mismo. Santa parpadeó, sorprendido."
+        },
+        {
+         "c": "perthm",
+         "t": "Siéntate, por favor."
+        }
+       ]
+      },
+      {
+       "t": "📁 Asentir y señalar la silla",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Perth asintió."
+        },
+        {
+         "c": "perthm",
+         "t": "Siéntate..."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Santa se sentó. Perth abrió el expediente."
+    },
+    {
+     "c": "perthm",
+     "t": "Este proyecto... tu idea es buena..."
+    },
+    {
+     "c": "santam",
+     "t": "Gracias..."
+    }
+   ]
+  },
+  "e5s2": {
+   "title": "¿Tú también lo soñaste?",
+   "bg": "ceo_office",
+   "bgm": "music/garden_day.mp3",
+   "lines": [
+    {
+     "n": "Perth miró directamente a Santa.",
+     "show": {
+      "perthm": "left",
+      "santam": "right"
+     }
+    },
+    {
+     "c": "perthm",
+     "t": "¿Dormiste bien anoche?"
+    },
+    {
+     "c": "santam",
+     "t": "Mm... no, no mucho..."
+    },
+    {
+     "c": "perthm",
+     "t": "¿Por qué?"
+    },
+    {
+     "c": "santam",
+     "t": "Porque tuve un sueño..."
+    },
+    {
+     "n": "Los ojos de Perth se abrieron un poco."
+    },
+    {
+     "c": "perthm",
+     "t": "¿Qué sueño?"
+    },
+    {
+     "c": "santam",
+     "t": "Un gran palacio..."
+    },
+    {
+     "n": "Perth se quedó en silencio.",
+     "bgm": ""
+    },
+    {
+     "c": "santam",
+     "t": "Y luego... una guerra..."
+    },
+    {
+     "n": "El corazón de Perth dio un vuelco.",
+     "sfx": "sfx/thunder.mp3"
+    },
+    {
+     "c": "santam",
+     "t": "CEO... ¿qué pasa?"
+    },
+    {
+     "c": "perthm",
+     "t": "Yo... también tuve un sueño así...",
+     "bgm": "music/title.mp3"
+    },
+    {
+     "c": "santam",
+     "t": "¿De verdad?"
+    },
+    {
+     "c": "perthm",
+     "t": "Y... en ese sueño..."
+    },
+    {
+     "n": "Se detuvo un momento."
+    },
+    {
+     "c": "santam",
+     "t": "¿Qué pasó?"
+    },
+    {
+     "q": "Perth mira a Santa a los ojos...",
+     "choice": [
+      {
+       "t": "💗 Decirle la verdad: «Estabas tú»",
+       "love": 2,
+       "flag": "e5_truth",
+       "lines": [
+        {
+         "c": "perthm",
+         "t": "Estabas tú..."
+        }
+       ]
+      },
+      {
+       "t": "🤔 Dudar... y decirlo de todos modos",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Perth apartó la mirada y luego volvió a mirarlo."
+        },
+        {
+         "c": "perthm",
+         "t": "...Estabas tú."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "La oficina quedó en silencio. El corazón de Santa se aceleró.",
+     "cg": "cg_same_dream"
+    },
+    {
+     "c": "santam",
+     "t": "Yo también..."
+    },
+    {
+     "c": "perthm",
+     "t": "¿Qué?"
+    },
+    {
+     "c": "santam",
+     "t": "En mi sueño... te vi a ti, CEO...",
+     "love": 1
+    },
+    {
+     "c": "perthm",
+     "t": "Qué extraño, ¿verdad?...",
+     "cg": null
+    },
+    {
+     "c": "santam",
+     "t": "Sí..."
+    },
+    {
+     "c": "perthm",
+     "t": "Santa..."
+    },
+    {
+     "c": "santam",
+     "t": "¿Sí?"
+    },
+    {
+     "c": "perthm",
+     "t": "¿Estás libre?"
+    },
+    {
+     "c": "santam",
+     "t": "¿Por qué?"
+    },
+    {
+     "c": "perthm",
+     "t": "Vamos a tomar un café esta tarde..."
+    },
+    {
+     "q": "Santa se sonroja...",
+     "choice": [
+      {
+       "t": "😊 Sonreír y decir que sí",
+       "love": 2,
+       "flag": "e5_yes",
+       "lines": [
+        {
+         "n": "Santa sintió un poco de vergüenza. Pero sonrió."
+        },
+        {
+         "c": "santam",
+         "t": "Sí... vamos."
+        }
+       ]
+      },
+      {
+       "t": "📅 Mirar su agenda... y aceptar",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Santa miró su móvil y asintió con una pequeña sonrisa."
+        },
+        {
+         "c": "santam",
+         "t": "Sí... iré."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "La mirada de Perth se suavizó."
+    },
+    {
+     "n": "En ese momento, había algo que ninguno de los dos sabía aún.",
+     "hide": "all"
+    },
+    {
+     "n": "Un amor del pasado, escondido en sus sueños... volvía poco a poco.",
+     "sfx": "sfx/sparkle.mp3"
+    }
+   ]
+  },
+  "e5s3": {
+   "title": "Café para dos",
+   "bg": "coffee_shop",
+   "bgm": "music/sunset_love.mp3",
+   "lines": [
+    {
+     "n": "Atardecer. El horizonte de la ciudad brillaba precioso.",
+     "hide": "all"
+    },
+    {
+     "n": "Perth salió de la oficina, alto y tranquilo en su traje.",
+     "show": {
+      "perthm": "left"
+     }
+    },
+    {
+     "n": "Ya he elegido la cafetería...",
+     "think": true
+    },
+    {
+     "n": "Entonces vio a Santa entrar por la puerta de cristal... y su corazón se aceleró.",
+     "sfx": "sfx/door.mp3",
+     "show": {
+      "perthm": "left",
+      "santam": "right"
+     }
+    },
+    {
+     "n": "Pelo impecable, ropa perfecta... como uno de sus propios diseños."
+    },
+    {
+     "c": "perthm",
+     "t": "Santa..."
+    },
+    {
+     "c": "santam",
+     "t": "Perth..."
+    },
+    {
+     "n": "Se sentaron juntos. Entre el aroma del café y el ruido de la calle, hablaban sus corazones.",
+     "cg": "cg_coffee_date",
+     "video": "video/coffee_date.mp4"
+    },
+    {
+     "c": "perthm",
+     "t": "Este diseño de tu proyecto... ¿es tu estilo personal?"
+    },
+    {
+     "c": "santam",
+     "t": "Sí... hice este concepto para que fuera único para el cliente."
+    },
+    {
+     "q": "Perth vuelve a mirar el diseño...",
+     "choice": [
+      {
+       "t": "🌸 «Es como volver a encontrarte»",
+       "love": 2,
+       "flag": "e5_again",
+       "lines": [
+        {
+         "c": "perthm",
+         "t": "Es precioso... al mirarlo siento que te he vuelto a encontrar."
+        }
+       ]
+      },
+      {
+       "t": "👔 Elogiarlo como CEO",
+       "love": 1,
+       "lines": [
+        {
+         "c": "perthm",
+         "t": "Excelente trabajo. Al cliente le encantará."
+        },
+        {
+         "n": "Luego, más bajito, añadió: es como si te hubiera vuelto a encontrar."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Santa se rió, con el corazón un poco acelerado."
+    },
+    {
+     "c": "santam",
+     "t": "Me alegra que te guste... a mí también me asombra mirarte, Phi.",
+     "love": 1
+    },
+    {
+     "n": "El tiempo pasó volando. Al terminar el café, Perth se acercó a Santa."
+    },
+    {
+     "c": "perthm",
+     "t": "En nuestra próxima vida... nunca quiero soltarte."
+    },
+    {
+     "c": "santam",
+     "t": "Yo también... igual, P'Perth...",
+     "love": 1
+    },
+    {
+     "n": "Sentimientos aún sin nombre y recuerdos de otra vida surgían en silencio.",
+     "cg": null
+    },
+    {
+     "n": "Santa Pongsapak Oudompoch...",
+     "think": true
+    },
+    {
+     "n": "Y también en el corazón de Santa: Perth Thanapon Sukumpantanasam..."
+    },
+    {
+     "n": "En aquella cafetería... suave, cálido y romántico, los dos lo sentían juntos.",
+     "sfx": "sfx/sparkle.mp3",
+     "hide": "all"
+    },
+    {
+     "end": "ep5"
+    }
+   ]
+  },
+  "e6s1": {
+   "title": "Un paseo por el parque",
+   "bg": "city_park",
+   "bgm": "music/sunset_love.mp3",
+   "free": true,
+   "lines": [
+    {
+     "n": "Al anochecer, el horizonte de la ciudad era precioso.",
+     "hide": "all"
+    },
+    {
+     "n": "Al salir de la cafetería, Perth y Santa caminaron en silencio hacia el parque.",
+     "show": {
+      "perthm": "left",
+      "santam": "right"
+     }
+    },
+    {
+     "n": "Las farolas brillaban suaves y apenas se oía la calle.",
+     "sfx": "sfx/footsteps.mp3"
+    },
+    {
+     "c": "perthm",
+     "t": "Ta, tu diseño para el proyecto es precioso... al mirarlo siento que te vuelvo a encontrar..."
+    },
+    {
+     "c": "santam",
+     "t": "Yo siento lo mismo, P'Perth..."
+    },
+    {
+     "q": "Una brisa fresca mueve el pelo de Santa...",
+     "choice": [
+      {
+       "t": "🤝 Tomar la mano de Santa",
+       "love": 2,
+       "flag": "e6_hand",
+       "lines": [
+        {
+         "n": "Perth entrelazó sus dedos con los de Santa y no lo soltó."
+        }
+       ]
+      },
+      {
+       "t": "🍃 Arreglarle el pelo con suavidad",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Perth le colocó un mechón tras la oreja y luego le tomó la mano."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "En los ojos de Perth despertó un recuerdo: un gran palacio, la guerra de otra vida, momentos donde se unían el amor y la justicia...",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "n": "Santa también lo vio: los dos paseando de la mano por los jardines del palacio..."
+    },
+    {
+     "c": "santam",
+     "t": "P'Perth... ¿me viste en tu sueño?"
+    },
+    {
+     "c": "perthm",
+     "t": "Sí... te vi en ese sueño... y vuelvo a sentir el tiempo que pasamos juntos...",
+     "love": 1
+    },
+    {
+     "n": "El corazón de Santa se llenó con suavidad, como agua que sube."
+    },
+    {
+     "c": "santam",
+     "t": "Yo también... igual, P'Perth..."
+    },
+    {
+     "n": "Se detuvieron en el camino y miraron las estrellas.",
+     "cg": "cg_starry_walk",
+     "video": "video/starry_walk.mp4"
+    },
+    {
+     "c": "perthm",
+     "t": "En nuestra próxima vida... si nos volvemos a ver... no podré soltarte..."
+    },
+    {
+     "c": "santam",
+     "t": "Yo tampoco podré soltarte, P'Perth...",
+     "love": 1
+    },
+    {
+     "n": "Todo quedó en calma, como si el mundo entero se hubiera detenido por ellos."
+    },
+    {
+     "n": "Los viejos recuerdos y los sentimientos de esta vida se unieron bajo las estrellas.",
+     "cg": null,
+     "hide": "all"
+    }
+   ]
+  },
+  "e6s2": {
+   "title": "Un sueño de otra vida",
+   "bg": "bedroom_night",
+   "bgm": "music/title.mp3",
+   "lines": [
+    {
+     "n": "Esa noche, Perth se despertó en la cama.",
+     "hide": "all"
+    },
+    {
+     "n": "En su sueño había vuelto un recuerdo de su vida pasada.",
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "n": "Tras la guerra, el patio del palacio estaba en calma. Solo una brisa fresca y algo de luz de luna.",
+     "bg": "balcony_night",
+     "show": {
+      "perth": "left",
+      "santa": "right"
+     }
+    },
+    {
+     "n": "Santa sostenía la mano de Perth a su lado."
+    },
+    {
+     "c": "santa",
+     "t": "P'Perth... este momento, juntos así...",
+     "face": "blush"
+    },
+    {
+     "c": "perth",
+     "t": "Ta... en mi vida pasada no pude soltarte...",
+     "face": "happy"
+    },
+    {
+     "n": "Los ojos de Santa se llenaron de lágrimas.",
+     "cg": "cg_palace_memory",
+     "video": "video/palace_memory.mp4"
+    },
+    {
+     "c": "santa",
+     "t": "Yo tampoco pude soltarte...",
+     "face": "sad"
+    },
+    {
+     "n": "Perth apretó con fuerza la mano de Santa."
+    },
+    {
+     "n": "En ese recuerdo volvieron los días en que dieron incluso la vida por proteger su palacio y su reino."
+    },
+    {
+     "c": "santa",
+     "t": "P'Perth... volver a encontrarnos en esta vida es un verdadero milagro...",
+     "cg": null,
+     "face": "happy"
+    },
+    {
+     "c": "perth",
+     "t": "Los sentimientos de nuestra vida pasada vuelven a despertar en esta...",
+     "face": "happy"
+    },
+    {
+     "c": "santa",
+     "t": "Siento... como si estuviéramos dentro de un último instante..."
+    },
+    {
+     "q": "Perth mira a Santa a los ojos con ternura...",
+     "choice": [
+      {
+       "t": "💍 Prometer casarse con él",
+       "love": 2,
+       "flag": "e6_marry",
+       "lines": [
+        {
+         "c": "perth",
+         "t": "El día en que pueda pedir tu mano... será en nuestra próxima vida...",
+         "face": "blush"
+        }
+       ]
+      },
+      {
+       "t": "🌙 Abrazarlo en silencio",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Perth atrajo a Santa sin decir nada y luego susurró:"
+        },
+        {
+         "c": "perth",
+         "t": "El día en que pueda casarme contigo... será en nuestra próxima vida..."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Santa respiró hondo y habló con tierno amor."
+    },
+    {
+     "c": "santa",
+     "t": "Yo también quiero casarme contigo en nuestra próxima vida, P'Perth...",
+     "love": 1,
+     "face": "blush"
+    },
+    {
+     "n": "Los recuerdos de la otra vida y los sentimientos de esta se unieron, y su lazo se llenó de ternura y amor.",
+     "hide": "all",
+     "sfx": "sfx/sparkle.mp3"
+    }
+   ]
+  },
+  "e6s3": {
+   "title": "Para siempre",
+   "bg": "city_park",
+   "bgm": "music/sunset_love.mp3",
+   "lines": [
+    {
+     "n": "Al caer la noche, el horizonte y las farolas volvieron a brillar.",
+     "hide": "all"
+    },
+    {
+     "n": "Perth y Santa caminaban en silencio. Soplaba una brisa fresca y el amor llenaba el aire.",
+     "show": {
+      "perthm": "left",
+      "santam": "right"
+     }
+    },
+    {
+     "c": "perthm",
+     "t": "Cada vez que miro uno de tus diseños, siento que te vuelvo a encontrar..."
+    },
+    {
+     "c": "santam",
+     "t": "Yo también... igual, P'Perth..."
+    },
+    {
+     "n": "Bajo las farolas, sus dos sombras se unieron en una."
+    },
+    {
+     "c": "perthm",
+     "t": "Cada noche... ¿notas los sueños de otra vida, Ta?"
+    },
+    {
+     "c": "santam",
+     "t": "Phi... ¿qué quieres decir?"
+    },
+    {
+     "q": "Perth responde con el corazón...",
+     "choice": [
+      {
+       "t": "💞 «Solo queda mi amor por ti»",
+       "love": 2,
+       "flag": "e6_love",
+       "lines": [
+        {
+         "c": "perthm",
+         "t": "Cada vez que estoy contigo vuelven los sentimientos de la otra vida... y solo queda amarte..."
+        }
+       ]
+      },
+      {
+       "t": "✨ Señalar primero las estrellas",
+       "love": 1,
+       "lines": [
+        {
+         "n": "Perth señaló las estrellas y volvió a mirar a Santa."
+        },
+        {
+         "c": "perthm",
+         "t": "Cuando estoy contigo vuelve nuestra otra vida... y solo queda amarte..."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Las lágrimas asomaron en los ojos de Santa."
+    },
+    {
+     "c": "santam",
+     "t": "Yo también... igual, P'Perth...",
+     "love": 1
+    },
+    {
+     "c": "perthm",
+     "t": "Si nos encontramos en otra vida... no te soltaré..."
+    },
+    {
+     "c": "santam",
+     "t": "Yo tampoco te soltaré..."
+    },
+    {
+     "n": "En el apartamento de Santa brillaban suaves las luces de la ciudad. La habitación estaba en penumbra y llena de amor.",
+     "bg": "santa_apartment",
+     "bgm": "music/kiss.mp3",
+     "hide": "all"
+    },
+    {
+     "n": "Perth y Santa se sentaron juntos, mirándose.",
+     "show": {
+      "perthm": "left",
+      "santam": "right"
+     }
+    },
+    {
+     "c": "perthm",
+     "t": "Ta... nunca desaparecerás de mi corazón, cariño..."
+    },
+    {
+     "c": "santam",
+     "t": "Mi amor... yo tampoco puedo soltarte..."
+    },
+    {
+     "n": "Perth se inclinó con suavidad y apoyó su frente en la de Santa."
+    },
+    {
+     "c": "perthm",
+     "t": "Llevaremos este amor también a nuestra próxima vida..."
+    },
+    {
+     "c": "santam",
+     "t": "Y yo... quiero sentir este amor contigo hoy, ahora mismo...",
+     "love": 1
+    },
+    {
+     "n": "Al fin, los dos se abrazaron fuerte. Bajo la luz suave y la brisa fresca, el amor lo llenaba todo.",
+     "hide": "all",
+     "cg": "cg_forever",
+     "video": "video/forever.mp4"
+    },
+    {
+     "c": "perthm",
+     "t": "Ta... siempre te amaré...",
+     "offstage": true
+    },
+    {
+     "c": "santam",
+     "t": "Mi amor... yo también te amaré siempre...",
+     "offstage": true,
+     "sfx": "sfx/sparkle.mp3"
+    },
+    {
+     "n": "A través de dos vidas... la Flor Eterna por fin floreció."
+    },
+    {
+     "end": "ep6"
     }
    ]
   },

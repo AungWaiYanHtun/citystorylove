@@ -74,6 +74,13 @@
       { id: "cg_office_meet", name: "Have We Met Before?" },
       { id: "bedroom_night", name: "A Restless Night" },
       { id: "cg_same_dream", name: "The Same Dream" },
+      { id: "coffee_shop", name: "The Coffee Shop" },
+      { id: "cg_coffee_date", name: "Coffee for Two" },
+      { id: "city_park", name: "The City Park" },
+      { id: "cg_starry_walk", name: "Under the Stars" },
+      { id: "cg_palace_memory", name: "A Past-Life Memory" },
+      { id: "santa_apartment", name: "Santa's Apartment" },
+      { id: "cg_forever", name: "Forever" },
       { id: "cg_kiss", name: "First Kiss" },
     ],
 
@@ -82,7 +89,8 @@
       { id: "ep2", title: "Episode 2", name: "The War of Darkenval", scenes: ["e2s1", "e2s2", "e2s3", "e2s4"] },
       {"id": "ep3", "title": "Episode 3", "name": "The Last Promise", "scenes": ["e3s1", "e3s2", "e3s3"]},
       {"id": "ep4", "title": "Episode 4", "name": "Reborn", "scenes": ["e4s1", "e4s2", "e4s3"]},
-      {"id": "ep5", "title": "Episode 5", "name": "Coming soon...", "soon": true},
+      {"id": "ep5", "title": "Episode 5", "name": "Coffee for Two", "scenes": ["e5s1", "e5s2", "e5s3"]},
+      {"id": "ep6", "title": "Episode 6 · Finale", "name": "Forever", "scenes": ["e6s1", "e6s2", "e6s3"]},
     ],
 
     scenes: {
@@ -974,6 +982,234 @@
           N("Perth... Santa...", { sfx: "sfx/sparkle.mp3" }),
           N("A love from the past was slowly finding its way back.", { cg: null }),
           { end: "ep4" },
+        ],
+      },
+
+      /* ---------------- Episode 5 · Scene 1 ---------------- */
+      e5s1: {
+        title: "The Name on the File", free: true, bg: "ceo_office", bgm: "music/palace_morning.mp3",
+        lines: [
+          N("The next morning.", { hide: "all" }),
+          N("Inside the Sukumpantanasam Group building, everyone was busy at work."),
+          N("In the CEO's office, Perth Thanapon Sukumpantanasam sat alone.", { show: {"perthm": "center"} }),
+          N("A project file lay in front of him. On its cover was a name..."),
+          N("Santa Pongsapak Oudompoch.", { sfx: "sfx/sparkle.mp3" }),
+          L("perthm", "Santa..."),
+          T("That name kept circling in his mind."),
+          N("Just then, there was a knock at the door.", { sfx: "sfx/knock.mp3" }),
+          L("perthm", "Come in..."),
+          N("The door opened, and Santa stepped into the office.", { sfx: "sfx/door.mp3", show: {"perthm": "left", "santam": "right"} }),
+          N("Perth's eyes went straight to Santa. Santa looked back at him."),
+          N("For some reason... every time they met, their hearts beat a little faster.", { love: 1 }),
+          L("santam", "CEO... I'm here for the meeting..."),
+          C("How does Perth greet him?", [
+            { t: "☕ Stand up and pull out a chair for him", love: 2, flag: "e5_chair", lines: [
+              N("Perth rose and pulled out the chair himself. Santa blinked in surprise."),
+              L("perthm", "Please, sit."),
+            ] },
+            { t: "📁 Nod and point to the chair", love: 1, lines: [
+              N("Perth nodded."),
+              L("perthm", "Sit down..."),
+            ] },
+          ]),
+          N("Santa sat down. Perth opened the file."),
+          L("perthm", "This project... your idea is good..."),
+          L("santam", "Thank you..."),
+        ],
+      },
+
+      /* ---------------- Episode 5 · Scene 2 ---------------- */
+      e5s2: {
+        title: "Have You Seen It Too?", bg: "ceo_office", bgm: "music/garden_day.mp3",
+        lines: [
+          N("Perth looked straight at Santa.", { show: {"perthm": "left", "santam": "right"} }),
+          L("perthm", "Did you sleep well last night?"),
+          L("santam", "Um... no, not really..."),
+          L("perthm", "Why not?"),
+          L("santam", "Because I had a dream..."),
+          N("Perth's eyes widened a little."),
+          L("perthm", "What kind of dream?"),
+          L("santam", "A great palace..."),
+          N("Perth fell silent.", { bgm: "" }),
+          L("santam", "And then... a war..."),
+          N("Perth's heart skipped a beat.", { sfx: "sfx/thunder.mp3" }),
+          L("santam", "CEO... what's wrong?"),
+          L("perthm", "I... had a dream like that too...", { bgm: "music/title.mp3" }),
+          L("santam", "Really?"),
+          L("perthm", "And... in that dream..."),
+          N("He stopped for a moment."),
+          L("santam", "What happened?"),
+          C("Perth looks into Santa's eyes...", [
+            { t: "💗 Tell him the truth: You were there", love: 2, flag: "e5_truth", lines: [
+              L("perthm", "You were there..."),
+            ] },
+            { t: "🤔 Hesitate... then say it anyway", love: 1, lines: [
+              N("Perth looked away, then back again."),
+              L("perthm", "...You were there."),
+            ] },
+          ]),
+          N("The office fell silent. Santa's heart began to race.", { cg: "cg_same_dream" }),
+          L("santam", "Me too..."),
+          L("perthm", "What?"),
+          L("santam", "In my dream... I saw you, CEO...", { love: 1 }),
+          L("perthm", "Strange, isn't it...", { cg: null }),
+          L("santam", "Yes..."),
+          L("perthm", "Santa..."),
+          L("santam", "Yes?"),
+          L("perthm", "Are you free?"),
+          L("santam", "Why?"),
+          L("perthm", "Let's get coffee this evening..."),
+          C("Santa blushes...", [
+            { t: "😊 Smile and say yes", love: 2, flag: "e5_yes", lines: [
+              N("Santa felt a little shy. But he smiled."),
+              L("santam", "Yes... let's."),
+            ] },
+            { t: "📅 Check his schedule... then agree", love: 1, lines: [
+              N("Santa glanced at his phone, then nodded with a small smile."),
+              L("santam", "Yes... I'll come."),
+            ] },
+          ]),
+          N("Perth's eyes softened."),
+          N("At that moment, there was something neither of them knew yet.", { hide: "all" }),
+          N("A love from the past, hidden in their dreams... was slowly coming back.", { sfx: "sfx/sparkle.mp3" }),
+        ],
+      },
+
+      /* ---------------- Episode 5 · Scene 3 ---------------- */
+      e5s3: {
+        title: "Coffee for Two", bg: "coffee_shop", bgm: "music/sunset_love.mp3",
+        lines: [
+          N("Evening. The city skyline glowed beautifully.", { hide: "all" }),
+          N("Perth walked out of the office, tall and at ease in his suit.", { show: {"perthm": "left"} }),
+          T("I've arranged the coffee shop..."),
+          N("Then he saw Santa walking in through the glass door... and his heart beat faster.", { sfx: "sfx/door.mp3", show: {"perthm": "left", "santam": "right"} }),
+          N("Neat hair, a perfect outfit... just like one of his own designs."),
+          L("perthm", "Santa..."),
+          L("santam", "Perth..."),
+          N("They sat down together. Among the smell of coffee and the sounds of the street, their hearts did the talking.", { cg: "cg_coffee_date", video: "video/coffee_date.mp4" }),
+          L("perthm", "This design for your project... is it your signature style?"),
+          L("santam", "Yes... I made this concept to be unique for the client."),
+          C("Perth looks at the design again...", [
+            { t: "🌸 It feels like meeting you again", love: 2, flag: "e5_again", lines: [
+              L("perthm", "It's beautiful... looking at it feels like I've found you again."),
+            ] },
+            { t: "👔 Praise it like a CEO", love: 1, lines: [
+              L("perthm", "Excellent work. The client will love it."),
+              N("Then, more softly, he added: It feels like I've found you again."),
+            ] },
+          ]),
+          N("Santa laughed, his heart beating a little fast."),
+          L("santam", "I'm glad you like it... looking at you amazes me too, Phi.", { love: 1 }),
+          N("Time slipped by. When the coffee was finished, Perth leaned close to Santa."),
+          L("perthm", "In our next life... I never want to let you go."),
+          L("santam", "Me too... the same, P'Perth...", { love: 1 }),
+          N("Feelings they didn't have names for yet, and memories of a past life, were quietly rising.", { cg: null }),
+          T("Santa Pongsapak Oudompoch..."),
+          N("And in Santa's heart, too: Perth Thanapon Sukumpantanasam..."),
+          N("In that little coffee shop... soft, warm, and romantic, the two of them felt it together.", { sfx: "sfx/sparkle.mp3", hide: "all" }),
+          { end: "ep5" },
+        ],
+      },
+
+      /* ---------------- Episode 6 · Scene 1 ---------------- */
+      e6s1: {
+        title: "A Walk in the Park", free: true, bg: "city_park", bgm: "music/sunset_love.mp3",
+        lines: [
+          N("In the evening, the city skyline was breathtaking.", { hide: "all" }),
+          N("Leaving the coffee shop, Perth and Santa walked quietly toward the city park.", { show: {"perthm": "left", "santam": "right"} }),
+          N("The street lamps glowed softly, and the street sounds were faint.", { sfx: "sfx/footsteps.mp3" }),
+          L("perthm", "Ta, your design for the project is so beautiful... looking at it feels like meeting you again..."),
+          L("santam", "I feel the same way too, P'Perth..."),
+          C("A cool breeze blows through Santa's hair...", [
+            { t: "🤝 Take Santa's hand", love: 2, flag: "e6_hand", lines: [
+              N("Perth laced his fingers through Santa's hand and held on."),
+            ] },
+            { t: "🍃 Gently fix his hair", love: 1, lines: [
+              N("Perth tucked a strand of hair behind Santa's ear, then took his hand."),
+            ] },
+          ]),
+          N("In Perth's eyes, a memory stirred: a great palace, the war they lived through in a past life, moments where love and justice met...", { sfx: "sfx/sparkle.mp3" }),
+          N("Santa saw it too: the two of them walking hand in hand through the palace grounds..."),
+          L("santam", "P'Perth... did you see me in your dream?"),
+          L("perthm", "Yes... I saw you in that dream... and I keep feeling our time together again...", { love: 1 }),
+          N("Santa's heart filled softly, like water rising."),
+          L("santam", "Me too... the same, P'Perth..."),
+          N("They stopped on the path and looked up at the stars.", { cg: "cg_starry_walk", video: "video/starry_walk.mp4" }),
+          L("perthm", "In our next life... if we meet again... I won't be able to let you go..."),
+          L("santam", "I won't be able to let you go either, P'Perth...", { love: 1 }),
+          N("Everything went still, as if the whole world had stopped for the two of them."),
+          N("Old memories and this life's feelings blended together under the shining stars.", { cg: null, hide: "all" }),
+        ],
+      },
+
+      /* ---------------- Episode 6 · Scene 2 ---------------- */
+      e6s2: {
+        title: "A Past-Life Dream", bg: "bedroom_night", bgm: "music/title.mp3",
+        lines: [
+          N("That night, Perth woke up in bed.", { hide: "all" }),
+          N("In his dream, a memory from his past life had come back.", { sfx: "sfx/sparkle.mp3" }),
+          N("The great palace courtyard was calm and silent after the war. Only a cool breeze and a little moonlight.", { bg: "balcony_night", show: {"perth": "left", "santa": "right"} }),
+          N("Santa held Perth's hand and stood beside him."),
+          L("santa", "P'Perth... this moment, standing together like this...", { face: "blush" }),
+          L("perth", "Ta... in my past life, I couldn't let you go...", { face: "happy" }),
+          N("Tears welled up in Santa's eyes.", { cg: "cg_palace_memory", video: "video/palace_memory.mp4" }),
+          L("santa", "I couldn't let you go either...", { face: "sad" }),
+          N("Perth squeezed Santa's hand tightly."),
+          N("In that memory came back the days they gave even their lives to protect their palace and their kingdom."),
+          L("santa", "P'Perth... being able to meet again in this life is truly a miracle...", { cg: null, face: "happy" }),
+          L("perth", "The feelings from our past life are stirring again in this one...", { face: "happy" }),
+          L("santa", "It feels like... we're standing inside one final moment..."),
+          C("Perth looks gently into Santa's eyes...", [
+            { t: "💍 Promise to marry him", love: 2, flag: "e6_marry", lines: [
+              L("perth", "The day I can take your hand in marriage... it will be in our next life...", { face: "blush" }),
+            ] },
+            { t: "🌙 Hold him close in silence", love: 1, lines: [
+              N("Perth pulled Santa close without a word, then whispered:"),
+              L("perth", "The day I can marry you... it will be in our next life..."),
+            ] },
+          ]),
+          N("Santa took a deep breath and spoke with tender love."),
+          L("santa", "I want to marry you in our next life too, P'Perth...", { love: 1, face: "blush" }),
+          N("Past-life memories and this life's feelings came together, and their bond grew tender and full of love.", { hide: "all", sfx: "sfx/sparkle.mp3" }),
+        ],
+      },
+
+      /* ---------------- Episode 6 · Scene 3 ---------------- */
+      e6s3: {
+        title: "Forever", bg: "city_park", bgm: "music/sunset_love.mp3",
+        lines: [
+          N("After nightfall, the city skyline and the street lights shone bright again.", { hide: "all" }),
+          N("Perth and Santa walked quietly. A cool breeze blew, and love filled the air.", { show: {"perthm": "left", "santam": "right"} }),
+          L("perthm", "Every time I look at one of your designs, it feels like finding you again..."),
+          L("santam", "Me too... the same, P'Perth..."),
+          N("Under the street lamps, their two shadows merged into one."),
+          L("perthm", "Every night... do you notice the dreams of another life, Ta?"),
+          L("santam", "Phi... what do you mean?"),
+          C("Perth answers from his heart...", [
+            { t: "💞 Only my love for you remains", love: 2, flag: "e6_love", lines: [
+              L("perthm", "Every time I'm with you, the feelings from our past life come back... and all that's left is loving you..."),
+            ] },
+            { t: "✨ Point to the stars first", love: 1, lines: [
+              N("Perth pointed at the stars, then looked back at Santa."),
+              L("perthm", "When I'm with you, our past life comes back... and all that's left is loving you..."),
+            ] },
+          ]),
+          N("Tears gathered in Santa's eyes."),
+          L("santam", "Me too... the same, P'Perth...", { love: 1 }),
+          L("perthm", "If we meet again in another life... I won't let you go..."),
+          L("santam", "I won't let you go either..."),
+          N("In Santa's apartment, the city lights glowed softly. The room was dim and full of love.", { bg: "santa_apartment", bgm: "music/kiss.mp3", hide: "all" }),
+          N("Perth and Santa sat close, looking at each other.", { show: {"perthm": "left", "santam": "right"} }),
+          L("perthm", "Ta... you will never disappear from my heart, baby..."),
+          L("santam", "My love... I can't let you go either..."),
+          N("Perth leaned in gently and rested his forehead against Santa's."),
+          L("perthm", "We'll carry this love into our next life too..."),
+          L("santam", "As for me... I want to feel this love with you right now, today...", { love: 1 }),
+          N("At last, the two of them held each other close. Under the soft glow and the cool breeze, love filled everything.", { hide: "all", cg: "cg_forever", video: "video/forever.mp4" }),
+          L("perthm", "Ta... I will always love you...", { offstage: true }),
+          L("santam", "My love... I will always love you too...", { offstage: true, sfx: "sfx/sparkle.mp3" }),
+          N("Across two lifetimes... the Eternal Flower bloomed at last."),
+          { end: "ep6" },
         ],
       },
 
