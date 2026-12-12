@@ -1,14 +1,15 @@
 /* =====================================================================
-   CityStoryLove · Visual Novel engine (Season 1: Eternal Flower)
+   CityStoryLove · Visual Novel engine (Eternal Flower + extra games via window.VN_EXTRA_GAMES)
    - Story data: vn/story-*.js  (window.VN_STORY)
    - Art / media: assets/vn/{bg,char,music,voice,sfx,video}/
    - Saves: localStorage + Cloudflare Worker (GET/POST /api/vn...)
    - Ads: AdsGram rewarded block (unlock scenes, petal hint)
           + optional interstitial block between scenes (config VN_INTERSTITIAL_BLOCK_ID)
    ===================================================================== */
-(function () {
+function VNBOOT(G) {
+  G = G || {}; const MAIN = !G.g;
   const ui = {};
-  const STORIES = window.VN_STORIES || {};
+  const STORIES = G.stories || window.VN_STORIES || {};
   if (!Object.keys(STORIES).length) return;
   const LANGS = [
     { id: "en", name: "English", flag: "🇬🇧" },
@@ -34,7 +35,7 @@
   const LS = "vn_" + S.id + "_" + (me.id || "guest");
   const online = () => !!(API && tg?.initData);
   const POS = { left: 27, center: 50, right: 73 };
-  const ACH = [
+  const ACH = G.ach || [
     { id: "first_meet", icon: "👑", name: "a_first_meet", desc: "a_first_meet_d", coins: 10 },
     { id: "ep1_clear", icon: "📖", name: "a_ep1", desc: "a_ep1_d", coins: 30 },
     { id: "ep2_clear", icon: "⚔️", name: "a_ep2", desc: "a_ep2_d", coins: 30 },
@@ -50,7 +51,7 @@
     { id: "all_endings", icon: "🎭", name: "a_endings", desc: "a_endings_d", coins: 50 },
     { id: "past_life", icon: "🪷", name: "a_past", desc: "a_past_d", coins: 20 },
   ];
-  const OUTFITS = [{ id: "perth_casual", char: "perth", img: "char/perth_casual.webp" }, { id: "santa_casual", char: "santa", img: "char/santa_casual.webp" }];
+  const OUTFITS = G.g ? [] : [{ id: "perth_casual", char: "perth", img: "char/perth_casual.webp" }, { id: "santa_casual", char: "santa", img: "char/santa_casual.webp" }];
   const OUTFIT_COINS = () => Number(CFG.VN_OUTFIT_COINS) || 100, PASS_STARS = () => Number(CFG.VN_PASS_STARS) || 50;
   const ENDINGS = ["happy", "bittersweet", "tragic"];
 
@@ -66,7 +67,8 @@
   }
   {
     const tgl = (me.language_code || navigator.language || "en").slice(0, 2);
-    pickLang(P.settings.lang || ({ ru: "ru", es: "es", my: "my" }[tgl] || "en"));
+    let sh = ""; try { sh = localStorage.getItem("ef_lang") || ""; } catch {}
+    pickLang(P.settings.lang || sh || ({ ru: "ru", es: "es", my: "my" }[tgl] || "en"));
   }
   let saveT = 0;
   function save(now) {
@@ -76,7 +78,8 @@
     saveT = setTimeout(() => call("/api/vn/save", { data: { ...P, unlocked: undefined } }).catch(() => {}), now ? 0 : 1500);
   }
   async function call(path, body) {
-    const r = await fetch(API + path, { method: body ? "POST" : "GET", cache: "no-store",
+    const gp = G.g ? path + (path.includes("?") ? "&" : "?") + "g=" + G.g : path;
+    const r = await fetch(API + gp, { method: body ? "POST" : "GET", cache: "no-store",
       headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": tg?.initData || "" }, body: body ? JSON.stringify(body) : undefined });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || "Error");
@@ -298,7 +301,7 @@
   /* ---------------- UI shell ---------------- */
   let run = null;           // live playthrough
   let cssOn = false;
-  function injectCss() { if (cssOn) return; cssOn = true; const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st); }
+  function injectCss() { if (cssOn || window.__efCss) return; cssOn = true; window.__efCss = 1; const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st); }
   function build() {
     injectCss();
     const root = document.createElement("div"); root.id = "efvn"; root.hidden = true;
@@ -313,6 +316,7 @@
     document.body.appendChild(root);
     root.classList.toggle("ef-my", LANG === "my");
     ui.root = $(".ef-stage", root); ui.wrap = root;
+    if (!PETALS) root.querySelector('[data-t="hint"]').remove();
     ["bg", "bg2", "chars", "cg", "tap", "top", "box", "name", "text", "layer"].forEach((k) => (ui[k] = $("#ef-" + k, root)));
     ui.tap.onclick = () => run && run.tap();
     ui.box.addEventListener("click", (e) => {
@@ -331,7 +335,7 @@
   }
   function topBar(inGame) {
     ui.top.innerHTML = inGame
-      ? `<span class="ef-chip love">♥ <b id="ef-love">${run.love}</b>/${S.loveMax}</span><span class="ef-chip">🌸 ${P.petals.length}/${PETALS}</span><span class="ef-sp"></span><button class="ef-ib" id="ef-menu">☰</button>`
+      ? `<span class="ef-chip love">♥ <b id="ef-love">${run.love}</b>/${S.loveMax}</span>${PETALS ? `<span class="ef-chip">🌸 ${P.petals.length}/${PETALS}</span>` : ""}<span class="ef-sp"></span><button class="ef-ib" id="ef-menu">☰</button>`
       : `<span class="ef-sp"></span><button class="ef-ib" id="ef-close">✕</button>`;
     $("#ef-menu", ui.top) && ($("#ef-menu", ui.top).onclick = () => { haptic(); openMenu(); });
     $("#ef-close", ui.top) && ($("#ef-close", ui.top).onclick = close);
@@ -580,6 +584,7 @@
     const id = run.scene; if (!P.done.includes(id)) P.done.push(id);
     const love = run.love; ui.box.hidden = true; media.stopVoice();
     if (kind === "ep1") P.best = Math.max(P.best || 0, love);
+    if (G.g) P.best = Math.max(P.best || 0, love);
     const epN = /^ep([2-9])$/.exec(kind); if (epN) P["best" + epN[1]] = Math.max(P["best" + epN[1]] || 0, love);
     const ending = run.ending;
     const tH = kind === "ep1" && love >= S.trueLove;
@@ -587,11 +592,11 @@
     const ci = S.chapters.findIndex((c) => c.id === kind), nx = ci >= 0 ? S.chapters[ci + 1] : null;
     const next = nx && nx.soon ? nx : (ci < 0 && kind !== "extra" ? S.chapters.find((c) => c.soon) : null), play = nx && !nx.soon ? nx : null;
     layer(`<div style="font-size:44px">${tH ? "💞" : "❀"}</div>
-      <h2>${kind === "bonus1" ? t("bonus_done") : kind === "extra" ? esc(S.scenes[id].title) : /^ep[2-9]$/.test(kind) ? t(kind + "_done") : t("ep1_done")}</h2>
+      <h2>${ci >= 0 && S.chapters[ci].done ? esc(S.chapters[ci].done) : kind === "bonus1" ? t("bonus_done") : kind === "extra" ? esc(S.scenes[id].title) : /^ep[2-9]$/.test(kind) ? t(kind + "_done") : t("ep1_done")}</h2>
       ${kind === "extra" ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">✨ ${t("extra_done")}</p>` : ""}
       ${kind === "ep2" && ending ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">♥ ${love}/${S.loveMax} · ${t("ending_" + ending)} (${(P.endings || []).filter((e) => e.startsWith("ep2_")).length}/3)</p>` : ""}
       ${kind === "ep1" ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">♥ ${love}/${S.loveMax} · ${tH ? t("end_true") : t("end_normal")}</p>` : ""}
-      ${/^ep[3-9]$/.test(kind) ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">♥ ${love}/${S.loveMax}</p>` : ""}
+      ${/^ep[3-9]$/.test(kind) || (G.g && ci >= 0) ? `<p style="margin:6px 0 0;font-weight:800;color:#ff9cc6">♥ ${love}/${S.loveMax}</p>` : ""}
       ${kind === "ep6" ? `<p style="margin:8px 0 0;font-weight:800;color:#f0d39b">🌸 ${t("s1_done")}</p>` : ""}
       <p>${esc(S.author_note)}</p>
       ${kind === "ep1" && !tH ? `<p style="font-size:13px;opacity:.75">${t("tip_true", { n: S.trueLove })}</p>` : ""}
@@ -669,8 +674,8 @@
 
   /* ---------------- share card ---------------- */
   function share(kind) {
-    const bot = CFG.TELEGRAM_BOT_USERNAME || "", link = bot ? `https://t.me/${bot}?start=ef` : location.origin;
-    const card = { true: "share_true", normal: "share_normal", ep2: "share_ep2", ep3: "share_ep3", ep4: "share_ep4", ep5: "share_ep5", ep6: "share_ep6", bonus1: "share_true" }[kind] || "share_normal";
+    const bot = CFG.TELEGRAM_BOT_USERNAME || "", link = bot ? `https://t.me/${bot}?start=${G.g || "ef"}` : location.origin;
+    const card = G.share || ({ true: "share_true", normal: "share_normal", ep2: "share_ep2", ep3: "share_ep3", ep4: "share_ep4", ep5: "share_ep5", ep6: "share_ep6", bonus1: "share_true" }[kind] || "share_normal");
     const txt = t("share_text", { n: S.title }) + " ❀";
     try {
       if (tg?.shareToStory && tg.isVersionAtLeast?.("7.8")) return tg.shareToStory(`${location.origin}/${A}share/${card}.jpg`, { text: txt, widget_link: { url: link, name: S.title } });
@@ -734,6 +739,7 @@
     const has = (id) => P.ach.includes(id);
     const got = [];
     const give = (id) => { if (!has(id)) { P.ach.push(id); got.push(id); } };
+    if (G.achRules) G.achRules(P, give, S); else {
     if (P.done.includes("s3")) give("first_meet");
     if (P.done.includes("s6")) give("ep1_clear");
     if (P.done.includes("e2s4")) give("ep2_clear");
@@ -748,6 +754,7 @@
     if (P.flagsEver.includes("mini_sword")) give("sword_master");
     if (ENDINGS.every((e) => (P.endings || []).includes("ep2_" + e))) give("all_endings");
     if (P.done.includes("sp3")) give("past_life");
+    }
     if (!got.length) return;
     save();
     got.forEach((id, k) => setTimeout(() => {
@@ -760,23 +767,23 @@
   /* ---------------- screens ---------------- */
   function home() {
     run = null; clearLayer(); hideChar("all"); setCg(null); ui.box.hidden = true; topBar(false); media.stopVoice();
-    setBg(S.cover, true, true); media.setBgm("music/title.mp3");
+    setBg(S.cover, true, true); media.setBgm(G.titleBgm || "music/title.mp3");
     const res = P.resume && S.scenes[P.resume.scene];
     const nextId = !res && P.done.length ? allScenes().find((id, k, a) => !P.done.includes(id) && (k === 0 || P.done.includes(a[k - 1]))) : null;
     const d = layer(`<button class="ef-ib ef-x" id="ef-h-x">✕</button><div class="ef-logo"><b>${esc(S.title)}</b><span>${esc(S.subtitle.toUpperCase())}</span><small>${t("author")} – ${esc(S.author)}</small></div>
-      <div class="ef-stats"><span class="ef-chip love">♥ ${t("best")} <b>${P.best || 0}</b>/${S.loveMax}</span><span class="ef-chip">🌸 ${P.petals.length}/${PETALS}</span><span class="ef-chip">🏆 ${P.ach.length}/${ACH.length}</span></div>
+      <div class="ef-stats"><span class="ef-chip love">♥ ${t("best")} <b>${P.best || 0}</b>/${S.loveMax}</span>${PETALS ? `<span class="ef-chip">🌸 ${P.petals.length}/${PETALS}</span>` : ""}<span class="ef-chip">🏆 ${P.ach.length}/${ACH.length}</span></div>
       ${res ? `<button class="ef-btn gold" id="ef-h-cont">▶ ${t("continue")} · ${esc(S.scenes[P.resume.scene].title)}</button>` : ""}
       ${nextId ? `<button class="ef-btn gold" id="ef-h-next">▶ ${t("continue")} · ${esc(S.scenes[nextId].title)}${isLocked(nextId) ? " 🔒" : ""}</button>` : ""}
       <button class="ef-btn ${res || nextId ? "" : "gold"}" id="ef-h-new">${P.done.length ? "↺ " + t("start_over") : "▶ " + t("start")}</button>
       <div class="ef-row"><button data-p="ch"><i>📖</i>${t("scenes")}</button><button data-p="gal"><i>🖼️</i>${t("gallery")}</button><button data-p="ach"><i>🏆</i>${t("awards")}</button><button data-p="set"><i>⚙️</i>${t("settings")}</button></div>
-      <button class="ef-btn" id="ef-h-ward" style="margin-top:8px">👔 ${t("wardrobe")}</button>`, "ef-home");
-    $("#ef-h-ward", d).onclick = () => { haptic(); wardrobe(); };
+      ${OUTFITS.length ? `<button class="ef-btn" id="ef-h-ward" style="margin-top:8px">👔 ${t("wardrobe")}</button>` : ""}`, "ef-home");
+    $("#ef-h-ward", d) && ($("#ef-h-ward", d).onclick = () => { haptic(); wardrobe(); });
     $("#ef-h-cont", d) && ($("#ef-h-cont", d).onclick = () => { haptic(); startScene(P.resume.scene, { resume: P.resume }); });
     $("#ef-h-x", d).onclick = close;
     $("#ef-h-next", d) && ($("#ef-h-next", d).onclick = () => { haptic(); startScene(nextId); });
-    $("#ef-h-new", d).onclick = () => { haptic(); P.snap.s1 = { love: 0, flags: {} }; startScene("s1", { snap: { love: 0, flags: {} } }); };
+    $("#ef-h-new", d).onclick = () => { haptic(); const f0 = allScenes()[0]; P.snap[f0] = { love: 0, flags: {} }; startScene(f0, { snap: { love: 0, flags: {} } }); };
     d.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { haptic(); ({ ch: chapters, gal: gallery, ach: achievements, set: settings })[b.dataset.p](); }));
-    setTimeout(dailyLetter, 700);
+    if (MAIN) setTimeout(dailyLetter, 700);
   }
   function page(title, sub, body) {
     const d = layer(`<button class="ef-ib ef-x">✕</button><h3>${esc(title)}</h3><div class="sub">${esc(sub)}</div>${body}`);
@@ -792,12 +799,12 @@
       c.scenes.forEach((id, k) => {
         const sc = S.scenes[id], lock = isLocked(id), done = P.done.includes(id);
         const reach = k === 0 ? prevOk : P.done.includes(c.scenes[k - 1]);
-        html += `<div class="ef-card ${lock ? "lock" : ""}"><img src="${A}bg/${sc.bg}.webp" alt=""><div class="t"><b>${k + 1}. ${esc(sc.title)}</b><small>${done ? "✓ " + t("read") : lock ? "🔒 " + t("one_ad") + " / " + S.unlockCoins + " 🪙" : t("new")} · 🌸 ${countScenePetals(id)} ${t("left")}</small></div>
+        html += `<div class="ef-card ${lock ? "lock" : ""}"><img src="${A}bg/${sc.bg}.webp" alt=""><div class="t"><b>${k + 1}. ${esc(sc.title)}</b><small>${done ? "✓ " + t("read") : lock ? "🔒 " + t("one_ad") + " / " + S.unlockCoins + " 🪙" : t("new")}${PETALS ? ` · 🌸 ${countScenePetals(id)} ${t("left")}` : ""}</small></div>
           <div class="acts">${reach ? `<button data-s="${id}">${lock ? "🔓 " + t("unlock") : done ? t("replay") : t("play")}</button>` : `<button class="alt" disabled>${k === 0 ? esc(t("need_prev_ep", { n: pc.title })) : t("prev_first")}</button>`}</div></div>`;
       });
     });
     const bo = bonusOpen();
-    html += `<div class="ef-ch-h">🌸 Bonus</div><div class="ef-card ${bo ? "" : "lock"}"><img src="${A}bg/cg_eternal_flower.webp" alt=""><div class="t"><b>${esc(S.scenes.bonus1.title)}</b><small>${bo ? t("unlocked") : t("bonus_lock", { n: P.petals.length, m: PETALS })}</small></div><div class="acts">${bo ? `<button data-s="bonus1">${t("play")}</button>` : ""}</div></div>`;
+    if (S.scenes.bonus1) html += `<div class="ef-ch-h">🌸 Bonus</div><div class="ef-card ${bo ? "" : "lock"}"><img src="${A}bg/cg_eternal_flower.webp" alt=""><div class="t"><b>${esc(S.scenes.bonus1.title)}</b><small>${bo ? t("unlocked") : t("bonus_lock", { n: P.petals.length, m: PETALS })}</small></div><div class="acts">${bo ? `<button data-s="bonus1">${t("play")}</button>` : ""}</div></div>`;
     const xs = Object.keys(S.scenes).filter((id) => S.scenes[id].extra);
     if (xs.length) html += `<div class="ef-ch-h">✨ ${t("extras")} · ♥ ${hearts()}</div>` + xs.map((id) => {
       const sc = S.scenes[id], r = sc.req || {}, open = extraOpen(id), done = P.done.includes(id);
@@ -811,8 +818,8 @@
   }
   function gallery() {
     const html = `<div class="ef-grid">${S.cgs.map((c) => P.cgs.includes(c.id) ? `<div data-g="${c.id}"><img src="${A}bg/${c.id}.webp" alt=""><small>${esc(c.name)}</small></div>` : `<div>🔒<small>???</small></div>`).join("")}</div>
-      <div class="ef-ch-h">${t("characters")}</div><div class="ef-grid">${Object.values(S.chars).map((c) => `<div style="background:radial-gradient(circle at 50% 30%,#3a2850,#120c1c)"><img src="${A}${c.img}" style="object-fit:contain" alt=""><small>${esc(c.name)}</small></div>`).join("")}</div>`;
-    const OST = [["title", "Eternal Flower"], ["palace_morning", "Palace Morning"], ["garden_day", "Lotus Garden"], ["banquet", "Royal Banquet"], ["sunset_love", "Sunset Love"], ["tension", "War of Darkenval"], ["kiss", "Our First Kiss"]];
+      <div class="ef-ch-h">${t("characters")}</div><div class="ef-grid">${Object.values(S.chars).filter((c) => c.img).map((c) => `<div style="background:radial-gradient(circle at 50% 30%,#3a2850,#120c1c)"><img src="${A}${c.img}" style="object-fit:contain" alt=""><small>${esc(c.name)}</small></div>`).join("")}</div>`;
+    const OST = G.ost || [["title", "Eternal Flower"], ["palace_morning", "Palace Morning"], ["garden_day", "Lotus Garden"], ["banquet", "Royal Banquet"], ["sunset_love", "Sunset Love"], ["tension", "War of Darkenval"], ["kiss", "Our First Kiss"]];
     const ost = `<div class="ef-ch-h">🎵 ${t("ost")}</div>` + OST.map(([f, n], k) => `<div class="ef-card ef-ost" data-m="music/${f}.mp3"><div style="font-size:24px;width:40px;text-align:center">${media.bgmSrc === "music/" + f + ".mp3" ? "🔊" : "▶"}</div><div class="t"><b>${k + 1}. ${n}</b></div></div>`).join("");
     const d = page(t("gallery"), t("pics", { n: P.cgs.length, m: S.cgs.length }), html + ost);
     d.querySelectorAll("[data-m]").forEach((r) => (r.onclick = () => { haptic(); media.setBgm(r.dataset.m); d.querySelectorAll("[data-m] div:first-child").forEach((x) => (x.textContent = "▶")); r.firstElementChild.textContent = "🔊"; }));
@@ -825,6 +832,8 @@
     if (l === LANG) return;
     haptic("medium");
     P.settings.lang = l; pickLang(l); save();
+    try { localStorage.setItem("ef_lang", l); } catch {}
+    window.dispatchEvent(new CustomEvent("ef-lang", { detail: { l, from: G.g || "ef" } }));
     ui.box.querySelector('[data-t="auto"]').textContent = t("auto");
     ui.box.querySelector('[data-t="skip"]').textContent = t("skip");
     ui.box.querySelector('[data-t="log"]').textContent = t("log");
@@ -844,7 +853,7 @@
   function settings() {
     const s = P.settings;
     const d = page(t("settings"), "", `<div class="ef-set">
-      <label>🌐 ${t("language")}</label><div class="ef-langs">${LANGS.filter((l) => window.VN_STORIES[l.id]).map((l) => `<button data-lang="${l.id}" class="${l.id === LANG ? "on" : ""}">${l.flag} ${l.name}</button>`).join("")}</div>
+      <label>🌐 ${t("language")}</label><div class="ef-langs">${LANGS.filter((l) => STORIES[l.id]).map((l) => `<button data-lang="${l.id}" class="${l.id === LANG ? "on" : ""}">${l.flag} ${l.name}</button>`).join("")}</div>
       <label>${t("text_speed")}</label><input type="range" min="10" max="66" value="${s.speed}" data-k="speed">
       <label>${t("auto_speed")}</label><input type="range" min="0.5" max="2.5" step="0.1" value="${s.auto}" data-k="auto">
       <label>🎵 ${t("music")}</label><input type="range" min="0" max="1" step="0.05" value="${s.bgm}" data-k="bgm">
@@ -897,9 +906,9 @@
   function langPick() {
     if (P.settings.langPicked || localStorage.getItem("ef_lang_picked")) return Promise.resolve();
     return new Promise((done) => {
-      const avail = LANGS.filter((l) => window.VN_STORIES[l.id]);
+      const avail = LANGS.filter((l) => STORIES[l.id]);
       const d = layer(`<div><h4>🌐 Language</h4><p>Choose your language</p><div class="ef-langs">${avail.map((l) => `<button data-lang="${l.id}" class="${l.id === LANG ? "on" : ""}">${l.flag} ${l.name}</button>`).join("")}</div></div>`, "ef-dlg ef-pick");
-      d.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => { haptic(); P.settings.lang = b.dataset.lang; P.settings.langPicked = 1; try { localStorage.setItem("ef_lang_picked", "1"); } catch {} setLang(b.dataset.lang, true); save(); d.remove(); done(); }));
+      d.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => { haptic(); P.settings.lang = b.dataset.lang; P.settings.langPicked = 1; try { localStorage.setItem("ef_lang", b.dataset.lang); } catch {} try { localStorage.setItem("ef_lang_picked", "1"); } catch {} setLang(b.dataset.lang, true); save(); d.remove(); done(); }));
     });
   }
   function close() {
@@ -920,8 +929,8 @@
     const d = document.createElement("div"); d.className = "ef-det" + (LANG === "my" ? " ef-my" : "");
     d.innerHTML = `<div class="sh"><div class="hero" style="background-image:url('${A}bg/${S.cover}.webp')">${BL()}<button class="x">✕</button></div><div class="bd">
       <h3>${esc(S.title)}</h3><div class="by">Perth × Santa · ${t("author")} ${esc(S.author)}</div>
-      <div class="tags">${t("det_tags").split("|").map((x) => `<span>${esc(x)}</span>`).join("")}</div>
-      <p class="hk">${esc(t("det_hook"))}</p><p>${esc(t("det_syn"))}</p><p style="font-size:13.5px;color:#f0d39b">${esc(t("det_play"))}</p>
+      <div class="tags">${t((G.det || "det_") + "tags").split("|").map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+      <p class="hk">${esc(t((G.det || "det_") + "hook"))}</p><p>${esc(t((G.det || "det_") + "syn"))}</p><p style="font-size:13.5px;color:#f0d39b">${esc(t((G.det || "det_") + "play"))}</p>
       <button class="go">▶ ${t("play")}</button></div></div>`;
     document.body.appendChild(d); requestAnimationFrame(() => d.classList.add("on"));
     const close = () => { d.classList.remove("on"); setTimeout(() => d.remove(), 260); };
@@ -931,16 +940,21 @@
   }
   function mountLauncher() {
     const root = document.getElementById("game-root"); if (!root) return;
-    const g = document.createElement("div"); g.className = "ef-games";
+    let g = root.querySelector(".ef-games"), fresh = !g;
+    if (fresh) { g = document.createElement("div"); g.className = "ef-games"; }
     const b = document.createElement("div"); b.className = "ef-tile"; b.setAttribute("role", "button");
-    b.style.backgroundImage = `url("${A}bg/icon_eternal_flower.webp")`;
+    b.style.backgroundImage = `url("${A}bg/${G.icon || "icon_eternal_flower"}.webp")`;
     g.appendChild(b); launchBtn = b; paintLauncher();
     b.onclick = () => { haptic(); open(); };
-    root.appendChild(g);
+    if (fresh) root.appendChild(g);
     injectCss();
   }
 
-  window.CityVN = { open, close };
+  window.addEventListener("ef-lang", (e) => { const d = e.detail || {}; if (d.from === (G.g || "ef") || d.l === LANG || !STORIES[d.l]) return; P.settings.lang = d.l; pickLang(d.l); save(); paintLauncher(); });
+  if (MAIN) window.CityVN = { open, close }; else (window.CityVNGames = window.CityVNGames || {})[G.g] = { open, close };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountLauncher); else mountLauncher();
-  if (new URLSearchParams(location.search).get("vn") === "1" || tg?.initDataUnsafe?.start_param === "vn") setTimeout(open, 300);
-})();
+  const sp = new URLSearchParams(location.search).get("vn"), stp = tg?.initDataUnsafe?.start_param;
+  if (MAIN ? (sp === "1" || stp === "vn") : (sp === G.g || stp === G.g)) setTimeout(open, 300);
+}
+VNBOOT();
+(window.VN_EXTRA_GAMES || []).forEach((g) => { try { VNBOOT(g); } catch (e) { console.error(e); } });
