@@ -301,7 +301,7 @@ function VNBOOT(G) {
   /* ---------------- UI shell ---------------- */
   let run = null;           // live playthrough
   let cssOn = false;
-  function injectCss() { if (cssOn || window.__efCss) return; cssOn = true; window.__efCss = 1; const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st); }
+  function injectCss() { if (G.css && !G.cssOn) { G.cssOn = 1; const t2 = document.createElement("style"); t2.textContent = G.css; document.head.appendChild(t2); } if (cssOn || window.__efCss) return; cssOn = true; window.__efCss = 1; const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st); }
   function build() {
     injectCss();
     const root = document.createElement("div"); root.id = "efvn"; root.hidden = true;
@@ -315,6 +315,7 @@ function VNBOOT(G) {
       <div id="ef-layer"></div></div>`;
     document.body.appendChild(root);
     root.classList.toggle("ef-my", LANG === "my");
+    if (G.theme) root.classList.add("ef-th-" + G.theme);
     ui.root = $(".ef-stage", root); ui.wrap = root;
     if (!PETALS) root.querySelector('[data-t="hint"]').remove();
     ["bg", "bg2", "chars", "cg", "tap", "top", "box", "name", "text", "layer"].forEach((k) => (ui[k] = $("#ef-" + k, root)));
@@ -770,7 +771,7 @@ function VNBOOT(G) {
     setBg(S.cover, true, true); media.setBgm(G.titleBgm || "music/title.mp3");
     const res = P.resume && S.scenes[P.resume.scene];
     const nextId = !res && P.done.length ? allScenes().find((id, k, a) => !P.done.includes(id) && (k === 0 || P.done.includes(a[k - 1]))) : null;
-    const d = layer(`<button class="ef-ib ef-x" id="ef-h-x">✕</button><div class="ef-logo"><b>${esc(S.title)}</b><span>${esc(S.subtitle.toUpperCase())}</span><small>${t("author")} – ${esc(S.author)}</small></div>
+    const d = layer(`<button class="ef-ib ef-x" id="ef-h-x">✕</button><div class="ef-logo">${G.logoMark || ""}<b>${esc(S.title)}</b><span>${esc(S.subtitle.toUpperCase())}</span><small>${t("author")} – ${esc(S.author)}</small></div>
       <div class="ef-stats"><span class="ef-chip love">♥ ${t("best")} <b>${P.best || 0}</b>/${S.loveMax}</span>${PETALS ? `<span class="ef-chip">🌸 ${P.petals.length}/${PETALS}</span>` : ""}<span class="ef-chip">🏆 ${P.ach.length}/${ACH.length}</span></div>
       ${res ? `<button class="ef-btn gold" id="ef-h-cont">▶ ${t("continue")} · ${esc(S.scenes[P.resume.scene].title)}</button>` : ""}
       ${nextId ? `<button class="ef-btn gold" id="ef-h-next">▶ ${t("continue")} · ${esc(S.scenes[nextId].title)}${isLocked(nextId) ? " 🔒" : ""}</button>` : ""}
@@ -892,7 +893,7 @@ function VNBOOT(G) {
     return new Promise((done) => {
       run = null; clearLayer(); hideChar("all"); setCg(null); ui.box.hidden = true; ui.top.innerHTML = "";
       setBg(S.cover, true, true);
-      const d = layer(`<div class="ef-logo"><b>${esc(S.title)}</b><span>${esc(S.subtitle.toUpperCase())}</span></div><div class="pb"><i></i></div><p>Loading... <span>0</span>%</p>`, "ef-load");
+      const d = layer(`<div class="ef-logo">${G.logoMark || ""}<b>${esc(S.title)}</b><span>${esc(S.subtitle.toUpperCase())}</span></div><div class="pb"><i></i></div><p>Loading... <span>0</span>%</p>`, "ef-load");
       const bar = $(".pb i", d), num = $("p span", d);
       const imgs = [`bg/${S.cover}.webp`, ...Object.values(S.chars).map((c) => c.img).filter(Boolean), ...["hall", "oudompoch_garden", "sunset_garden", "balcony"].map((b) => `bg/${b}.webp`)];
       let n = 0, shown = 0; const total = imgs.length, t0 = Date.now();
@@ -926,7 +927,7 @@ function VNBOOT(G) {
     launchBtn.querySelector(".ef-info").onclick = (e) => { e.stopPropagation(); haptic(); details(); };
   }
   function details() {
-    const d = document.createElement("div"); d.className = "ef-det" + (LANG === "my" ? " ef-my" : "");
+    const d = document.createElement("div"); d.className = "ef-det" + (LANG === "my" ? " ef-my" : "") + (G.theme ? " ef-th-" + G.theme : "");
     d.innerHTML = `<div class="sh"><div class="hero" style="background-image:url('${A}bg/${S.cover}.webp')">${BL()}<button class="x">✕</button></div><div class="bd">
       <h3>${esc(S.title)}</h3><div class="by">Perth × Santa · ${t("author")} ${esc(S.author)}</div>
       <div class="tags">${t((G.det || "det_") + "tags").split("|").map((x) => `<span>${esc(x)}</span>`).join("")}</div>
@@ -942,7 +943,7 @@ function VNBOOT(G) {
     const root = document.getElementById("game-root"); if (!root) return;
     let g = root.querySelector(".ef-games"), fresh = !g;
     if (fresh) { g = document.createElement("div"); g.className = "ef-games"; }
-    const b = document.createElement("div"); b.className = "ef-tile"; b.setAttribute("role", "button");
+    const b = document.createElement("div"); b.className = "ef-tile" + (G.theme ? " ef-th-" + G.theme : ""); b.setAttribute("role", "button");
     b.style.backgroundImage = `url("${A}bg/${G.icon || "icon_eternal_flower"}.webp")`;
     g.appendChild(b); launchBtn = b; paintLauncher();
     b.onclick = () => { haptic(); open(); };
