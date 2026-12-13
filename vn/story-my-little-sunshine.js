@@ -21,12 +21,12 @@
   "chars": {
    "perth": {
     "name": "Perth",
-    "img": "char/perth_ceo.webp",
+    "img": "char/perth_sun.webp",
     "color": "#f0c674"
    },
    "santa": {
     "name": "Santa",
-    "img": "char/santa_rich.webp",
+    "img": "char/santa_sun.webp",
     "color": "#ff9cc6"
    },
    "sparents": {
@@ -409,12 +409,12 @@
   "chars": {
    "perth": {
     "name": "Перт",
-    "img": "char/perth_ceo.webp",
+    "img": "char/perth_sun.webp",
     "color": "#f0c674"
    },
    "santa": {
     "name": "Санта",
-    "img": "char/santa_rich.webp",
+    "img": "char/santa_sun.webp",
     "color": "#ff9cc6"
    },
    "sparents": {
@@ -797,12 +797,12 @@
   "chars": {
    "perth": {
     "name": "Perth",
-    "img": "char/perth_ceo.webp",
+    "img": "char/perth_sun.webp",
     "color": "#f0c674"
    },
    "santa": {
     "name": "Santa",
-    "img": "char/santa_rich.webp",
+    "img": "char/santa_sun.webp",
     "color": "#ff9cc6"
    },
    "sparents": {
@@ -1185,12 +1185,12 @@
   "chars": {
    "perth": {
     "name": "Perth",
-    "img": "char/perth_ceo.webp",
+    "img": "char/perth_sun.webp",
     "color": "#f0c674"
    },
    "santa": {
     "name": "Santa",
-    "img": "char/santa_rich.webp",
+    "img": "char/santa_sun.webp",
     "color": "#ff9cc6"
    },
    "sparents": {
