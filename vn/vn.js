@@ -415,7 +415,8 @@ function VNBOOT(G) {
     if (!opts.resume) { P.snap[sceneId] = { love: snap.love, flags: { ...snap.flags } }; }
     run = { scene: sceneId, love: snap.love, flags: { ...snap.flags }, frames: resolveFrames(sceneId, opts.resume?.frames), log: [], auto: false, skip: false, ready: false, hint: false, busy: false };
     if (opts.resume) { run.love = opts.resume.love; run.flags = { ...opts.resume.flags }; }
-    run.tap = tap; run.kickAuto = kickAuto;
+    run.tap = tap; run.kickAuto = kickAuto; run.vis = {}; run.rbg = sc.bg; run.pose = null;
+    if (opts.resume) (sc.lines || []).slice(0, run.frames[0].i).forEach((l) => { if (l.bg) run.rbg = l.bg; if (l.hide) { const h = [].concat(l.hide); if (h.includes("all")) run.vis = {}; else h.forEach((k) => delete run.vis[k]); } if (l.show) Object.assign(run.vis, l.show); });
     setBg(sc.bg, true); media.setBgm(sc.bgm); preloadFaces();
     if (opts.resume?.show) Object.entries(opts.resume.show).forEach(([k, v]) => showChar(k, v));
     if (opts.resume?.bg) setBg(opts.resume.bg, true);
@@ -461,10 +462,18 @@ function VNBOOT(G) {
           continue;
         }
         if (l.video && !run.skip) { media.stopVoice(); ui.box.hidden = true; await media.video(l.video); }
-        if (l.bg) setBg(l.bg);
+        if (l.bg) run.rbg = l.bg;
+        if (l.hide) { const h = [].concat(l.hide); if (h.includes("all")) run.vis = {}; else h.forEach((k) => delete run.vis[k]); }
+        if (l.show) Object.assign(run.vis, l.show);
+        const pz = MAIN && run.frames.length === 1 ? ((window.VN_POSES || {})[run.scene] || {})[at] || null : run.pose;
+        if (pz) { if (pz !== run.pose) hideChar("all"); run.pose = pz; setBg(pz, false, true); }
+        else {
+          if (run.pose) { run.pose = null; setBg(run.rbg); Object.entries(run.vis).forEach(([k, v]) => showChar(k, v)); }
+          if (l.bg) setBg(l.bg);
+          if (l.hide) (Array.isArray(l.hide) ? l.hide : [l.hide]).forEach(hideChar);
+          if (l.show) Object.entries(l.show).forEach(([k, v]) => showChar(k, v));
+        }
         if (l.cg !== undefined) setCg(l.cg);
-        if (l.hide) (Array.isArray(l.hide) ? l.hide : [l.hide]).forEach(hideChar);
-        if (l.show) Object.entries(l.show).forEach(([k, v]) => showChar(k, v));
         if (l.bgm !== undefined) media.setBgm(l.bgm);
         if (l.sfx && !run.skip) media.play("sfx", l.sfx);
         if (l.love) addLove(l.love);
