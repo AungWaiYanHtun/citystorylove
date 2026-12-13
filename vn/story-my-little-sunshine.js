@@ -50,7 +50,7 @@
     "name": "The Boardroom"
    },
    {
-    "id": "car_night",
+    "id": "car_santa",
     "name": "The Ride Home"
    }
   ],
@@ -82,9 +82,8 @@
     "lines": [
      {
       "n": "Perth Thanapon is the richest man in all of Thailand —\na CEO who owns a great many companies.",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "city_perth",
+      "hide": "all"
      },
      {
       "n": "Calm and composed, a man of few words — but decisive at work."
@@ -94,16 +93,15 @@
      },
      {
       "n": "Santa comes from Thailand's third-richest family, but…",
-      "hide": "all",
-      "show": {
-       "santa": "center"
-      }
+      "bg": "city_santa",
+      "hide": "all"
      },
      {
       "n": "because his parents spoiled him far too much,\nhe's quick-tempered, wild, and always talks back — a little \"bad boy\"."
      },
      {
       "n": "A Bangkok evening —\na few light clouds, and only a soft, gentle light.",
+      "bg": "city",
       "hide": "all",
       "sfx": "sfx/sparkle.mp3"
      }
@@ -123,9 +121,8 @@
      },
      {
       "n": "Perth glanced over his papers,\nthen quietly stole a look at his watch.",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "board_perth",
+      "hide": "all"
      },
      {
       "c": "perth",
@@ -152,10 +149,8 @@
      },
      {
       "n": "Santa.",
-      "show": {
-       "perth": "left",
-       "santa": "right"
-      }
+      "bg": "board_both",
+      "hide": "all"
      },
      {
       "n": "The moment he walked in,\neven the air in the boardroom seemed to shift a little."
@@ -207,10 +202,8 @@
      {
       "c": "sparents",
       "t": "This is our son, Santa Pongsapak.",
-      "show": {
-       "perth": "left",
-       "santa": "right"
-      }
+      "bg": "board_intro",
+      "hide": "all"
      },
      {
       "n": "His parents introduced him."
@@ -344,20 +337,18 @@
      },
      {
       "n": "Perth, on the other hand,\nhad already secretly named Santa\n\"MY LITTLE SUNSHINE, SANTA\".",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "night_perth",
+      "hide": "all"
      },
      {
       "n": "Neither of them knew yet.",
+      "bg": "city",
       "hide": "all"
      },
      {
       "n": "After that first day,\nSanta didn't even want Perth in his sight.",
-      "bg": "car_night",
-      "show": {
-       "santa": "center"
-      }
+      "bg": "car_santa",
+      "hide": "all"
      },
      {
       "c": "santa",
@@ -438,7 +429,7 @@
     "name": "Зал заседаний"
    },
    {
-    "id": "car_night",
+    "id": "car_santa",
     "name": "Дорога домой"
    }
   ],
@@ -470,9 +461,8 @@
     "lines": [
      {
       "n": "Перт Танапон — самый богатый человек во всём Таиланде,\nгенеральный директор, владеющий множеством компаний.",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "city_perth",
+      "hide": "all"
      },
      {
       "n": "Спокойный и сдержанный, немногословный — но решительный в работе."
@@ -482,16 +472,15 @@
      },
      {
       "n": "Санта — из третьей по богатству семьи Таиланда, но…",
-      "hide": "all",
-      "show": {
-       "santa": "center"
-      }
+      "bg": "city_santa",
+      "hide": "all"
      },
      {
       "n": "из-за того, что родители слишком его баловали,\nон вспыльчивый, своенравный и всегда огрызается — настоящий «плохиш»."
      },
      {
       "n": "Вечер в Бангкоке —\nлёгкие облака и только мягкий, нежный свет.",
+      "bg": "city",
       "hide": "all",
       "sfx": "sfx/sparkle.mp3"
      }
@@ -511,9 +500,8 @@
      },
      {
       "n": "Перт пробежал глазами бумаги\nи незаметно взглянул на часы.",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "board_perth",
+      "hide": "all"
      },
      {
       "c": "perth",
@@ -540,10 +528,8 @@
      },
      {
       "n": "Санта.",
-      "show": {
-       "perth": "left",
-       "santa": "right"
-      }
+      "bg": "board_both",
+      "hide": "all"
      },
      {
       "n": "Стоило ему войти,\nкак даже воздух в зале будто немного изменился."
@@ -595,10 +581,8 @@
      {
       "c": "sparents",
       "t": "Это наш сын, Санта Понгсапак.",
-      "show": {
-       "perth": "left",
-       "santa": "right"
-      }
+      "bg": "board_intro",
+      "hide": "all"
      },
      {
       "n": "Представили его родители."
@@ -732,20 +716,18 @@
      },
      {
       "n": "А Перт, напротив,\nуже тайно прозвал Санту\n«МОЁ МАЛЕНЬКОЕ СОЛНЫШКО, САНТА».",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "night_perth",
+      "hide": "all"
      },
      {
       "n": "Ни один из них ещё не знал.",
+      "bg": "city",
       "hide": "all"
      },
      {
       "n": "После первого дня\nСанта не хотел даже видеть Перта.",
-      "bg": "car_night",
-      "show": {
-       "santa": "center"
-      }
+      "bg": "car_santa",
+      "hide": "all"
      },
      {
       "c": "santa",
@@ -826,7 +808,7 @@
     "name": "La sala de juntas"
    },
    {
-    "id": "car_night",
+    "id": "car_santa",
     "name": "De vuelta a casa"
    }
   ],
@@ -858,9 +840,8 @@
     "lines": [
      {
       "n": "Perth Thanapon es el hombre más rico de toda Tailandia,\nun CEO dueño de muchísimas empresas.",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "city_perth",
+      "hide": "all"
      },
      {
       "n": "Tranquilo y sereno, de pocas palabras, pero firme en el trabajo."
@@ -870,16 +851,15 @@
      },
      {
       "n": "Santa viene de la tercera familia más rica de Tailandia, pero…",
-      "hide": "all",
-      "show": {
-       "santa": "center"
-      }
+      "bg": "city_santa",
+      "hide": "all"
      },
      {
       "n": "como sus padres lo consintieron demasiado,\nes impulsivo, rebelde y siempre contesta: un pequeño «chico malo»."
      },
      {
       "n": "Un atardecer en Bangkok:\nalgunas nubes ligeras y solo una luz suave.",
+      "bg": "city",
       "hide": "all",
       "sfx": "sfx/sparkle.mp3"
      }
@@ -899,9 +879,8 @@
      },
      {
       "n": "Perth echó un vistazo a sus papeles\ny miró discretamente su reloj.",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "board_perth",
+      "hide": "all"
      },
      {
       "c": "perth",
@@ -928,10 +907,8 @@
      },
      {
       "n": "Santa.",
-      "show": {
-       "perth": "left",
-       "santa": "right"
-      }
+      "bg": "board_both",
+      "hide": "all"
      },
      {
       "n": "En cuanto entró,\nhasta el aire de la sala pareció cambiar un poco."
@@ -983,10 +960,8 @@
      {
       "c": "sparents",
       "t": "Este es nuestro hijo, Santa Pongsapak.",
-      "show": {
-       "perth": "left",
-       "santa": "right"
-      }
+      "bg": "board_intro",
+      "hide": "all"
      },
      {
       "n": "Lo presentaron sus padres."
@@ -1120,20 +1095,18 @@
      },
      {
       "n": "Perth, en cambio,\nya le había puesto en secreto a Santa\n«MI PEQUEÑO RAYO DE SOL, SANTA».",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "night_perth",
+      "hide": "all"
      },
      {
       "n": "Ninguno de los dos lo sabía aún.",
+      "bg": "city",
       "hide": "all"
      },
      {
       "n": "Después del primer día,\nSanta ni siquiera quería ver a Perth.",
-      "bg": "car_night",
-      "show": {
-       "santa": "center"
-      }
+      "bg": "car_santa",
+      "hide": "all"
      },
      {
       "c": "santa",
@@ -1214,7 +1187,7 @@
     "name": "Boardroom"
    },
    {
-    "id": "car_night",
+    "id": "car_santa",
     "name": "အိမ်ပြန်လမ်း"
    }
   ],
@@ -1246,9 +1219,8 @@
     "lines": [
      {
       "n": "Perth THANAPON က ထိုင်းနိုင်ငံရဲ့ ပထမဆုံးအချမ်းသာဆုံးသူ\nကုမ္ပဏီအများကြီးကိုပိုင်ဆိုင်ထားတဲ့ CEO",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "city_perth",
+      "hide": "all"
      },
      {
       "n": "အေးဆေးတည်ငြိမ်၊ စကားနည်းပေမဲ့ အလုပ်မှာတော့ ပြတ်သားတယ်။"
@@ -1258,16 +1230,15 @@
      },
      {
       "n": "Santaကထိုင်းနိုင်ငံရဲ့ တတိယအချမ်းသာဆုံး မိသားစုကဖြစ်ပေမဲ့",
-      "hide": "all",
-      "show": {
-       "santa": "center"
-      }
+      "bg": "city_santa",
+      "hide": "all"
      },
      {
       "n": "မိဘတွေက အလိုလိုက်လွန်းတာကြောင့်\nစိတ်တိုလွယ်၊ ဆိုးသွမ်းလွယ်၊ ပြန်ခံပြောတတ်တဲ့ \"လူဆိုးလေး\"။"
      },
      {
       "n": "ဘန်ကောက်မြို့ရဲ့ ညနေခင်းက\nမိုးတိမ်နည်းနည်းလေးနဲ့ အလင်းရောင်ပျော့ပျော့လေးပဲရှိတယ်။",
+      "bg": "city",
       "hide": "all",
       "sfx": "sfx/sparkle.mp3"
      }
@@ -1287,9 +1258,8 @@
      },
      {
       "n": "Perth က စာရွက်တွေကို တစ်ချက်ကြည့်ပြီး\nနာရီကိုလည်း မသိမသာ လှမ်းကြည့်လိုက်တယ်။",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "board_perth",
+      "hide": "all"
      },
      {
       "c": "perth",
@@ -1316,10 +1286,8 @@
      },
      {
       "n": "Santa။",
-      "show": {
-       "perth": "left",
-       "santa": "right"
-      }
+      "bg": "board_both",
+      "hide": "all"
      },
      {
       "n": "သူ ဝင်လာတဲ့အချိန်မှာ\nBoardroom ရဲ့ လေထုကတောင် နည်းနည်းပြောင်းသွားသလိုပဲ။"
@@ -1371,10 +1339,8 @@
      {
       "c": "sparents",
       "t": "ဒါက ကျွန်တော်တို့သား Santa Pongsapakပါ",
-      "show": {
-       "perth": "left",
-       "santa": "right"
-      }
+      "bg": "board_intro",
+      "hide": "all"
      },
      {
       "n": "မိဘတွေက မိတ်ဆက်ပေးလိုက်တယ်။"
@@ -1508,20 +1474,18 @@
      },
      {
       "n": "Perth ကတော့\nSanta ကို\n\"ကိုယ့်ရဲ့နေရောင်ခြည်လေး SANTA\" လို့ မသိမသာ နာမည်ပေးထားပြီးသား။",
-      "show": {
-       "perth": "center"
-      }
+      "bg": "night_perth",
+      "hide": "all"
      },
      {
       "n": "သူတို့နှစ်ယောက်လုံး မသိသေးဘူး။",
+      "bg": "city",
       "hide": "all"
      },
      {
       "n": "ပထမနေ့အပြီး\nSanta က Perth ကို မျက်လုံးထဲတောင် မထည့်ချင်တော့ဘူး။",
-      "bg": "car_night",
-      "show": {
-       "santa": "center"
-      }
+      "bg": "car_santa",
+      "hide": "all"
      },
      {
       "c": "santa",
